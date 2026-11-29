@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "生猪市场看板",
-  "generated_at": "2026-11-28T12:58:25+08:00",
+  "generated_at": "2026-11-29T11:57:21+08:00",
   "module_order": [
     "hog_spot",
     "dce_futures",
@@ -20,60 +20,56 @@
       "sample": "全国口径综合报价",
       "freq": "日度（含周末与节假日，无报价日顺延）",
       "source_url": "https://xt.yangzhu.vip/manage/datamap/ptype/1/areano/-1.html",
-      "stat_date": "2026-11-28",
-      "publish_date": "2026-11-28",
+      "stat_date": "2026-11-29",
+      "publish_date": "2026-11-29",
       "stale": false,
       "headline": {
-        "value": 9.89,
-        "prev_value": 10.0,
+        "value": 9.81,
+        "prev_value": 9.89,
         "prev_label": "前一报价日",
-        "change_abs": -0.11,
-        "change_pct": -1.1,
+        "change_abs": -0.08,
+        "change_pct": -0.81,
         "change_unit": "元/公斤",
         "extra_chips": [
           {
             "label": "同比",
-            "value": "-12.32%"
+            "value": "-12.49%"
           },
           {
             "label": "环比",
-            "value": "+6.00%"
+            "value": "+5.83%"
           },
           {
             "label": "元/斤",
-            "value": "4.95"
+            "value": "4.91"
           }
         ]
       },
       "detail": {
         "extras": {
           "内三元": {
-            "value": 10.09,
-            "change": -0.14
+            "value": 10.06,
+            "change": -0.03
           },
           "土杂猪": {
-            "value": 9.69,
-            "change": -0.07
+            "value": 9.59,
+            "change": -0.1
           },
           "玉米": {
-            "value": 2308.0,
-            "change": 1.0,
+            "value": 2298.0,
+            "change": -10.0,
             "unit": "元/吨"
           },
           "豆粕": {
-            "value": 3037.0,
-            "change": -22.0,
+            "value": 3056.0,
+            "change": 19.0,
             "unit": "元/吨"
           },
           "猪粮比": {
-            "value": "4.29"
+            "value": "4.27"
           }
         },
         "series": [
-          [
-            "2025-11-27",
-            11.35
-          ],
           [
             "2025-11-28",
             11.28
@@ -1537,35 +1533,39 @@
           [
             "2026-11-28",
             9.89
+          ],
+          [
+            "2026-11-29",
+            9.81
           ]
         ],
         "series_range": [
-          "2025-11-27",
-          "2026-11-28"
+          "2025-11-28",
+          "2026-11-29"
         ],
         "windows": {
           "7": {
             "window": 7,
             "available": true,
-            "start_date": "2026-11-21",
-            "start_value": 9.37,
-            "end_date": "2026-11-28",
-            "end_value": 9.89,
-            "change_abs": 0.52,
-            "change_pct": 5.55,
+            "start_date": "2026-11-22",
+            "start_value": 9.41,
+            "end_date": "2026-11-29",
+            "end_value": 9.81,
+            "change_abs": 0.4,
+            "change_pct": 4.25,
             "high": 10.06,
-            "low": 9.41,
+            "low": 9.56,
             "points": 7
           },
           "30": {
             "window": 30,
             "available": true,
-            "start_date": "2026-10-29",
-            "start_value": 9.27,
-            "end_date": "2026-11-28",
-            "end_value": 9.89,
+            "start_date": "2026-10-30",
+            "start_value": 9.19,
+            "end_date": "2026-11-29",
+            "end_value": 9.81,
             "change_abs": 0.62,
-            "change_pct": 6.69,
+            "change_pct": 6.75,
             "high": 10.06,
             "low": 8.63,
             "points": 30
@@ -1573,12 +1573,12 @@
           "90": {
             "window": 90,
             "available": true,
-            "start_date": "2026-08-30",
-            "start_value": 10.74,
-            "end_date": "2026-11-28",
-            "end_value": 9.89,
-            "change_abs": -0.85,
-            "change_pct": -7.91,
+            "start_date": "2026-08-31",
+            "start_value": 11.03,
+            "end_date": "2026-11-29",
+            "end_value": 9.81,
+            "change_abs": -1.22,
+            "change_pct": -11.06,
             "high": 11.16,
             "low": 8.63,
             "points": 90
@@ -1587,7 +1587,7 @@
         "history_error": null
       },
       "notes": "单位为元/公斤；页面同时提供同比、环比。1元/斤=2元/公斤。",
-      "value_hash": "6a982a74946369ac",
+      "value_hash": "50049532d35919ef",
       "hash_changed": true
     },
     "dce_futures": {
@@ -1726,7 +1726,7 @@
       },
       "notes": "收盘价与结算价是两个概念：交易所日内盈亏按结算价计算，看板同时给出两者。",
       "value_hash": "dbadd2c44980dbff",
-      "hash_changed": true
+      "hash_changed": false
     },
     "sow_inventory": {
       "id": "sow_inventory",
