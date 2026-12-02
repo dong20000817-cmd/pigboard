@@ -91,3 +91,19 @@ python3 -m http.server 8765 --directory web
 | 冻品库容率 | 周 | 7 天 | 涌益/钢联/卓创，券商周报转载 |
 | 能繁母猪 | 季 | 3 个月 | 五部委季度数据 |
 | 新闻 | 实时 | 每天 07:00 汇总 | 东财 + 新浪 |
+
+## 运维
+
+| 场景 | 怎么做 |
+| --- | --- |
+| 看采集日志 | 腾讯云控制台 → 函数服务 → `pigboard-collect` → 日志查询；或本地 `python3 deploy/deploy.py invoke` |
+| 手动补跑一次 | 本地 `python3 deploy/deploy.py invoke`（等价于控制台「测试」传 `{"job":"all"}`） |
+| 只跑新闻 | 控制台「测试」传 `{"job":"news"}` |
+| 改了采集规则 | 本地 `python3 job.py --out /tmp/x.json` 验证 → `bash cloud/build_zip.sh` → `python3 deploy/deploy.py deploy` |
+| 页面回滚到旧版 | `git checkout pre-v2`（旧版静态页与旧 pipeline 都在这个标签里） |
+| GitHub token 到期 | 重新生成 fine-grained token（只勾 pigboard 仓库 Contents 读写），改 `~/.config/pigboard/tencent.json` 后重跑 `deploy` |
+| 数据看起来停了 | 打开站内「数据源」页看哪个模块 stale，再按上面看日志 |
+
+**费用**：256MB × 每次约 30 秒 × 每天 2 次，远低于腾讯云免费额度（每月 40 万 GBs），实际基本为 0。
+
+**已知风险**：`github.io` 在国内网络偶尔慢或解析不稳。若手机上加载吃力，可把 `web/` 挂到腾讯云 COS / EdgeOne 静态托管（同一个仓库，改部署目标即可，页面代码不用动）。
