@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-02T22:07:42+08:00",
+ "generated_at": "2026-12-02T23:00:57+08:00",
  "job": "all",
  "modules": {
   "hog_spot": {
@@ -1150,7 +1150,7 @@
   }
  },
  "news": {
-  "generated_at": "2026-12-02T22:07:37+08:00",
+  "generated_at": "2026-12-02T23:00:53+08:00",
   "date": "2026-12-02",
   "items": [
    {
@@ -1465,37 +1465,37 @@
   "hog_spot": {
    "status": "ok",
    "series_points": 367,
-   "checked_at": "2026-12-02T22:07:42+08:00"
+   "checked_at": "2026-12-02T23:00:57+08:00"
   },
   "dce_futures": {
    "status": "ok",
    "contracts": 6,
    "conflicts": 0,
-   "checked_at": "2026-12-02T22:07:42+08:00"
+   "checked_at": "2026-12-02T23:00:57+08:00"
   },
   "cull_sow_ratio": {
    "status": "ok",
    "articles": 7,
    "fresh": 2,
    "regions": 4,
-   "checked_at": "2026-12-02T22:07:42+08:00"
+   "checked_at": "2026-12-02T23:00:57+08:00"
   },
   "frozen_inventory": {
    "status": "ok",
    "publishers": 4,
    "new_records": 1,
-   "checked_at": "2026-12-02T22:07:42+08:00"
+   "checked_at": "2026-12-02T23:00:57+08:00"
   },
   "sow_inventory": {
    "status": "ok",
-   "checked_at": "2026-12-02T22:07:37+08:00",
+   "checked_at": "2026-12-02T23:00:53+08:00",
    "note": "季度发布，沿用上一期"
   },
   "news": {
    "status": "ok",
-   "checked_at": "2026-12-02T22:07:42+08:00",
+   "checked_at": "2026-12-02T23:00:57+08:00",
    "items": 43
   }
  },
- "version": "202612022207"
+ "version": "202612022300"
 }
