@@ -2,1258 +2,849 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f5f6f8">
-<meta name="color-scheme" content="light">
-<!-- iOS 添加到主屏幕后全屏运行 -->
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="生猪看板">
-<meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<title>生猪市场看板 · 数据核实版</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#F4F4F6">
+<title>猪价 · 原型</title>
 <style>
-*{box-sizing:border-box}
 :root{
-  --bg:#f5f6f8; --panel:#fff; --ink:#15181d; --ink2:#4a5158; --dim:#878e96;
-  --line:#e2e5e9; --line2:#eef0f3;
-  --up:#c0392b; --down:#1e8e5a; --flat:#6b7280;
-  --official:#1d4ed8; --third:#b45309; --market:#0f766e;
-  --warn-bg:#fff8e6; --warn-line:#f0c36d;
-  --tp-bg:#fdf6ec;
+  --bg:#F4F4F6; --card:#fff; --ink:#15161A; --ink2:#5B6068; --sub:#9096A0;
+  --line:#EEEEF1; --red:#FF2E4D; --rise:#F5334E; --fall:#00A870;
+  --r:22px; --shadow:0 1px 2px rgba(16,18,24,.04), 0 10px 30px -18px rgba(16,18,24,.22);
 }
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
-a{color:#1d4ed8;text-decoration:none;word-break:break-all}
-a:hover{text-decoration:underline}
-.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 72px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;
-  padding-bottom:18px;border-bottom:2px solid var(--ink)}
-h1{margin:0;font-size:27px;letter-spacing:-.4px}
-.sub{margin:5px 0 0;color:var(--ink2);font-size:13.5px}
-.meta{text-align:right;font-size:13px;color:var(--ink2);line-height:1.9}
-.meta b{color:var(--ink)}
-.stale-banner{margin:18px 0 0;padding:12px 16px;border-radius:10px;background:var(--warn-bg);
-  border:1px solid var(--warn-line);font-size:13.5px}
-.stale-banner ul{margin:6px 0 0;padding-left:20px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
-/* 关键：网格/弹性子项默认 min-width:auto，内部宽表格会把整页撑出横向滚动，故显式归零 */
-.grid>*{min-width:0}
-.top>div{min-width:0}
-.card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;
-  padding:20px 22px 18px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
-.card.wide{grid-column:1/-1}
-.card.stale{outline:2px solid var(--warn-line);outline-offset:-2px}
-.card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
-  padding-bottom:12px;border-bottom:1px solid var(--line2);margin-bottom:16px}
-.card-h h3{margin:0;font-size:16.5px;display:inline-block;margin-right:8px}
-.asof{font-size:12.5px;color:var(--dim);white-space:nowrap}
-.asof b{color:var(--ink2)}
-.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:2px;
-  border:1px solid;font-weight:600;letter-spacing:.3px}
-.badge.official{color:var(--official);border-color:#c7d2fe;background:#eef2ff}
-.badge.thirdparty{color:var(--third);border-color:#fcd9a8;background:#fff7ed}
-.badge.market{color:var(--market);border-color:#b8e0da;background:#effcf9}
-.hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin-bottom:6px}
-.hero.compact{margin-bottom:10px}
-.hero-v{font-size:44px;font-weight:700;letter-spacing:-1.6px;line-height:1.05;
-  font-variant-numeric:tabular-nums}
-.hero.compact .hero-v{font-size:36px}
-.hero-v .unit{font-size:14px;font-weight:500;color:var(--ink2);margin-left:6px;letter-spacing:0}
-.hero-d{font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
-.hero-d small{font-size:14px;font-weight:500}
-.hero-p{font-size:13px;color:var(--ink2);width:100%}
-.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-.chip{font-size:12.5px;background:#f4f5f7;border:1px solid var(--line);border-radius:8px;
-  padding:4px 10px;color:var(--ink2)}
-.chip b{color:var(--dim);font-weight:600;margin-right:6px}
-.spark-wrap{margin:14px 0 4px}
-.spark{width:100%;height:90px;display:block}
-.spark-axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-top:2px}
-.spark-empty{font-size:12.5px;color:var(--dim);padding:22px 0;text-align:center;
-  border:1px dashed var(--line);border-radius:10px}
-.tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
-  margin-top:12px;border:1px solid var(--line);border-radius:10px}
-.tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;
-  min-width:640px}
-.tbl.small{min-width:520px}
-.tbl th{background:#fafbfc;text-align:right;padding:9px 12px;font-weight:600;color:var(--ink2);
-  border-bottom:1px solid var(--line);white-space:nowrap;font-size:12.5px}
-.tbl th:first-child,.tbl td:first-child{text-align:left}
-.tbl td{padding:9px 12px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}
-.tbl tbody tr:last-child td{border-bottom:none}
-.tbl tr.is-main{background:#f7fbff}
-.tbl tr.is-main td:first-child::after{content:" 主力";font-size:10.5px;color:var(--market);
-  border:1px solid #b8e0da;background:#effcf9;border-radius:4px;padding:1px 5px;margin-left:6px}
-.num{font-variant-numeric:tabular-nums}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
-.dim{color:var(--dim)}
-.inline-note{font-size:13px;color:var(--ink2);margin:10px 0 0;
-  padding:10px 12px;background:#fafbfc;border-left:3px solid var(--line);border-radius:0 8px 8px 0}
-.subbox{margin-top:14px;padding:14px 16px;background:#fafbfc;border:1px solid var(--line2);border-radius:10px}
-.subbox.thirdparty{background:var(--tp-bg);border-color:#f5e0c3}
-.subbox h4{margin:0 0 8px;font-size:13.5px}
-.subbox p{margin:5px 0;font-size:13px;color:var(--ink2)}
-ul.tight{margin:6px 0 0;padding-left:19px;font-size:13px;color:var(--ink2)}
-ul.tight li{margin-bottom:7px}
-ul.tight li:last-child{margin-bottom:0}
-.alert{margin:0 0 14px;padding:11px 14px;border-radius:9px;background:var(--warn-bg);
-  border:1px solid var(--warn-line);font-size:13px;color:#7a4b06}
-.alert.soft{background:#f7f9fb;border-color:var(--line);color:var(--ink2)}
-.wchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 2px}
-.wchip{display:flex;flex-direction:column;gap:1px;padding:8px 12px;border-radius:9px;
-  border:1px solid var(--line);background:#fafbfc;font-variant-numeric:tabular-nums;min-width:0}
-.wchip b{font-weight:600;color:var(--dim);font-size:11.5px;letter-spacing:.2px}
-.wchip .wv{font-size:16px;font-weight:700;line-height:1.25}
-.wchip i{font-style:normal;font-weight:500;font-size:11.5px;opacity:.85}
-.wchip.up{border-color:#f3c9c3;background:#fff7f6}
-.wchip.down{border-color:#c6e6d5;background:#f3fbf6}
-.wchip.flat{color:var(--dim)}
-.range-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-  gap:10px;margin:18px 0 10px}
-.range-tabs{display:inline-flex;gap:4px;background:#eef1f4;padding:4px;border-radius:10px}
-.range-tabs button{appearance:none;border:0;background:transparent;color:var(--ink2);
-  font:inherit;font-size:13px;font-weight:600;padding:7px 15px;border-radius:7px;cursor:pointer;
-  transition:background .15s,color .15s}
-.range-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.10)}
-.range-tabs button:active{transform:scale(.97)}
-.range-hint{font-size:12px;color:var(--dim)}
-.chart-box{position:relative;margin:2px 0 6px;touch-action:pan-y}
-#spotChart{display:block;width:100%;height:300px;overflow:visible}
-.chart-tip{position:absolute;pointer-events:none;z-index:5;min-width:132px;max-width:min(320px,80vw);
-  background:rgba(21,24,29,.94);color:#fff;border-radius:9px;padding:8px 11px;
-  font-size:12.5px;line-height:1.55;box-shadow:0 6px 18px rgba(0,0,0,.22);
-  transform:translate(-50%,-108%);white-space:normal;overflow-wrap:anywhere}
-.chart-tip .t-d{color:#c9d1d9;font-size:11.5px;font-variant-numeric:tabular-nums}
-.chart-tip .t-v{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
-.chart-tip .t-v span{font-size:11.5px;font-weight:500;color:#c9d1d9;margin-left:3px}
-.chart-tip .t-c{font-size:11.5px;font-variant-numeric:tabular-nums}
-.chart-tip .t-c.up{color:#ff8f80}
-.chart-tip .t-c.down{color:#5fdba0}
-.range-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;
-  margin:10px 0 2px}
-.rs{background:#fafbfc;border:1px solid var(--line2);border-radius:9px;padding:9px 12px}
-.rs-l{display:block;font-size:11.5px;color:var(--dim);margin-bottom:2px}
-.rs-v{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
-.chart-src{font-size:11.5px;color:var(--dim);margin:8px 0 0;line-height:1.6}
-@media(max-width:820px){
-  #spotChart{height:230px}
-  #frozenChart,#ratioChart{height:250px}
-  .range-hint{display:none}
-  .range-tabs{width:100%;justify-content:space-between}
-  .range-tabs button{flex:1;padding:8px 6px;font-size:12.5px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,html,body{overflow-x:hidden}
+body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:"PingFang SC","HarmonyOS Sans SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;
+  font-feature-settings:"tnum" 1; -webkit-font-smoothing:antialiased; padding-bottom:calc(78px + env(safe-area-inset-bottom));
 }
-.offline-tag{margin-top:8px;padding:7px 12px;border-radius:8px;font-size:12.5px;
-  background:#fff8e6;border:1px solid var(--warn-line);color:#7a4b06;text-align:left}
-.mkt-state{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;
-  margin:12px 0 0;padding:9px 13px;border-radius:9px;font-size:12.8px;
-  background:#f7f9fb;border:1px solid var(--line);color:var(--ink2)}
-.mkt-state b{font-size:12.5px;white-space:nowrap}
-.mkt-state.live{background:#fff8e6;border-color:var(--warn-line);color:#7a4b06}
-.mkt-state.live b{color:#9a5b00}
-.mkt-state.closed{background:#f0f9f4;border-color:#c6e6d5;color:#1e6b48}
-.mkt-state.closed b{color:#1e6b48}
-.mkt-state.warn{background:#fff6f5;border-color:#f3c9c3;color:#9b2c20}
-.subbox.conflict{background:#fff6f5;border-color:#f3c9c3}
-.subbox.conflict h4{color:#9b2c20}
-/* 折叠区：点击标题向下展开，避免长段落平铺 */
-details.fold{margin:12px 0 0;border:1px solid var(--line);border-radius:10px;background:#fafbfc;overflow:hidden}
-details.fold>summary{cursor:pointer;list-style:none;padding:11px 14px;font-size:13.5px;font-weight:650;
-  color:var(--ink);display:flex;align-items:center;gap:8px;user-select:none}
-details.fold>summary::-webkit-details-marker{display:none}
-details.fold>summary::after{content:"展开";margin-left:auto;font-size:11.5px;font-weight:600;
-  color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:#fff;
-  white-space:nowrap;flex:0 0 auto}
-details.fold[open]>summary::after{content:"收起"}
-details.fold>summary:hover{background:#f3f5f8}
-details.fold>.fold-body{padding:0 14px 13px;border-top:1px solid var(--line2)}
-details.fold>.fold-body>ul.tight{margin-top:11px}
-details.fold.conflict{background:#fff6f5;border-color:#f3c9c3}
-details.fold.conflict>summary{color:#9b2c20}
-details.fold.conflict>summary::after{border-color:#f3c9c3;color:#9b2c20}
-details.fold.gap{background:#f7f9fb}
-.chart-legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
-.chart-legend button{display:inline-flex;align-items:center;gap:7px;appearance:none;cursor:pointer;
-  font:inherit;font-size:12px;font-weight:600;color:var(--ink2);background:#fff;
-  border:1px solid var(--line);border-radius:999px;padding:5px 11px}
-.chart-legend button .sw{width:16px;height:3px;border-radius:2px;background:currentColor}
-.chart-legend button.off{opacity:.38;filter:grayscale(1)}
-.chart-legend button .cnt{color:var(--dim);font-weight:500}
-#frozenChart,#ratioChart{display:block;width:100%;height:320px;overflow:visible}
-.chart-note{font-size:11.5px;color:var(--dim);margin:6px 0 0;line-height:1.65}
-.gauge{margin:16px 0 4px}
-.ratio-bar{margin:16px 0 4px}
-.gauge-track,.ratio-track{position:relative;height:26px;background:#eceff2;border-radius:7px;overflow:hidden}
-.gauge-green,.ratio-band{position:absolute;top:0;bottom:0;background:#cdebd8}
-.gauge-mark,.ratio-mark{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);border-radius:2px}
-.ratio-band{background:#ffe6c7}
-.gauge-legend{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-top:6px;gap:8px}
-.gauge-legend span:nth-child(2){color:var(--ink2)}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.two-col>*{min-width:0}
-.timeline,.subbox,details.src{min-width:0;overflow-wrap:anywhere}
-body{overflow-x:hidden}
-.mini-row{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2)}
-.mini{display:flex;align-items:baseline;gap:7px;font-size:13px}
-.mini-l{color:var(--dim)}
-.mini-v{font-weight:650;font-variant-numeric:tabular-nums}
-.mini-c{font-size:12px;font-variant-numeric:tabular-nums}
-.pill{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid;font-weight:600}
-.pill.pending{color:var(--third);border-color:#fcd9a8;background:#fff7ed}
-.warn{color:var(--third)}
-details.src{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
-details.src summary{cursor:pointer;font-size:13px;color:var(--ink2);font-weight:600;list-style:none}
-details.src summary::-webkit-details-marker{display:none}
-details.src summary::before{content:"▸ ";color:var(--dim)}
-details.src[open] summary::before{content:"▾ "}
-details.src dl{margin:10px 0 0;display:grid;grid-template-columns:96px 1fr;gap:6px 14px;font-size:12.8px}
-details.src dt{color:var(--dim)}
-details.src dd{margin:0;color:var(--ink2)}
-footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim)}
-footer p{margin:6px 0}
-.timeline{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-.timeline h2{margin:0 0 6px;font-size:16.5px}
-.timeline .hint{font-size:12.5px;color:var(--dim);margin:0 0 14px}
-.tl-item{border-left:2px solid var(--line);padding:0 0 16px 16px;position:relative}
-.tl-item:last-child{padding-bottom:0}
-.tl-item::before{content:"";position:absolute;left:-5px;top:6px;width:8px;height:8px;border-radius:50%;
-  background:var(--ink2)}
-.tl-ts{font-size:12px;color:var(--dim);font-family:ui-monospace,Menlo,monospace}
-.tl-title{font-size:13.5px;font-weight:650;margin:2px 0 3px}
-.tl-body{font-size:13px;color:var(--ink2)}
-@media(max-width:820px){
-  .grid{grid-template-columns:1fr}
-  .two-col{grid-template-columns:1fr}
-  .hero-v{font-size:34px}
-  .meta{text-align:left}
-  .wrap{padding:16px 12px 48px}
-  .card{padding:16px 14px 14px;border-radius:12px}
-  .card-h h3{font-size:15.5px;white-space:nowrap}
-  .card-h{flex-wrap:wrap;gap:8px}
-  .asof{font-size:11.5px}
-  .top{padding-bottom:14px}
-  h1{font-size:22px}
-  .sub{font-size:12.5px}
-  .tbl th,.tbl td{padding:8px 10px;font-size:13px}
-  .chip{font-size:12px;padding:3px 8px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.up{color:var(--rise)} .down{color:var(--fall)} .flat{color:var(--sub)}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px 10px;background:rgba(244,244,246,.86);backdrop-filter:saturate(180%) blur(18px);
 }
-/* iOS 安全区（刘海/底部横条） */
-@supports(padding:max(0px)){
-  .wrap{padding-left:max(12px,env(safe-area-inset-left));
-        padding-right:max(12px,env(safe-area-inset-right));
-        padding-bottom:max(48px,env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#FF4258,#FF7A45);color:#fff;
+  display:grid;place-items:center;font-size:15px;font-weight:800;box-shadow:0 6px 14px -6px rgba(255,46,77,.7)}
+.brand h1{font-size:17px;margin:0;letter-spacing:.2px}
+.brand p{margin:1px 0 0;font-size:11px;color:var(--sub)}
+.top-actions{display:flex;gap:8px}
+.icon-btn{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;
+  box-shadow:0 1px 2px rgba(0,0,0,.06);font-size:15px;color:var(--ink2);transition:transform .15s}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn.on{background:var(--red);color:#fff}
+
+/* ---------- 分类胶囊 ---------- */
+.pills{display:flex;gap:6px;overflow-x:auto;padding:2px 18px 12px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink2);
+  font-size:12px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:.18s}
+.pill.on{background:#1B1C20;color:#fff}
+
+/* ---------- 瀑布流 ---------- */
+.feed{max-width:1180px;margin:0 auto;padding:0 14px 20px;display:grid;gap:12px;
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:720px){.feed{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 24px 28px}}
+@media(min-width:1100px){.feed{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;
+  position:relative;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.3,1);min-width:0}
+.card:active{transform:scale(.975)}
+.card-in{padding:15px 15px 14px}
+.span2{grid-column:span 2}
+@media(min-width:720px){.hero{grid-column:span 2;grid-row:span 2}}
+
+/* hero */
+.hero{background:
+  radial-gradient(120% 90% at 92% 0%, #FFE7E9 0%, rgba(255,231,233,0) 58%),
+  radial-gradient(100% 80% at 0% 100%, #FFF2E2 0%, rgba(255,242,226,0) 55%), #fff}
+.hero .card-in{padding:18px 18px 16px}
+.kicker{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--sub);font-weight:600}
+.hero-num{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px}
+.hero-num b{font-size:46px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.hero-num .unit{font-size:12px;color:var(--sub);font-weight:600}
+.delta{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 9px;border-radius:9px}
+.delta.up{background:#FFF0F2} .delta.down{background:#EAF8F2}
+.delta small{font-weight:600;opacity:.85}
+.hero-chart{height:112px;margin:6px -4px 0}
+.hero-foot{display:flex;gap:6px;margin-top:2px}
+.mini-stat{flex:1;background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.04);border-radius:12px;padding:7px 9px}
+.mini-stat i{display:block;font-style:normal;font-size:10.5px;color:var(--sub);margin-bottom:3px;font-weight:600}
+.mini-stat b{font-size:13px;font-weight:700}
+
+/* 通用卡头 */
+.card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.card-h .t{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:.1px}
+.tag{font-size:10px;font-weight:700;padding:3px 7px;border-radius:7px;background:#F3F4F6;color:var(--sub)}
+.tag.live{background:#FFF0F2;color:var(--rise);display:inline-flex;align-items:center;gap:4px}
+.tag.live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rise);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.big{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.big .u{font-size:11.5px;font-weight:600;color:var(--sub);margin-left:4px;letter-spacing:0}
+.sub{font-size:11px;color:var(--sub);margin-top:3px}
+.mini-chart{height:52px;margin:6px -2px 0}
+
+/* 环形进度 */
+.donut{position:relative;width:76px;height:76px;flex:0 0 auto}
+.donut svg{transform:rotate(-90deg)}
+.donut .v{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:800}
+.row{display:flex;align-items:center;gap:12px}
+
+/* 区间条 */
+.band{position:relative;height:8px;border-radius:99px;margin:14px 0 6px;
+  background:linear-gradient(90deg,#00A870 0 28%,#F0B429 28% 58%,#F5334E 58% 100%)}
+.band .mk{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;
+  border:3px solid #1B1C20;transform:translate(-50%,-50%);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.band-l{position:relative;height:15px;font-size:10px;color:var(--sub);font-weight:600}
+.band-l span{position:absolute;transform:translateX(-50%);white-space:nowrap;top:2px}
+.band-l span:first-child{transform:none}
+.band-l span:last-child{transform:translateX(-100%)}
+
+/* 榜单 */
+.list{display:flex;flex-direction:column;gap:0;margin-top:2px}
+.li{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .c{width:20px;height:20px;border-radius:6px;background:#F4F5F7;color:var(--sub);font-size:10px;
+  font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.li .c.a{background:#FFF0F2;color:var(--rise)}
+.li .n{font-size:12.5px;font-weight:700;flex:1;min-width:0}
+.li .n small{display:block;font-size:10px;color:var(--sub);font-weight:500;margin-top:1px}
+.li .p{font-size:12.5px;font-weight:700;text-align:right}
+
+/* 新闻 */
+.news-item{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.news-item:last-child{border-bottom:0}
+.news-item .m{display:flex;gap:6px;align-items:center;font-size:10px;color:var(--sub);margin-bottom:4px}
+.news-item .m b{color:var(--red);font-weight:700}
+.news-item .h{font-size:12.8px;line-height:1.45;font-weight:600;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chip{font-size:10px;padding:2px 6px;border-radius:6px;background:#F3F4F6;color:var(--sub);font-weight:600}
+
+/* ---------- 底栏 ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(0,0,0,.05)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--sub);font-weight:600;width:25%}
+.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--red)}
+
+/* ---------- 详情页 ---------- */
+.sheet{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;
+  transform:translateY(100%);transition:transform .34s cubic-bezier(.32,.72,0,1);visibility:hidden}
+.sheet.on{transform:translateY(0);visibility:visible}
+.sheet-h{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:14px 16px;
+  background:rgba(244,244,246,.9);backdrop-filter:blur(18px)}
+.sheet-h h2{margin:0;font-size:15px;font-weight:700;flex:1;text-align:center;padding-right:34px}
+.sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 40px;max-width:820px;width:100%;margin:0 auto}
+.panel{background:#fff;border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.panel h3{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.d-hero{padding:6px 4px 4px}
+.d-hero .big{font-size:44px}
+.seg{display:inline-flex;background:#EDEEF1;border-radius:11px;padding:3px;gap:2px}
+.seg button{padding:5px 12px;border-radius:9px;font-size:11.5px;font-weight:700;color:var(--ink2);transition:.18s}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.d-chart{height:230px;margin:4px -4px 0}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.kv div{background:#fff;padding:11px 12px}
+.kv i{display:block;font-style:normal;font-size:10.5px;color:var(--sub);font-weight:600;margin-bottom:3px}
+.kv b{font-size:14.5px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th{font-size:10px;color:var(--sub);font-weight:600;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:8px 4px;border-bottom:1px solid #F6F6F8;font-variant-numeric:tabular-nums;font-weight:600}
+tr:last-child td{border-bottom:0}
+.src{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--sub);line-height:1.6}
+.src b{color:var(--ink2)}
+.notice{background:#FFFBEB;border:1px solid #FDE9B8;color:#8A6412;font-size:11px;line-height:1.6;border-radius:12px;padding:10px 12px;margin-top:10px}
+.hint{font-size:10.5px;color:var(--sub);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:rgba(24,25,28,.92);color:#fff;
+  font-size:12px;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+@media(min-width:720px){
+  .tabbar{left:50%;right:auto;transform:translateX(-50%);width:520px;bottom:18px;border-radius:22px;
+    border:1px solid rgba(0,0,0,.05);box-shadow:0 12px 34px -16px rgba(16,18,24,.35);padding:8px 10px}
+  body{padding-bottom:104px}
 }
-/* 独立运行时（已添加到主屏幕）顶部更紧凑 */
-@media(display-mode:standalone){
-  .wrap{padding-top:14px}
-}
-/* 触摸设备去掉 hover 依赖 */
-@media(hover:none){
-  details.src summary{padding:6px 0}
-}
-/* ---- 一键更新 ---- */
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
-.btn-refresh{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  border:1px solid #15181d;background:#15181d;color:#fff;font:inherit;font-size:13px;font-weight:650;
-  padding:8px 16px;border-radius:9px;cursor:pointer;min-height:36px;
-  transition:background .15s,opacity .15s}
-.btn-refresh:hover{background:#000}
-.btn-refresh:active{transform:scale(.985)}
-.btn-refresh[disabled]{opacity:.62;cursor:default;transform:none}
-.btn-refresh.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn-refresh .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;display:none}
-.btn-refresh.running .dot{display:inline-block;background:#f59e0b;animation:pigdot 1s infinite alternate}
-@keyframes pigdot{from{opacity:.2}to{opacity:1}}
-.refresh-msg{font-size:12px;color:var(--dim);line-height:1.5;margin:0;min-width:0}
-.refresh-msg b{color:var(--ink2)}
-.refresh-msg a{color:#1d4ed8}
-.auto-scan{font-size:12px;color:var(--dim);margin-top:2px}
-@media(max-width:820px){
-  .btn-refresh{min-height:40px;padding:9px 18px;font-size:13.5px}
-  .refresh-msg{font-size:11.5px}
-}
+/* 设置页 */
+.health{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.health:last-child{border-bottom:0}
+.health .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:#00A870}
+.health .dot.warn{background:#F0B429}
+.health .nm{font-size:12.5px;font-weight:700;flex:1}
+.health .st{font-size:10.5px;color:var(--sub);text-align:right;line-height:1.4}
+.health .st b{display:block;color:var(--ink2);font-weight:600}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.3s;z-index:50}
+.mask.on{opacity:1;pointer-events:auto}
+.hidden{display:none!important}
+.axis{display:flex;justify-content:space-between;font-size:9.5px;color:var(--sub);margin-top:7px;font-weight:600;padding:0 2px}
+@media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(16,18,24,.05),0 16px 40px -20px rgba(16,18,24,.28)}}
+[hidden]{display:none!important}
+.empty{padding:26px 0;text-align:center;color:#9AA0A8;font-size:12px;line-height:1.8}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">猪</div>
     <div>
-      <h1>生猪市场看板</h1>
-      <p class="sub">价格 · 期货 · 产能 · 冻品库存 · 淘汰强度　|　同一口径留痕，仅在数据变化时改写</p>
-      <div class="actions">
-        <button id="btn-refresh" class="btn-refresh" type="button" disabled>
-          <span class="dot" aria-hidden="true"></span><span class="lb">检查更新服务…</span>
-        </button>
-        <span id="refresh-msg" class="refresh-msg" aria-live="polite"></span>
+      <h1>猪价看板</h1>
+      <p id="brandSub">12月1日 周二 · 21:40 更新</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="btnLive" title="演示盘中实时">⚡</button>
+    <button class="icon-btn" id="btnRefresh" title="刷新">↻</button>
+  </div>
+</header>
+
+<nav class="pills" id="pills">
+  <button class="pill on" data-cat="all">全部</button>
+  <button class="pill" data-cat="现货">现货</button>
+  <button class="pill" data-cat="期货">期货</button>
+  <button class="pill" data-cat="库存">库存</button>
+  <button class="pill" data-cat="产能">产能</button>
+  <button class="pill" data-cat="资讯">资讯</button>
+</nav>
+
+<main class="feed" id="feed"></main>
+
+<nav class="tabbar">
+  <button class="tab on" data-tab="home">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg><span>首页</span>
+  </button>
+  <button class="tab" data-tab="futures">
+    <svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg><span>期货</span>
+  </button>
+  <button class="tab" data-tab="news">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span>资讯</span>
+  </button>
+  <button class="tab" data-tab="me">
+    <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><span>数据源</span>
+  </button>
+</nav>
+
+<div class="mask" id="mask"></div>
+<section class="sheet" id="sheet">
+  <div class="sheet-h">
+    <button class="icon-btn" id="sheetBack" style="background:#fff">‹</button>
+    <h2 id="sheetTitle">详情</h2>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $RAW = {"schema":2,"generated_at":"2026-12-02T22:07:42+08:00","job":"all","modules":{"hog_spot":{"id":"hog_spot","name":"全国外三元生猪均价","unit":"元/公斤","kind":"market","publisher":"中国养猪网（玄田数据）","freq":"日度","stat_date":"2026-12-02","value":9.88,"prev":9.83,"chg":0.05,"pct":0.51,"yoy":-13.86,"mom":7.16,"pig_feed_ratio":4.28,"extras":{"内三元":{"value":10.03,"change":-0.06},"土杂猪":{"value":9.6,"change":0.02},"玉米":{"value":2311.0,"change":3.0,"unit":"元/吨"},"豆粕":{"value":3051.0,"change":11.0,"unit":"元/吨"},"猪粮比":{"value":"4.28"}},"series":[["2026-08-05",10.4],["2026-08-06",10.32],["2026-08-07",10.36],["2026-08-08",10.48],["2026-08-09",10.61],["2026-08-10",10.72],["2026-08-11",10.71],["2026-08-12",10.7],["2026-08-13",10.85],["2026-08-14",10.87],["2026-08-15",10.82],["2026-08-16",10.87],["2026-08-17",10.94],["2026-08-18",11.07],["2026-08-19",11.19],["2026-08-20",11.28],["2026-08-21",11.21],["2026-08-22",11.12],["2026-08-23",11.15],["2026-08-24",11.17],["2026-08-25",11.13],["2026-08-26",11.04],["2026-08-27",10.91],["2026-08-28",10.75],["2026-08-29",10.65],["2026-08-30",10.74],["2026-08-31",11.03],["2026-09-01",11.16],["2026-09-02",11.11],["2026-09-03",11.05],["2026-09-04",11.03],["2026-09-05",11.07],["2026-09-06",11.02],["2026-09-07",10.92],["2026-09-08",10.92],["2026-09-09",10.93],["2026-09-10",10.96],["2026-09-11",10.95],["2026-09-12",10.86],["2026-09-13",10.79],["2026-09-14",10.81],["2026-09-15",10.91],["2026-09-16",10.86],["2026-09-17",10.74],["2026-09-18",10.74],["2026-09-19",10.74],["2026-09-20",10.75],["2026-09-21",10.7],["2026-09-22",10.65],["2026-09-23",10.64],["2026-09-24",10.58],["2026-09-25",10.44],["2026-09-26",10.41],["2026-09-27",10.37],["2026-09-28",10.32],["2026-09-29",10.17],["2026-09-30",10.06],["2026-10-01",10.15],["2026-10-02",10.33],["2026-10-03",10.34],["2026-10-04",10.28],["2026-10-05",10.26],["2026-10-06",10.31],["2026-10-07",10.33],["2026-10-08",10.3],["2026-10-09",10.25],["2026-10-10",10.24],["2026-10-11",10.26],["2026-10-12",10.17],["2026-10-13",10.1],["2026-10-14",9.98],["2026-10-15",9.93],["2026-10-16",9.88],["2026-10-17",9.88],["2026-10-18",9.87],["2026-10-19",9.94],["2026-10-20",9.92],["2026-10-21",9.86],["2026-10-22",9.77],["2026-10-23",9.66],["2026-10-24",9.53],["2026-10-25",9.48],["2026-10-26",9.47],["2026-10-27",9.43],["2026-10-28",9.33],["2026-10-29",9.27],["2026-10-30",9.19],["2026-10-31",9.19],["2026-11-01",9.19],["2026-11-02",9.22],["2026-11-03",9.13],["2026-11-04",9.07],["2026-11-05",8.97],["2026-11-06",8.83],["2026-11-07",8.69],["2026-11-08",8.69],["2026-11-09",8.63],["2026-11-10",8.68],["2026-11-11",8.66],["2026-11-12",8.68],["2026-11-13",8.67],["2026-11-14",8.75],["2026-11-15",9.01],["2026-11-16",9.11],["2026-11-17",9.23],["2026-11-18",9.32],["2026-11-19",9.35],["2026-11-20",9.36],["2026-11-21",9.37],["2026-11-22",9.41],["2026-11-23",9.56],["2026-11-24",9.72],["2026-11-25",9.95],["2026-11-26",10.06],["2026-11-27",10.0],["2026-11-28",9.89],["2026-11-29",9.81],["2026-11-30",9.81],["2026-12-01",9.83],["2026-12-02",9.88]],"windows":{"7":{"window":7,"available":true,"start_date":"2026-11-25","start_value":9.95,"end_date":"2026-12-02","end_value":9.88,"change_abs":-0.07,"change_pct":-0.7,"high":10.06,"low":9.81,"points":8},"30":{"window":30,"available":true,"start_date":"2026-11-02","start_value":9.22,"end_date":"2026-12-02","end_value":9.88,"change_abs":0.66,"change_pct":7.16,"high":10.06,"low":8.63,"points":31},"90":{"window":90,"available":true,"start_date":"2026-09-03","start_value":11.05,"end_date":"2026-12-02","end_value":9.88,"change_abs":-1.17,"change_pct":-10.59,"high":11.07,"low":8.63,"points":91}},"history_error":null},"dce_futures":{"id":"dce_futures","name":"生猪期货","unit":"元/吨","kind":"market","publisher":"大连商品交易所（东财 + 新浪双源）","freq":"交易日；盘中浏览器直连","trade_date":"2026-12-02","main":"LH2703","price":9465.0,"prev":9490.0,"chg":-25.0,"pct":-0.26,"open":9435.0,"high":9485.0,"low":9315.0,"contracts":[{"code":"LH2701","name":"生猪2701","close":9810.0,"prev_settle":9905.0,"change_abs":-95.0,"change_pct":-0.96,"open":9835.0,"high":9860.0,"low":9670.0,"volume":54117,"open_interest":69833,"settle":9760.0},{"code":"LH2703","name":"生猪2703","close":9465.0,"prev_settle":9490.0,"change_abs":-25.0,"change_pct":-0.26,"open":9435.0,"high":9485.0,"low":9315.0,"volume":184084,"open_interest":240186,"settle":9405.0},{"code":"LH2705","name":"生猪2705","close":10585.0,"prev_settle":10560.0,"change_abs":25.0,"change_pct":0.24,"open":10555.0,"high":10615.0,"low":10400.0,"volume":23525,"open_interest":77457,"settle":10505.0},{"code":"LH2707","name":"生猪2707","close":11795.0,"prev_settle":11740.0,"change_abs":55.0,"change_pct":0.47,"open":11715.0,"high":11845.0,"low":11620.0,"volume":12109,"open_interest":53814,"settle":11730.0},{"code":"LH2709","name":"生猪2709","close":12775.0,"prev_settle":12715.0,"change_abs":60.0,"change_pct":0.47,"open":12715.0,"high":12810.0,"low":12645.0,"volume":5745,"open_interest":43511,"settle":12730.0},{"code":"LH2711","name":"生猪2711","close":13000.0,"prev_settle":12935.0,"change_abs":65.0,"change_pct":0.5,"open":12950.0,"high":13020.0,"low":12920.0,"volume":3267,"open_interest":7660,"settle":12980.0}],"total_oi":492461,"total_vol":282847,"daily":[["2026-09-02",12335.0],["2026-09-03",12345.0],["2026-09-04",12385.0],["2026-09-07",12410.0],["2026-09-08",12420.0],["2026-09-09",12285.0],["2026-09-10",12185.0],["2026-09-11",12130.0],["2026-09-14",11910.0],["2026-09-15",11680.0],["2026-09-16",11670.0],["2026-09-17",11760.0],["2026-09-18",11610.0],["2026-09-21",11615.0],["2026-09-22",11730.0],["2026-09-23",11685.0],["2026-09-24",11495.0],["2026-09-28",11150.0],["2026-09-29",11245.0],["2026-09-30",11260.0],["2026-10-08",10985.0],["2026-10-09",11070.0],["2026-10-12",10750.0],["2026-10-13",10495.0],["2026-10-14",10260.0],["2026-10-15",10240.0],["2026-10-16",10240.0],["2026-10-19",10100.0],["2026-10-20",9885.0],["2026-10-21",10035.0],["2026-10-22",9830.0],["2026-10-23",9710.0],["2026-10-26",9380.0],["2026-10-27",9805.0],["2026-10-28",9610.0],["2026-10-29",9350.0],["2026-10-30",9340.0],["2026-11-02",9375.0],["2026-11-03",9055.0],["2026-11-04",9115.0],["2026-11-05",9075.0],["2026-11-06",9160.0],["2026-11-09",9265.0],["2026-11-10",9305.0],["2026-11-11",9580.0],["2026-11-12",9495.0],["2026-11-13",9645.0],["2026-11-16",9575.0],["2026-11-17",9280.0],["2026-11-18",9160.0],["2026-11-19",9170.0],["2026-11-20",9215.0],["2026-11-23",9700.0],["2026-11-24",9620.0],["2026-11-25",9440.0],["2026-11-26",9495.0],["2026-11-27",9560.0],["2026-11-30",9550.0],["2026-12-01",9435.0],["2026-12-02",9465.0]],"cross_check":{"matched":6,"conflicts":[]}},"cull_sow_ratio":{"id":"cull_sow_ratio","name":"淘汰母猪 / 商品猪","unit":"%","kind":"third_party","publisher":"上海钢联 Mysteel","freq":"日度（10:00–14:00 陆续发布）","date":"2026-12-02","value":67.3,"prev":67.3,"median_price":6.65,"spot_used":9.88,"discount_ref":68.5,"source_kind":"national_ratio","regions":[{"name":"江西","price":6.8,"discount":null,"date":"2026-12-02","title":"Mysteel：江西市场淘汰母猪挂牌价格平稳","url":"https://ncp.mysteel.com/a/26120209/03E87AFED2CA0B6C.html"},{"name":"湖北","price":6.5,"discount":null,"date":"2026-12-02","title":"Mysteel：湖北市场淘汰母猪最新价格保持平稳","url":"https://ncp.mysteel.com/a/26120210/15959BFD991E4A37.html"},{"name":"四川","price":7.21,"discount":68.5,"date":"2026-12-01","title":"Mysteel：四川市场淘汰母猪价格较昨日上调","url":"https://ncp.mysteel.com/a/26120113/C0D47876C9331D34.html"},{"name":"贵州","price":null,"discount":null,"date":"2026-12-01","title":"Mysteel：贵州市场淘汰母猪价格上调","url":"https://ncp.mysteel.com/a/26120113/102885702941AC21.html"}],"series":[["2026-12-02",67.3]]},"frozen_inventory":{"id":"frozen_inventory","name":"冻品库容率","unit":"%","kind":"third_party","publisher":"涌益咨询","freq":"周度（底层为周度样本调研）","date":"2026-11-29","value":21.16,"prev":null,"series":[["2026-11-29",21.16]],"sources":[{"id":"yongyi","label":"涌益咨询","value":21.16,"prev":null,"date":"2026-11-29","series":[["2026-11-29",21.16]],"url":"","title":""},{"id":"unknown","label":"未标注机构","value":29.97,"prev":null,"date":"2026-11-27","series":[["2026-11-27",29.97]],"url":"http://futures.eastmoney.com/a/202612023944934344.html","title":"农产品 | 红枣：产地收购价格走弱 盘面继续探底"},{"id":"mysteel","label":"上海钢联 Mysteel","value":31.23,"prev":null,"date":"2026-11-08","series":[["2026-11-08",31.23]],"url":"","title":""},{"id":"sci","label":"卓创资讯","value":26.49,"prev":null,"date":"2026-10-29","series":[["2026-10-29",26.49]],"url":"","title":""}],"article":{"title":"农产品 | 红枣：产地收购价格走弱 盘面继续探底","url":"http://futures.eastmoney.com/a/202612023944934344.html","date":"2026-12-02"}},"sow_inventory":{"id":"sow_inventory","name":"能繁母猪存栏","unit":"万头","kind":"official","publisher":"农业农村部等五部委（国家统计局）","freq":"季度","stat_date":"2026-09-30","publish_date":"2026-10-29","value":3602,"prev":3780,"chg":-178,"pct":-4.7,"yoy":-10.7,"benchmark":3750,"pct_of_benchmark":96.0,"source_url":"https://www.moa.gov.cn/ztzl/szcpxx/jdsj/2026/202609/","points":[{"date":"2024-12-31","label":"2024年四季度末","value":4078,"yoy":-1.6,"mom":0.4,"bench":104.6,"publish":"2025-01-20"},{"date":"2025-03-31","label":"2025年1季度末","value":4039,"yoy":1.2,"mom":-1.0,"bench":103.6,"publish":"2025-04-25"},{"date":"2025-06-30","label":"2025年二季度末","value":4043,"yoy":0.1,"mom":0.1,"bench":103.7,"publish":"2025-07-21"},{"date":"2025-09-30","label":"2025年三季度末","value":4035,"yoy":-0.7,"mom":-0.2,"bench":103.5,"publish":"2025-10-20"},{"date":"2025-12-31","label":"2025年四季度末","value":3961,"yoy":-2.9,"mom":-1.8,"bench":101.6,"publish":"2026-01-20"},{"date":"2026-03-31","label":"2026年一季度末","value":3904,"yoy":-3.3,"mom":-1.5,"bench":100.1,"publish":"2026-04-27"},{"date":"2026-06-30","label":"2026年二季度末","value":3780,"yoy":-6.5,"mom":-3.2,"bench":100.8,"publish":"2026-07-23"},{"date":"2026-09-30","label":"2026年3季度末","value":3602,"yoy":-10.7,"mom":-4.7,"bench":96.0,"publish":"2026-10-29"}]}},"news":{"generated_at":"2026-12-02T22:07:37+08:00","date":"2026-12-02","items":[{"title":"唐人神：关于子公司增资扩股的进展公告","date":"2026-12-02 21:26","url":"http://finance.eastmoney.com/a/202612023945650679.html","tag":"唐人神","summary":"证券日报网讯12月2日，唐人神发布公告称，郴州湘大骆驼饲料有限公司已完成增资的工商变更手续，并取得郴州市市场监督管理局换发的《营业执照》。"},{"title":"大北农：截至11月30日公司累计回购股份2030000股","date":"2026-12-02 20:46","url":"http://finance.eastmoney.com/a/202612023945611060.html","tag":"大北农","summary":"证券日报网讯12月2日，大北农发布公告称，截至2026年11月30日，公司通过股份回购专用证券账户以集中竞价方式实施回购股份，回购股份数量为2,030,000股，占公司总股本的0.047%，最高成交价为3.01元/股，最低成交价为2.92元"},{"title":"新疆养猪龙头天康生物换帅，总经理许衡接任董事长","date":"2026-12-02 20:02","url":"http://finance.eastmoney.com/a/202612023945563269.html","tag":"天康生物","summary":"2024年5月，张杰兼任天康生物党委书记、董事长。 相较之下，许衡的履历更多集中在天康生物内部经营管理。"},{"title":"粤海饲料：截至11月30日公司尚未实施股份回购","date":"2026-12-02 18:58","url":"http://finance.eastmoney.com/a/202612023945526798.html","tag":"行业","summary":"证券日报网讯12月2日，粤海饲料发布公告称，截至2026年11月30日，公司尚未实施股份回购。"},{"title":"海大集团大宗交易成交126.71万股 成交额6092.18万元","date":"2026-12-02 18:45","url":"http://finance.eastmoney.com/a/202612023945490523.html","tag":"海大集团","summary":"海大集团12月2日大宗交易平台出现一笔成交，成交量126.71万股，成交金额6092.18万元，大宗交易成交价为48.08元，相对今日收盘价折价0.50%。该笔交易的买卖双方均为机构专用席位。"},{"title":"大北农:关于回购股份进展情况的公告","date":"2026-12-02 18:33","url":"https://data.eastmoney.com/notices/detail/002385/AN202612021832306546.html","tag":"大北农·公告","summary":""},{"title":"牧原股份:H股公告(翌日披露报表)","date":"2026-12-02 18:30","url":"https://data.eastmoney.com/notices/detail/002714/AN202612021832306446.html","tag":"牧原股份·公告","summary":""},{"title":"牧原股份：12月2日斥资103.97万港元回购2.71万股","date":"2026-12-02 18:17","url":"http://finance.eastmoney.com/a/202612023945470978.html","tag":"牧原股份","summary":"21财经12月2日电，牧原股份（02714.HK）发布翌日披露报表，12月2日，公司回购2.71万股H股，每股最高回购价为38.56港元，每股最低回购价为37.98港元，付出的总代价为103.97万港元。本次回购股份拟持作库存股份。"},{"title":"摩根大通在牧原股份的H股好仓比例上升0.10%至10.04%","date":"2026-12-02 17:23","url":"http://finance.eastmoney.com/a/202612023945435598.html","tag":"牧原股份","summary":"（摩根大通）在牧原股份的H股好仓（L）比例于11月27日从9.94%上升至10.04%。"},{"title":"粤海饲料：截至2026年11月30日公司尚未实施股份回购","date":"2026-12-02 16:34","url":"http://finance.eastmoney.com/a/202612023945386037.html","tag":"行业","summary":"21财经12月2日电，粤海饲料公告，截至2026年11月30日，公司尚未通过回购专用证券账户以集中竞价交易方式回购公司股份。本次回购股份资金来源为公司自有资金及自筹资金。后续公司将在回购期限内根据市场情况择机做出回购决策并予以实施。"},{"title":"大宗交易：海大集团成交6092.18万元，折价0.50%（12-2）","date":"2026-12-02 16:32","url":"http://stock.eastmoney.com/a/202612023945379477.html","tag":"海大集团","summary":"2026年12月2日，海大集团发生1笔大宗交易，共成交126.71万股，成交金额6092.18万元，占其流通市值比例为0.08%。 该笔大宗交易成交均价48.08元，较该股当日收盘价48.32元折价0.50%。 其中，机构席位买入126.7"},{"title":"金新农：股票交易异常波动","date":"2026-12-01 21:19","url":"http://finance.eastmoney.com/a/202612013944374077.html","tag":"金新农","summary":"证券日报网讯12月1日，金新农发布公告称，公司股票于2026年11月27日、11月30日、12月1日连续3个交易日收盘价格跌幅偏离值累计超过20%，根据《深圳证券交易所股票上市规则》的有关规定，属于股票交易异常波动情况。"},{"title":"生猪：市场整体供需平衡维持 部分市场价格支撑性强","date":"2026-12-01 21:15","url":"http://futures.eastmoney.com/a/202612013944332855.html","tag":"行业","summary":"申银万国期货12月1日研报指出，全国生猪均价9.98元每公斤，微涨0.06元，广东最高11.14元每公斤，山西最低9.45元每公斤，河南降至9.74元每公斤。北方养殖企业出栏有增有减，南方稳中略减，屠企采购顺畅，计划稳定。市场整体供需平衡维"},{"title":"立华股份：关于实际控制人股份解质押的公告","date":"2026-12-01 21:08","url":"http://finance.eastmoney.com/a/202612013944366555.html","tag":"立华股份","summary":"证券日报网讯12月1日，立华股份发布公告称，公司于近日收到实际控制人程立力先生的通知，获悉其持有的部分股份办理了解质押业务。本次解除质押10000000股，占其所持股份的4.01%，占公司总股本的1.18%。"},{"title":"牧原股份:H股公告(证券变动月报表)","date":"2026-12-01 20:18","url":"https://data.eastmoney.com/notices/detail/002714/AN202612011832266841.html","tag":"牧原股份·公告","summary":""},{"title":"粤海饲料：关于使用部分闲置自有资金进行现金管理到期赎回的公告","date":"2026-12-01 20:10","url":"http://finance.eastmoney.com/a/202612013944286852.html","tag":"行业","summary":"证券日报网讯12月1日，粤海饲料发布公告称，宜兴市天石饲料有限公司使用部分闲置自有资金进行现金管理到期赎回，金额为2,000.00万元，投资收益为1.59万元。"},{"title":"金新农：连续3个交易日收盘价跌幅偏离值累超20%","date":"2026-12-01 18:02","url":"http://finance.eastmoney.com/a/202612013944165265.html","tag":"金新农","summary":"21财经12月1日电，金新农发布股票交易异常波动公告，公司股票于2026年11月27日、11月30日、12月1日连续3个交易日收盘价跌幅偏离值累计超过20%。"},{"title":"金新农:股票交易异常波动暨风险提示公告","date":"2026-12-01 17:53","url":"https://data.eastmoney.com/notices/detail/002548/AN202612011832261214.html","tag":"金新农·公告","summary":""},{"title":"海大集团现2笔大宗交易 合计成交247.32万股","date":"2026-12-01 17:35","url":"http://finance.eastmoney.com/a/202612013944146411.html","tag":"海大集团","summary":"证券时报·数据宝统计显示，海大集团今日收盘价为47.88元，上涨0.76%，日换手率为0.45%，成交额为3.56亿元，全天主力资金净流入950.56万元，近5日该股累计下跌3.08%，近5日资金合计净流入938.24万元。"},{"title":"大宗交易：海大集团成交1.18亿元（12-1）","date":"2026-12-01 16:32","url":"http://stock.eastmoney.com/a/202612013944060769.html","tag":"海大集团","summary":"2026年12月1日，海大集团发生2笔大宗交易，共成交247.32万股，成交金额1.18亿元，占其流通市值比例为0.15%。 2笔大宗交易成交均价47.88元，较该股当日收盘价47.88元持平。 其中，机构席位买入247.32万股，成交额1"},{"title":"金新农(002548)龙虎榜数据(12-01)","date":"2026-12-01 16:26","url":"http://stock.eastmoney.com/a/202612013944054231.html","tag":"金新农","summary":"交易所2026年12月1日公布的交易公开信息显示，金新农因成为连续三个交易日内，跌幅偏离值累计达到20%的证券上榜。金新农当日收报4.73元，涨跌幅-9.90%，换手率15.31%，成交额5.91亿。"},{"title":"【调研快报】新希望接待Lomon等114家机构调研","date":"2026-12-01 16:23","url":"http://stock.eastmoney.com/a/202612013944048939.html","tag":"新希望","summary":"新希望12月1日公告称，11月25日接待Lomon等114家机构调研。接待人员包括新希望六和股份有限公司财务总监 史涵,董事会秘书 赵亮,证券事务代表 白旭波,投资者关系 梁爽,关雪。"},{"title":"新希望：新增产能后续将很快转化为产量与销量，推动海外饲料业务的进一步增长","date":"2026-12-01 15:49","url":"http://finance.eastmoney.com/a/202612013944029431.html","tag":"新希望","summary":"12月1日，新希望在投资者关系活动中表示，今年海外饲料前三季度同比增速达到24%，单独第三季度增速达到21%。 公司在存量市场中的各个核心国家的市场地位比较稳固，在增量市场方面谨慎进入新区域。"},{"title":"新希望：新增产能后续也将很快转化为产量与销量，推动海外饲料业务的进一步增长","date":"2026-12-01 15:46","url":"http://finance.eastmoney.com/a/202612013944028650.html","tag":"新希望","summary":"21财经12月1日电，新希望在投资者关系活动中表示，今年海外饲料前三季度同比增速达到24%，单独第三季度增速达到21%。 公司在存量市场中的各个核心国家的市场地位比较稳固，在增量市场方面谨慎进入新区域。"},{"title":"新希望：如果可转债触发提前回售，公司有能力及时兑付","date":"2026-12-01 15:43","url":"http://bond.eastmoney.com/a/202612013944028965.html","tag":"新希望","summary":"21财经12月1日电，新希望在投资者关系活动中表示，近期债市波动引发市场担忧，但公司饲料业务稳定增长，凭借700多亿的营收规模提供稳定的现金流及阶段性大额流动性支持。养猪业务10月份现金成本降至10.6元/kg，猪价低位略有反弹能实现现金平"},{"title":"新希望:2026年11月25日投资者关系活动记录表","date":"2026-12-01 15:39","url":"https://data.eastmoney.com/notices/detail/000876/AN202612011832253603.html","tag":"新希望·公告","summary":""},{"title":"德州新希望六和农牧有限公司发生工商变更","date":"2026-12-01 13:05","url":"http://finance.eastmoney.com/a/202612013944553427.html","tag":"新希望","summary":"本报讯 （记者 袁传玺）天眼查App显示，近日，德州新希望六和农牧有限公司发生工商变更，新增交银金融资产投资有限公司、中邮金融资产投资有限公司为股东，同时，注册资本由6.3亿元增至约13.36亿元。"},{"title":"新希望：提前归还3.8亿元临时补充流动资金募集资金","date":"2026-12-01 08:59","url":"http://finance.eastmoney.com/a/202612013943813937.html","tag":"新希望","summary":"中证智能财讯 新希望（000876）12月1日公告，截至2026年11月30日，公司已将用于临时补充流动资金的募集资金3.8亿元全部归还至募集资金专户，使用期限未超过12个月。"},{"title":"天康生物：关于董事长辞职的公告","date":"2026-11-30 21:34","url":"http://finance.eastmoney.com/a/202611303943195651.html","tag":"天康生物","summary":"证券日报网讯11月30日，天康生物发布公告称，公司董事会于2026年11月27日收到公司董事、董事长张杰先生的书面辞职报告，张杰先生因工作调整，申请辞去公司第九届董事会董事、董事长职务，同时辞去董事会战略与投资委员会、提名委员会及薪酬与考核"},{"title":"京基智农：关于2027年度为下属公司提供担保额度预计的公告","date":"2026-11-30 20:17","url":"http://finance.eastmoney.com/a/202611303943119220.html","tag":"京基智农","summary":"证券日报网讯11月30日，京基智农发布公告称，为满足公司下属公司（含全资或控股子公司、孙公司，下同）的日常经营和业务发展资金需求，公司下属公司拟向银行等金融机构申请综合授信，为保障前述业务的顺利进行，2027年度公司预计为下属公司提供合计不"},{"title":"天康生物：关于选举董事长、补选非独立董事的公告","date":"2026-11-30 20:02","url":"http://finance.eastmoney.com/a/202611303943100655.html","tag":"天康生物","summary":"证券日报网讯11月30日，天康生物发布公告称，鉴于公司原董事长张杰先生2026年11月27日辞去董事长职务，公司于2026年11月30日召开第九届董事会第十二次（临时）会议，审议通过了《关于选举许衡先生为公司董事长的议案》，公司董事会同意选"},{"title":"京基智农：关于召开2026年第五次临时股东会的通知","date":"2026-11-30 20:02","url":"http://finance.eastmoney.com/a/202611303943097931.html","tag":"京基智农","summary":"证券日报网讯11月30日，京基智农发布公告称，公司将于2026年12月16日召开2026年第五次临时股东会。"},{"title":"京基智农：第十一届董事会第二十三次临时会议决议公告","date":"2026-11-30 20:02","url":"http://finance.eastmoney.com/a/202611303943097770.html","tag":"京基智农","summary":"证券日报网讯11月30日，京基智农发布公告称，公司于2026年11月30日召开第十一届董事会第二十三次临时会议，审议通过《关于2027年度为下属公司提供担保额度预计的议案》《关于提请召开2026年第五次临时股东会的议案》。"},{"title":"温氏股份：关于控股子公司收到全国中小企业股份转让系统同意挂牌函的公告","date":"2026-11-30 19:25","url":"http://finance.eastmoney.com/a/202611303943045255.html","tag":"温氏股份","summary":"证券日报网讯11月30日，温氏股份发布公告称，公司控股子公司江苏京海农牧股份有限公司收到全国股转公司出具的同意挂牌函，同意其股票公开转让并在全国股转系统挂牌，交易方式为集合竞价，函件自出具之日起12个月内有效。"},{"title":"天康生物：选举许衡为董事长","date":"2026-11-30 18:46","url":"http://finance.eastmoney.com/a/202611303942997866.html","tag":"天康生物","summary":"21财经11月30日电，天康生物公告，公司于2026年11月30日召开第九届董事会第十二次（临时）会议，选举许衡为公司第九届董事会董事长，任期自董事会审议通过之日起至第九届董事会任期届满之日止。同时，会议同意提名李俊明、段伟为第九届董事会非"},{"title":"天康生物：张杰辞去董事长等职位","date":"2026-11-30 18:46","url":"http://finance.eastmoney.com/a/202611303942996367.html","tag":"天康生物","summary":"21财经11月30日电，天康生物公告，公司董事会收到董事、董事长张杰的书面辞职报告。张杰因工作调整，申请辞去公司第九届董事会董事、董事长及董事会战略与投资委员会、提名委员会、薪酬与考核委员会委员职务，辞职后不再担任公司任何职务。"},{"title":"牧原股份：11月30日斥资233.83万港元回购6.18万股","date":"2026-11-30 17:47","url":"http://finance.eastmoney.com/a/202611303942961455.html","tag":"牧原股份","summary":"21财经11月30日电，牧原股份（02714.HK）发布翌日披露报表，11月30日，公司回购6.18万股，每股最高回购价38.32港元，每股最低回购价37.48港元，付出的总代价为233.83万港元。相关回购股份拟持作库存股份。"},{"title":"神农集团：因激励对象离职或绩效考核未达标回购注销47.71万股限制性股票","date":"2026-11-30 17:47","url":"http://finance.eastmoney.com/a/202611303942961914.html","tag":"神农集团","summary":"21财经11月30日电，神农集团公告，回购注销47.71万股限制性股票。本次回购注销原因为激励对象离职或个人层面绩效考核未达标或未完全达标。 本次回购注销金额合计约为809.09万元。本次回购注销完成后，公司总股本由52623.06万股减少"},{"title":"猪价11月上旬创近十年新低，质量主动ETF华夏逆势配置牧原股份","date":"2026-11-30 16:47","url":"http://fund.eastmoney.com/a/202611303943354348.html","tag":"牧原股份","summary":"牧原股份是养殖行业龙头之一，2026年三季度经营活动现金流净额约52亿元，较二季度的-13亿元环比改善约65亿元，显示出龙头的经营韧性。 根据11月30日上交所公布的PCF清单，牧原股份为质量主动ETF华夏（581030）配置的标的之一。"},{"title":"温氏股份：子公司京海股份收到全国股转公司同意挂牌函","date":"2026-11-30 16:33","url":"http://finance.eastmoney.com/a/202611303942887618.html","tag":"温氏股份","summary":"上证报中国证券网讯（记者 潘建樑）温氏股份晚间公告，公司控股子公司京海股份于近日收到全国中小企业股份转让系统有限责任公司（以下简称“全国股转公司”）出具的《关于同意江苏京海农牧股份有限公司股票公开转让并在全国股转系统挂牌的函》，全国股转公司"},{"title":"大北农：控股子公司大豆产品获批阿根廷种植许可","date":"2026-11-30 15:50","url":"http://finance.eastmoney.com/a/202611303942836090.html","tag":"大北农","summary":"大北农(002385.SZ)公告称，公司控股子公司大北农生物研发的转基因抗虫耐除草剂大豆转化事件DBN9004×DBN8002×DBN8205通过阿根廷安全评价审查，正式获批种植许可。"},{"title":"温氏股份：控股子公司京海股份获新三板同意挂牌函","date":"2026-11-30 15:46","url":"http://finance.eastmoney.com/a/202611303942834323.html","tag":"温氏股份","summary":"温氏股份(300498.SZ)公告称，公司控股子公司江苏京海农牧股份有限公司收到全国股转公司出具的同意挂牌函，同意其股票公开转让并在全国中小企业股份转让系统挂牌，交易方式为集合竞价。京海股份主营白羽肉鸡父母代种雏、商品代鸡苗的生产与销售。"},{"title":"天康生物董事长张杰辞职","date":"2026-11-30 00:00","url":"http://finance.eastmoney.com/a/202611303943128315.html","tag":"天康生物","summary":"北京商报讯（记者 董亮 实习记者 胡庆姝）11月30日晚间，天康生物（002100 ）披露公告称，公司董事会于2026年11月27日收到公司董事、董事长张杰的书面辞职报告，张杰因工作调整，申请辞去公司第九届董事会董事、董事长职务，同时辞去董"}],"counts":{"total":43,"industry":4,"company":39}},"health":{"hog_spot":{"status":"ok","series_points":367,"checked_at":"2026-12-02T22:07:42+08:00"},"dce_futures":{"status":"ok","contracts":6,"conflicts":0,"checked_at":"2026-12-02T22:07:42+08:00"},"cull_sow_ratio":{"status":"ok","articles":7,"fresh":2,"regions":4,"checked_at":"2026-12-02T22:07:42+08:00"},"frozen_inventory":{"status":"ok","publishers":4,"new_records":1,"checked_at":"2026-12-02T22:07:42+08:00"},"sow_inventory":{"status":"ok","checked_at":"2026-12-02T22:07:37+08:00","note":"季度发布，沿用上一期"},"news":{"status":"ok","checked_at":"2026-12-02T22:07:42+08:00","items":43}},"version":"202612022207"};
+let DATA = adapt($RAW);
+
+/* ========== 数据适配：latest.json → 视图结构 ========== */
+function adapt(j){
+  const M=(j&&j.modules)||{}, H=(j&&j.health)||{};
+  const sp=M.hog_spot||{}, fu=M.dce_futures||{}, cu=M.cull_sow_ratio||{},
+        fr=M.frozen_inventory||{}, so=M.sow_inventory||{};
+  const win={};
+  Object.keys(sp.windows||{}).forEach(k=>{const w=sp.windows[k];
+    win[k]={change_pct:w.change_pct||0,change_abs:w.change_abs||0,high:w.high||0,low:w.low||0};});
+  const spot={
+    value:sp.value||0,prev:sp.prev||0,chg:sp.chg||0,pct:sp.pct||0,yoy:sp.yoy||0,mom:sp.mom||0,
+    stat_date:sp.stat_date||'',unit:sp.unit||'元/公斤',
+    series:(sp.series||[]).slice(-120),windows:win,
+    pig_feed_ratio:+(sp.pig_feed_ratio||0),extras:sp.extras||{}
+  };
+  const contracts=(fu.contracts||[]).map(c=>({code:c.code,close:c.close,change_abs:c.change_abs,
+    change_pct:c.change_pct,volume:c.volume,open_interest:c.open_interest}));
+  const futures={
+    price:fu.price||0,prev:fu.prev||0,chg:fu.chg||0,pct:fu.pct||0,
+    open:fu.open||0,high:fu.high||0,low:fu.low||0,main:fu.main||'',
+    trade_date:fu.trade_date||'',contracts:contracts,
+    total_oi:fu.total_oi||0,total_vol:fu.total_vol||0,
+    daily:fu.daily||[],intraday:loadIntra(fu.trade_date)
+  };
+  const fres=(fr.sources||[]).filter(s=>s.id!=='unknown').map(s=>({
+    id:s.id,name:s.label||s.id,date:s.date,value:s.value,
+    sample:/涌益/.test(s.label||'')?'样本屠宰企业':'重点屠宰企业',
+    prev:(s.series&&s.series.length>1)?s.series[s.series.length-2][1]:s.value
+  }));
+  const frozen={sources:fres,series:fr.series||[],date:fr.date||''};
+  const cull={value:cu.value||0,prev:cu.prev||0,date:cu.date||'',
+    series:cu.series||[],median:cu.median_price,ref:cu.discount_ref,
+    regions:(cu.regions||[]).map(r=>({name:r.name,price:r.price,
+      disc:r.discount?r.discount+'折':'—',
+      chg:/上调/.test(r.title||'')?'上调':(/下调/.test(r.title||'')?'下调':'持平')}))};
+  const sow={value:so.value||0,benchmark:so.benchmark||3750,qoq:so.pct||0,yoy:so.yoy||0,
+    date:so.stat_date||'',publish:so.publish_date||'',
+    points:(so.points||[]).map(p=>({d:(p.label||p.date||'').replace('年','/').replace('季度末',''),
+                                   v:p.value}))};
+  const news=((j.news&&j.news.items)||[]).map(n=>{
+    const tag=n.tag||'行业';
+    return {company:tag.split('·')[0]||'行业',kind:/公告/.test(tag)?'公告':'资讯',
+            title:n.title,url:n.url||'',time:String(n.date||'').slice(5,16)};
+  });
+  return {meta:{generated_at:(j&&j.generated_at)||'',version:(j&&j.version)||''},
+          health:H,spot:spot,futures:futures,frozen:frozen,cull:cull,sow:sow,news:news};
+}
+
+const HEALTH_NAME={hog_spot:'生猪均价',dce_futures:'生猪期货',frozen_inventory:'冻品库容',
+  cull_sow_ratio:'淘汰母猪',sow_inventory:'能繁母猪',news:'行业资讯'};
+function healthRows(){
+  return Object.keys(HEALTH_NAME).map(k=>{
+    const h=DATA.health[k]||{}, st=h.status||'ok';
+    const dot=st==='ok'?'ok':(st==='stale'?'warn':'bad');
+    const at=(h.checked_at||'').slice(11,16);
+    return {key:k,name:HEALTH_NAME[k],status:st,dot:dot,
+            time:k==='dce_futures'?'实时':(at||'—')};
+  });
+}
+function healthSummary(){
+  const rows=healthRows(), bad=rows.filter(r=>r.status!=='ok').length;
+  return bad?`${bad} 项滞后`:'全部正常';
+}
+
+
+/* ========== 工具 ========== */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const fmt = (v,d=0)=>Number(v).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn = v=>v>0?'+':'';
+const cls = v=>v>0?'up':(v<0?'down':'flat');
+const arrow = v=>v>0?'▲':(v<0?'▼':'—');
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)}
+
+/* ========== 轻量图表 ========== */
+function smoothPath(pts,k=.16){
+  if(pts.length<2) return '';
+  let d=`M${pts[0][0].toFixed(2)},${pts[0][1].toFixed(2)}`;
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    const c1x=p1[0]+(p2[0]-p0[0])*k, c1y=p1[1]+(p2[1]-p0[1])*k;
+    const c2x=p2[0]-(p3[0]-p1[0])*k, c2y=p2[1]-(p3[1]-p1[1])*k;
+    d+=` C${c1x.toFixed(2)},${c1y.toFixed(2)} ${c2x.toFixed(2)},${c2y.toFixed(2)} ${p2[0].toFixed(2)},${p2[1].toFixed(2)}`;
+  }
+  return d;
+}
+function chartSVG(values,opt={}){
+  const w=opt.w||340,h=opt.h||110,padX=opt.padX??4,padY=opt.padY??10;
+  const color=opt.color||'#F5334E', id=opt.id||('g'+Math.random().toString(36).slice(2,8));
+  const min=Math.min(...values),max=Math.max(...values),span=(max-min)||1;
+  const X=i=>padX+i*(w-padX*2)/Math.max(1,values.length-1);
+  const Y=v=>h-padY-(v-min)/span*(h-padY*2);
+  const pts=values.map((v,i)=>[X(i),Y(v)]);
+  const line=smoothPath(pts);
+  const area=`${line} L${X(values.length-1).toFixed(2)},${h} L${X(0).toFixed(2)},${h} Z`;
+  const lp=pts[pts.length-1];
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${color}" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    ${opt.fill!==false?`<path d="${area}" fill="url(#${id})"/>`:''}
+    <path d="${line}" fill="none" stroke="${color}" stroke-width="${opt.lw||2}" stroke-linecap="round" stroke-linejoin="round"/>
+    ${opt.last!==false?`<circle cx="${lp[0].toFixed(2)}" cy="${lp[1].toFixed(2)}" r="3.2" fill="#fff" stroke="${color}" stroke-width="2"/>`:''}
+    ${opt.ref!=null?`<line x1="0" x2="${w}" y1="${Y(opt.ref)}" y2="${Y(opt.ref)}" stroke="#C9CDD4" stroke-width="1" stroke-dasharray="4 4"/>`:''}`;
+}
+function mountChart(el,values,opt){ el.innerHTML=`<svg viewBox="0 0 ${opt.w||340} ${opt.h||110}" width="100%" height="100%" preserveAspectRatio="none">${chartSVG(values,opt)}</svg>`; }
+
+/* ========== 首页卡片 ========== */
+function cardSpot(){
+  const s=DATA.spot, c=cls(s.chg);
+  return `<article class="card hero span2" data-detail="spot">
+    <div class="card-in">
+      <div class="kicker"><span>全国外三元 · 出栏均价</span><span class="tag">日更</span></div>
+      <div class="hero-num"><b class="num">${s.value.toFixed(2)}</b><span class="unit">元/公斤</span></div>
+      <div class="delta ${c}">${arrow(s.chg)} ${Math.abs(s.chg).toFixed(2)} <small>${sgn(s.pct)}${s.pct.toFixed(2)}%</small></div>
+      <div class="hero-chart" id="heroChart"></div>
+      <div class="hero-foot">
+        ${Object.entries(s.windows).map(([k,v])=>`<div class="mini-stat"><i>近${k}日</i><b class="${cls(v.change_pct)}">${sgn(v.change_pct)}${v.change_pct.toFixed(2)}%</b></div>`).join('')}
       </div>
     </div>
-    <div class="meta">
-      <div>数据快照生成：<b>2026-12-01T20:14:42+08:00</b></div>
-      <div>自动巡检时刻：<span id="next-check">07:45 / 09:30 / 12:30 / 15:30 / 17:30 / 21:30</span></div>
-      <div>最后巡检：<span id="last-check">读取中…</span></div>
-      <div id="auto-scan" class="auto-scan"></div>
-      <div>模块：官方 1 · 第三方样本 2 · 市场行情 2</div>
-      <div class="offline-tag" hidden>⚠ 离线 · 正在显示最后一次同步的内容</div>
+  </article>`;
+}
+function cardFutures(){
+  const f=DATA.futures, c=cls(f.chg);
+  return `<article class="card" data-detail="futures" data-cat="期货">
+    <div class="card-in">
+      <div class="card-h"><span class="t">生猪期货 · 主力</span><span class="tag live" id="liveTag" hidden>盘中</span></div>
+      <div class="big num" id="futPrice">${fmt(f.price)}</div>
+      <div class="sub" id="futDelta"><span class="${c}">${arrow(f.chg)} ${Math.abs(f.chg)}（${sgn(f.pct)}${f.pct.toFixed(2)}%）</span> · ${f.main}</div>
+      <div class="mini-chart" id="futSpark"></div>
+      <div class="sub" style="margin-top:6px">${f.contracts.length} 个合约 · 持仓 ${fmt(f.total_oi)} 手</div>
     </div>
-  </div>
-
-  <div class="stale-banner"><b>⚠ 数据源异常告警</b><ul><li><b>全国外三元生猪均价</b>：本次采集失败，展示的是上一期成功数据（统计日 2026-11-30）。错误：<span class="mono">RuntimeError: 请求失败 https://xt.yangzhu.vip/data/getzhujiatoday: &lt;urlopen error timed out&gt;</span></li></ul></div>
-  <div id="cache-banner" class="stale-banner" hidden></div>
-
-  <div class="grid">
-    
-<section class="card stale wide">
-  <header class="card-h">
-    <div><h3>全国外三元生猪均价</h3><span class="badge market">市场行情</span></div>
-    <div class="asof">统计日 <b>2026-11-30</b></div>
-  </header>
-  <div class="hero">
-    <div class="hero-v">9.81<span class="unit">元/公斤</span></div>
-    <div class="hero-d flat">
-      ＝ 0 元/公斤
-      <small>（+0.00%）</small>
-    </div>
-    <div class="hero-p">较前一报价日 9.81 元/公斤</div>
-  </div>
-  <div class="chips"><span class="chip "><b>同比</b>-12.64%</span><span class="chip "><b>环比</b>+6.75%</span><span class="chip "><b>元/斤</b>4.91</span></div>
-  <div class="wchips"><span class="wchip up"><b>近7日</b><span class="wv">▲0.25</span><i>+2.62%</i></span><span class="wchip up"><b>近30日</b><span class="wv">▲0.62</span><i>+6.75%</i></span><span class="wchip down"><b>近90日</b><span class="wv">▼1.35</span><i>-12.10%</i></span></div>
-  
-  <div class="range-bar">
-    <div class="range-tabs" role="tablist" aria-label="时间区间">
-      <button type="button" data-w="7" role="tab">近 7 日</button>
-      <button type="button" data-w="30" role="tab" class="on">近 30 日</button>
-      <button type="button" data-w="90" role="tab">近 90 日</button>
-    </div>
-    <div class="range-hint">点按曲线上的任意一点查看当日价格</div>
-  </div>
-  <div class="chart-box">
-    <svg id="spotChart" viewBox="0 0 820 300" preserveAspectRatio="none" aria-label="外三元均价走势"></svg>
-    <div class="chart-tip" id="spotTip" hidden></div>
-  </div>
-  <div class="range-stats" id="spotStats"></div>
-  <p class="chart-src">序列区间 2025-11-29 → 2026-11-30，共 367 个日度点位；同期同发行人同口径。</p>
-  <div class="mini-row"><div class="mini"><span class="mini-l">内三元</span><span class="mini-v">9.96</span><span class="mini-c down">▼0.1</span></div><div class="mini"><span class="mini-l">土杂猪</span><span class="mini-v">9.55</span><span class="mini-c down">▼0.04</span></div></div>
-  <details class="src">
-    <summary>口径与来源</summary>
-    <dl>
-      <dt>统计口径</dt><dd>全国外三元（杜长大）生猪出栏均价，全国综合均价，非省级简单算术平均</dd>
-      <dt>发布主体</dt><dd>中国养猪网（玄田数据）</dd>
-      <dt>样本范围</dt><dd>全国口径综合报价</dd>
-      <dt>更新频率</dt><dd>日度（含周末与节假日，无报价日顺延）</dd>
-      <dt>单日对比</dt><dd>涨跌额 = 当期值 − 上一有效报价日值；幅度 = 涨跌额 ÷ 上期值</dd>
-      <dt>区间对比</dt><dd>N 日变化 = 当期值 − N 个日历日前那一报价日的值（序列无断点，即精确 N 日前）</dd>
-      <dt>历史序列</dt><dd>2025-11-29 → 2026-11-30，367 个日度点位，取自同一接口的「历史」数据集</dd>
-      <dt>数据源</dt><dd><a href="https://xt.yangzhu.vip/manage/datamap/ptype/1/areano/-1.html" target="_blank" rel="noreferrer">https://xt.yangzhu.vip/manage/datamap/ptype/1/areano/-1.html</a></dd>
-      <dt>备注</dt><dd>单位为元/公斤；页面同时提供同比、环比。1元/斤=2元/公斤。</dd>
-    </dl>
-  </details>
-</section>
-<script id="spotData" type="application/json">{"series": [["2025-11-29", 11.21], ["2025-11-30", 11.23], ["2025-12-01", 11.37], ["2025-12-02", 11.47], ["2025-12-03", 11.42], ["2025-12-04", 11.32], ["2025-12-05", 11.27], ["2025-12-06", 11.26], ["2025-12-07", 11.25], ["2025-12-08", 11.31], ["2025-12-09", 11.32], ["2025-12-10", 11.37], ["2025-12-11", 11.42], ["2025-12-12", 11.45], ["2025-12-13", 11.51], ["2025-12-14", 11.56], ["2025-12-15", 11.58], ["2025-12-16", 11.57], ["2025-12-17", 11.53], ["2025-12-18", 11.6], ["2025-12-19", 11.71], ["2025-12-20", 11.63], ["2025-12-21", 11.48], ["2025-12-22", 11.47], ["2025-12-23", 11.49], ["2025-12-24", 11.52], ["2025-12-25", 11.58], ["2025-12-26", 11.59], ["2025-12-27", 11.66], ["2025-12-28", 11.85], ["2025-12-29", 12.19], ["2025-12-30", 12.31], ["2025-12-31", 12.4], ["2026-01-01", 12.76], ["2026-01-02", 12.86], ["2026-01-03", 12.69], ["2026-01-04", 12.54], ["2026-01-05", 12.48], ["2026-01-06", 12.53], ["2026-01-07", 12.54], ["2026-01-08", 12.6], ["2026-01-09", 12.61], ["2026-01-10", 12.63], ["2026-01-11", 12.68], ["2026-01-12", 12.72], ["2026-01-13", 12.73], ["2026-01-14", 12.72], ["2026-01-15", 12.75], ["2026-01-16", 12.76], ["2026-01-17", 12.81], ["2026-01-18", 13.02], ["2026-01-19", 13.2], ["2026-01-20", 13.24], ["2026-01-21", 13.2], ["2026-01-22", 13.0], ["2026-01-23", 12.93], ["2026-01-24", 12.94], ["2026-01-25", 13.07], ["2026-01-26", 13.02], ["2026-01-27", 12.92], ["2026-01-28", 12.85], ["2026-01-29", 12.73], ["2026-01-30", 12.52], ["2026-01-31", 12.3], ["2026-02-01", 12.29], ["2026-02-02", 12.39], ["2026-02-03", 12.59], ["2026-02-04", 12.53], ["2026-02-05", 12.24], ["2026-02-06", 12.12], ["2026-02-07", 12.13], ["2026-02-08", 11.96], ["2026-02-09", 11.95], ["2026-02-10", 11.86], ["2026-02-11", 11.61], ["2026-02-12", 11.57], ["2026-02-13", 11.62], ["2026-02-14", 11.74], ["2026-02-15", 12.56], ["2026-02-16", 12.36], ["2026-02-17", 12.52], ["2026-02-18", 12.33], ["2026-02-19", 12.63], ["2026-02-20", 12.58], ["2026-02-21", 12.55], ["2026-02-22", 12.45], ["2026-02-23", 12.49], ["2026-02-24", 12.1], ["2026-02-25", 11.72], ["2026-02-26", 11.51], ["2026-02-27", 11.31], ["2026-02-28", 11.21], ["2026-03-01", 11.35], ["2026-03-02", 10.89], ["2026-03-03", 10.65], ["2026-03-04", 10.54], ["2026-03-05", 10.58], ["2026-03-06", 10.48], ["2026-03-07", 10.43], ["2026-03-08", 10.41], ["2026-03-09", 10.37], ["2026-03-10", 10.36], ["2026-03-11", 10.29], ["2026-03-12", 10.3], ["2026-03-13", 10.29], ["2026-03-14", 10.31], ["2026-03-15", 10.33], ["2026-03-16", 10.29], ["2026-03-17", 10.3], ["2026-03-18", 10.31], ["2026-03-19", 10.26], ["2026-03-20", 10.24], ["2026-03-21", 10.22], ["2026-03-22", 10.24], ["2026-03-23", 10.26], ["2026-03-24", 10.26], ["2026-03-25", 10.16], ["2026-03-26", 10.23], ["2026-03-27", 10.16], ["2026-03-28", 10.29], ["2026-03-29", 10.1], ["2026-03-30", 10.06], ["2026-03-31", 10.11], ["2026-04-01", 10.09], ["2026-04-02", 10.01], ["2026-04-03", 9.87], ["2026-04-04", 9.84], ["2026-04-05", 9.76], ["2026-04-06", 9.68], ["2026-04-07", 9.63], ["2026-04-08", 9.49], ["2026-04-09", 9.35], ["2026-04-10", 9.18], ["2026-04-11", 9.1], ["2026-04-12", 8.97], ["2026-04-13", 8.81], ["2026-04-14", 8.79], ["2026-04-15", 8.77], ["2026-04-16", 8.83], ["2026-04-17", 9.0], ["2026-04-18", 9.28], ["2026-04-19", 9.63], ["2026-04-20", 9.9], ["2026-04-21", 9.87], ["2026-04-22", 9.7], ["2026-04-23", 9.68], ["2026-04-24", 9.88], ["2026-04-25", 10.2], ["2026-04-26", 10.14], ["2026-04-27", 10.01], ["2026-04-28", 9.89], ["2026-04-29", 9.92], ["2026-04-30", 9.91], ["2026-05-01", 9.82], ["2026-05-02", 9.84], ["2026-05-03", 9.86], ["2026-05-04", 9.89], ["2026-05-05", 9.87], ["2026-05-06", 9.81], ["2026-05-07", 9.75], ["2026-05-08", 9.75], ["2026-05-09", 9.75], ["2026-05-10", 9.73], ["2026-05-11", 9.65], ["2026-05-12", 9.62], ["2026-05-13", 9.63], ["2026-05-14", 9.66], ["2026-05-15", 9.67], ["2026-05-16", 9.64], ["2026-05-17", 9.62], ["2026-05-18", 9.64], ["2026-05-19", 9.65], ["2026-05-20", 9.63], ["2026-05-21", 9.68], ["2026-05-22", 9.66], ["2026-05-23", 9.68], ["2026-05-24", 9.97], ["2026-05-25", 9.74], ["2026-05-26", 9.72], ["2026-05-27", 9.7], ["2026-05-28", 9.67], ["2026-05-29", 9.62], ["2026-05-30", 9.62], ["2026-05-31", 9.64], ["2026-06-01", 9.67], ["2026-06-02", 9.68], ["2026-06-03", 9.68], ["2026-06-04", 9.61], ["2026-06-05", 9.6], ["2026-06-06", 9.6], ["2026-06-07", 9.59], ["2026-06-08", 9.58], ["2026-06-09", 9.6], ["2026-06-10", 9.6], ["2026-06-11", 9.61], ["2026-06-12", 9.61], ["2026-06-13", 9.56], ["2026-06-14", 9.57], ["2026-06-15", 9.56], ["2026-06-16", 9.56], ["2026-06-17", 9.6], ["2026-06-18", 9.63], ["2026-06-19", 9.61], ["2026-06-20", 9.61], ["2026-06-21", 9.59], ["2026-06-22", 9.58], ["2026-06-23", 9.59], ["2026-06-24", 9.53], ["2026-06-25", 9.51], ["2026-06-26", 9.47], ["2026-06-27", 9.52], ["2026-06-28", 9.53], ["2026-06-29", 9.58], ["2026-06-30", 9.85], ["2026-07-01", 10.14], ["2026-07-02", 10.4], ["2026-07-03", 10.44], ["2026-07-04", 10.49], ["2026-07-05", 10.7], ["2026-07-06", 11.06], ["2026-07-07", 11.33], ["2026-07-08", 11.35], ["2026-07-09", 11.33], ["2026-07-10", 11.3], ["2026-07-11", 11.35], ["2026-07-12", 11.4], ["2026-07-13", 11.32], ["2026-07-14", 11.22], ["2026-07-15", 11.14], ["2026-07-16", 11.11], ["2026-07-17", 11.07], ["2026-07-18", 11.07], ["2026-07-19", 11.01], ["2026-07-20", 10.94], ["2026-07-21", 10.89], ["2026-07-22", 10.84], ["2026-07-23", 10.75], ["2026-07-24", 10.69], ["2026-07-25", 10.59], ["2026-07-26", 10.59], ["2026-07-27", 10.52], ["2026-07-28", 10.53], ["2026-07-29", 10.45], ["2026-07-30", 10.39], ["2026-07-31", 10.35], ["2026-08-01", 10.41], ["2026-08-02", 10.51], ["2026-08-03", 10.52], ["2026-08-04", 10.48], ["2026-08-05", 10.4], ["2026-08-06", 10.32], ["2026-08-07", 10.36], ["2026-08-08", 10.48], ["2026-08-09", 10.61], ["2026-08-10", 10.72], ["2026-08-11", 10.71], ["2026-08-12", 10.7], ["2026-08-13", 10.85], ["2026-08-14", 10.87], ["2026-08-15", 10.82], ["2026-08-16", 10.87], ["2026-08-17", 10.94], ["2026-08-18", 11.07], ["2026-08-19", 11.19], ["2026-08-20", 11.28], ["2026-08-21", 11.21], ["2026-08-22", 11.12], ["2026-08-23", 11.15], ["2026-08-24", 11.17], ["2026-08-25", 11.13], ["2026-08-26", 11.04], ["2026-08-27", 10.91], ["2026-08-28", 10.75], ["2026-08-29", 10.65], ["2026-08-30", 10.74], ["2026-08-31", 11.03], ["2026-09-01", 11.16], ["2026-09-02", 11.11], ["2026-09-03", 11.05], ["2026-09-04", 11.03], ["2026-09-05", 11.07], ["2026-09-06", 11.02], ["2026-09-07", 10.92], ["2026-09-08", 10.92], ["2026-09-09", 10.93], ["2026-09-10", 10.96], ["2026-09-11", 10.95], ["2026-09-12", 10.86], ["2026-09-13", 10.79], ["2026-09-14", 10.81], ["2026-09-15", 10.91], ["2026-09-16", 10.86], ["2026-09-17", 10.74], ["2026-09-18", 10.74], ["2026-09-19", 10.74], ["2026-09-20", 10.75], ["2026-09-21", 10.7], ["2026-09-22", 10.65], ["2026-09-23", 10.64], ["2026-09-24", 10.58], ["2026-09-25", 10.44], ["2026-09-26", 10.41], ["2026-09-27", 10.37], ["2026-09-28", 10.32], ["2026-09-29", 10.17], ["2026-09-30", 10.06], ["2026-10-01", 10.15], ["2026-10-02", 10.33], ["2026-10-03", 10.34], ["2026-10-04", 10.28], ["2026-10-05", 10.26], ["2026-10-06", 10.31], ["2026-10-07", 10.33], ["2026-10-08", 10.3], ["2026-10-09", 10.25], ["2026-10-10", 10.24], ["2026-10-11", 10.26], ["2026-10-12", 10.17], ["2026-10-13", 10.1], ["2026-10-14", 9.98], ["2026-10-15", 9.93], ["2026-10-16", 9.88], ["2026-10-17", 9.88], ["2026-10-18", 9.87], ["2026-10-19", 9.94], ["2026-10-20", 9.92], ["2026-10-21", 9.86], ["2026-10-22", 9.77], ["2026-10-23", 9.66], ["2026-10-24", 9.53], ["2026-10-25", 9.48], ["2026-10-26", 9.47], ["2026-10-27", 9.43], ["2026-10-28", 9.33], ["2026-10-29", 9.27], ["2026-10-30", 9.19], ["2026-10-31", 9.19], ["2026-11-01", 9.19], ["2026-11-02", 9.22], ["2026-11-03", 9.13], ["2026-11-04", 9.07], ["2026-11-05", 8.97], ["2026-11-06", 8.83], ["2026-11-07", 8.69], ["2026-11-08", 8.69], ["2026-11-09", 8.63], ["2026-11-10", 8.68], ["2026-11-11", 8.66], ["2026-11-12", 8.68], ["2026-11-13", 8.67], ["2026-11-14", 8.75], ["2026-11-15", 9.01], ["2026-11-16", 9.11], ["2026-11-17", 9.23], ["2026-11-18", 9.32], ["2026-11-19", 9.35], ["2026-11-20", 9.36], ["2026-11-21", 9.37], ["2026-11-22", 9.41], ["2026-11-23", 9.56], ["2026-11-24", 9.72], ["2026-11-25", 9.95], ["2026-11-26", 10.06], ["2026-11-27", 10.0], ["2026-11-28", 9.89], ["2026-11-29", 9.81], ["2026-11-30", 9.81]], "windows": {"7": {"window": 7, "available": true, "start_date": "2026-11-23", "start_value": 9.56, "end_date": "2026-11-30", "end_value": 9.81, "change_abs": 0.25, "change_pct": 2.62, "high": 10.06, "low": 9.72, "points": 7}, "30": {"window": 30, "available": true, "start_date": "2026-10-31", "start_value": 9.19, "end_date": "2026-11-30", "end_value": 9.81, "change_abs": 0.62, "change_pct": 6.75, "high": 10.06, "low": 8.63, "points": 30}, "90": {"window": 90, "available": true, "start_date": "2026-09-01", "start_value": 11.16, "end_date": "2026-11-30", "end_value": 9.81, "change_abs": -1.35, "change_pct": -12.1, "high": 11.11, "low": 8.63, "points": 90}}}</script>
-<section class="card wide">
-  <header class="card-h">
-    <div><h3>大商所生猪期货合约收盘价</h3><span class="badge market">市场行情</span></div>
-    <div class="asof">交易日 <b>2026-12-01</b></div>
-  </header>
-  <div class="hero compact">
-    <div class="hero-v">9,435<span class="unit">元/吨</span></div>
-    <div class="hero-d down">
-      ▼ 180
-      <small>（-1.87%）</small>
-    </div>
-    <div class="hero-p">主力合约 LH2703，对比昨结算 9,615 元/吨</div>
-  </div>
-  <div class="mkt-state closed"><b>已收盘结算</b><span>该交易日已收盘，表中为当日收盘价与结算价。</span></div>
-  <div class="chips"><span class="chip "><b>主力合约</b>LH2703</span><span class="chip "><b>涨跌家数</b>0涨6跌</span><span class="chip "><b>总持仓</b>483,549</span></div>
-  <div class="tbl-wrap">
-    <table class="tbl">
-      <thead><tr>
-        <th>合约</th><th>收盘价</th><th>结算价</th><th>昨结算</th><th>涨跌</th><th>幅度</th><th>成交量</th><th>持仓量</th>
-      </tr></thead>
-      <tbody><tr class=""><td class="mono">LH2701</td><td class="num">9,845</td><td class="num">9,905</td><td class="num">9,955</td><td class="num down">▼ 110</td><td class="num down">-1.10%</td><td class="num">55,294</td><td class="num">71,506</td></tr><tr class="is-main"><td class="mono">LH2703</td><td class="num">9,435</td><td class="num">9,490</td><td class="num">9,615</td><td class="num down">▼ 180</td><td class="num down">-1.87%</td><td class="num">201,025</td><td class="num">235,985</td></tr><tr class=""><td class="mono">LH2705</td><td class="num">10,525</td><td class="num">10,560</td><td class="num">10,685</td><td class="num down">▼ 160</td><td class="num down">-1.50%</td><td class="num">22,348</td><td class="num">74,848</td></tr><tr class=""><td class="mono">LH2707</td><td class="num">11,720</td><td class="num">11,740</td><td class="num">11,850</td><td class="num down">▼ 130</td><td class="num down">-1.10%</td><td class="num">11,601</td><td class="num">52,067</td></tr><tr class=""><td class="mono">LH2709</td><td class="num">12,715</td><td class="num">12,715</td><td class="num">12,795</td><td class="num down">▼ 80</td><td class="num down">-0.63%</td><td class="num">6,290</td><td class="num">42,861</td></tr><tr class=""><td class="mono">LH2711</td><td class="num">12,970</td><td class="num">12,935</td><td class="num">12,985</td><td class="num down">▼ 15</td><td class="num down">-0.12%</td><td class="num">2,625</td><td class="num">6,282</td></tr></tbody>
-    </table>
-  </div>
-  <div class="spark-wrap"><svg class="spark" viewBox="0 0 520 90" preserveAspectRatio="none" role="img">
-  <polygon points="8,82 8.0,8.0 29.9,9.2 51.8,9.2 73.7,17.8 95.7,31.0 117.6,21.8 139.5,34.4 161.4,41.8 183.3,62.0 205.2,35.9 227.1,47.9 249.0,63.9 271.0,64.5 292.9,62.3 314.8,82.0 336.7,78.3 358.6,80.8 380.5,75.6 402.4,66.6 424.3,45.8 446.3,59.0 468.2,51.0 490.1,43.0 512.0,58.7 512.0,82" fill="#2c7fb8" opacity="0.10"/>
-  <polyline points="8.0,8.0 29.9,9.2 51.8,9.2 73.7,17.8 95.7,31.0 117.6,21.8 139.5,34.4 161.4,41.8 183.3,62.0 205.2,35.9 227.1,47.9 249.0,63.9 271.0,64.5 292.9,62.3 314.8,82.0 336.7,78.3 358.6,80.8 380.5,75.6 402.4,66.6 424.3,45.8 446.3,59.0 468.2,51.0 490.1,43.0 512.0,58.7" fill="none" stroke="#2c7fb8" stroke-width="2.2" stroke-linejoin="round"/>
-  <circle cx="512.0" cy="58.7" r="2.6" fill="#2c7fb8"/>
-</svg>
-<div class="spark-axis"><span>2026-10-14</span><span>低 9,055 / 高 10,260</span><span>2026-12-01</span></div></div>
-  <p class="inline-note">双源交叉校验：6/6 个合约收盘价一致，无分歧。收盘价用于看盈亏方向，<b>结算价</b>才是交易所划转保证金与计算下一交易日涨跌停板的基准。</p>
-  <details class="src">
-    <summary>口径与来源</summary>
-    <dl>
-      <dt>统计口径</dt><dd>大连商品交易所生猪期货（代码 lh）全部挂牌合约日收盘价与结算价</dd>
-      <dt>发布主体</dt><dd>大连商品交易所（行情经东方财富行情接口镜像）</dd>
-      <dt>合约范围</dt><dd>6 个活跃合约（按持仓量滚动，摘牌自动剔除）</dd>
-      <dt>更新频率</dt><dd>每交易日 15:00 收盘后</dd>
-      <dt>对比规则</dt><dd>涨跌 = 当日收盘价 − 上一交易日结算价；幅度 = 涨跌 ÷ 上一交易日结算价</dd>
-      <dt>交叉校验</dt><dd>东方财富行情接口（大商所日行情镜像）、新浪财经行情接口</dd>
-      <dt>数据源</dt><dd><a href="https://futsseapi.eastmoney.com/list/114" target="_blank" rel="noreferrer">https://futsseapi.eastmoney.com/list/114</a></dd>
-      <dt>备注</dt><dd>收盘价与结算价是两个概念：交易所日内盈亏按结算价计算，看板同时给出两者。</dd>
-    </dl>
-  </details>
-</section>
-<section class="card wide">
-  <header class="card-h">
-    <div><h3>能繁母猪存栏</h3><span class="badge official">官方发布</span></div>
-    <div class="asof">统计截止 <b>2026-09-30</b> · 发布 <b>2026-10-29</b></div>
-  </header>
-  <div class="hero compact">
-    <div class="hero-v">3,602<span class="unit">万头</span></div>
-    <div class="hero-d down">▼ -178 万头</div>
-    <div class="hero-p">2026年3季度末，对比 2026年二季度末</div>
-  </div>
-  <div class="chips"><span class="chip "><b>同比</b>-10.7%</span><span class="chip "><b>环比(官方)</b>-4.7%</span><span class="chip "><b>占保有量</b>96.0%</span></div>
-  <div class="gauge">
-    <div class="gauge-track">
-      <div class="gauge-green" style="left:76.67%;width:9.17%"></div>
-      <div class="gauge-mark" style="left:80.00%"></div>
-    </div>
-    <div class="gauge-legend">
-      <span>0</span><span>绿色合理区间 92%~103%</span>
-      <span>正常保有量 3,750 万头</span><span>120%</span>
-    </div>
-    <p class="inline-note">当前为正常保有量的 <b>96.0%</b>，处于<b>绿色合理区间</b>。
-      保有量目标由 《生猪产能综合调控实施方案（2026年修订）》（农牧发〔2026〕6号）（2026-05-14）设定为 3,750 万头 左右，
-      较 2024 年 2 月的 3900 万头下调。</p>
-  </div>
-  <div class="tbl-wrap">
-    <table class="tbl">
-      <thead><tr><th>期末</th><th>存栏(万头)</th><th>环比(官方)</th><th>同比(官方)</th><th>占保有量</th><th>发布日期</th></tr></thead>
-      <tbody><tr><td>2026年3季度末</td><td class="num">3,602</td><td class="num down">-4.7%</td><td class="num down">-10.7%</td><td class="num">96.0%</td><td class="mono dim">2026-10-29</td></tr><tr><td>2026年二季度末</td><td class="num">3,780</td><td class="num down">-3.2%</td><td class="num down">-6.5%</td><td class="num">100.8%</td><td class="mono dim">2026-07-23</td></tr><tr><td>2026年一季度末</td><td class="num">3,904</td><td class="num down">-1.5%</td><td class="num down">-3.3%</td><td class="num">100.1%</td><td class="mono dim">2026-04-27</td></tr><tr><td>2025年四季度末</td><td class="num">3,961</td><td class="num down">-1.8%</td><td class="num down">-2.9%</td><td class="num">101.6%</td><td class="mono dim">2026-01-20</td></tr><tr><td>2025年三季度末</td><td class="num">4,035</td><td class="num down">-0.2%</td><td class="num down">-0.7%</td><td class="num">103.5%</td><td class="mono dim">2025-10-20</td></tr><tr><td>2025年二季度末</td><td class="num">4,043</td><td class="num up">+0.1%</td><td class="num up">+0.1%</td><td class="num">103.7%</td><td class="mono dim">2025-07-21</td></tr><tr><td>2025年1季度末</td><td class="num">4,039</td><td class="num down">-1.0%</td><td class="num up">+1.2%</td><td class="num">103.6%</td><td class="mono dim">2025-04-25</td></tr><tr><td>2024年四季度末</td><td class="num">4,078</td><td class="num up">+0.4%</td><td class="num down">-1.6%</td><td class="num">104.6%</td><td class="mono dim">2025-01-20</td></tr></tbody>
-    </table>
-  </div>
-  
-  <div class="subbox">
-    <h4>下一期官方发布</h4>
-    <ul class="tight"><li><b>2026年4季度末</b> · 预计 <span class="mono">2027-01-20</span> · 国家统计局季度发布 + 五部委《生猪产品数据（2026年12月）》 · <span class="pill pending">待发布</span></li></ul>
-    <p class="dim">官方备注原文：季度末月份能繁母猪存栏量为国家统计局数据；非季度末月份，以国家统计局季度末数据为基数，根据农业农村部定点监测的能繁母猪存栏月度环比变化率推算得出。故非季末月无绝对值属正常。</p>
-    <p class="dim">季度末能繁母猪绝对值只在季末月的五部委《生猪产品数据》中出现。媒体标题常简写为「国家统计局：…」，正式引用应写「五部委联合发布（国家统计局数据）」。</p>
-  </div>
-  
-  <div class="subbox thirdparty">
-    <h4>对照：第三方样本口径 <span class="badge thirdparty">非官方</span></h4>
-    <p>Mysteel 样本能繁母猪存栏 — 样本 钢联综合养殖场样本（口径随月份有 173 家 / 208 家等表述）；2026年8月底 存栏
-      <b>482.87 万头</b>，环比 <b class="down">-2.94%</b>。</p>
-    <p class="dim">第三方样本口径，绝不可与全国官方存栏混淆。该样本自2025年7月高点527.26万头累计去化约9.20%（另有口径称2026年9月样本478.73万头、环比-0.86%）。</p>
-    <p class="dim">三方规模场单月环比（2026年8月（规模场样本单月环比））：卓创 -1.67% · 钢联 -3.01% · 涌益 -2.37%。三方样本量不同，仅可同向参考，<b>不可平均、不可拼接</b>。</p>
-  </div>
-  <div class="subbox"><h4>易错说法纠正</h4><ul class="tight"><li><s>正常保有量 3950 万头</s> → <b>3750 万头</b><br><span class="dim">3950 万头是 2020 年 10 月的历史存栏水平，被部分媒体误当政策目标；官方现行目标为 3750 万头左右。</span></li><li><s>全国调减 100 万头</s> → <b>系对 25 家头部猪企的阶段性任务（2025年9月提出、2026年1月底前完成）</b><br><span class="dim">媒体转述，未找到官方文件编号，非全国保有量目标。</span></li><li><s>3650 万头目标</s> → <b>未见于任何官方文件，且已被 2026-05 官方 3750 万头取代</b><br><span class="dim">2026年3月会前流传版本。</span></li></ul></div>
-  <details class="src">
-    <summary>口径与来源</summary>
-    <dl>
-      <dt>统计口径</dt><dd>农业农村部等五部委联合发布《生猪产品数据》· 季度末全国能繁母猪存栏（国家统计局数据，全面统计非样本）</dd>
-      <dt>发布主体</dt><dd>农业农村部、国家发展改革委、商务部、海关总署、国家统计局 联合发布</dd>
-      <dt>样本范围</dt><dd>全国全面统计（非样本），不存在抽样误差口径问题</dd>
-      <dt>更新频率</dt><dd>季度（统计局） / 月度（农业农村部环比）</dd>
-      <dt>数据源</dt><dd><a href="https://www.moa.gov.cn/ztzl/szcpxx/jdsj/2026/202609/" target="_blank" rel="noreferrer">https://www.moa.gov.cn/ztzl/szcpxx/jdsj/2026/202609/</a></dd>
-      <dt>备注</dt><dd>官方数据仅在发布日更新，非发布日不得改动看板该模块。</dd>
-    </dl>
-  </details>
-</section>
-<section class="card wide">
-  <header class="card-h">
-    <div><h3>猪肉冻品库容率</h3><span class="badge thirdparty">第三方样本</span></div>
-    <div class="asof">统计日 <b>2026-10-09</b> · 发布 <b>2026-10-12</b></div>
-  </header>
-  <div class="alert">
-    <b>⚠ 口径提示：</b>本指标不存在官方口径。以下全部为第三方样本口径；不同机构的样本池不同，数值水平差异可达 10 个百分点以上，严禁互相拼接或跨机构比较。
-  </div>
-  <div class="hero compact">
-    <div class="hero-v">32.14<span class="unit">%</span></div>
-    <div class="hero-p">当前主口径：上海钢联 Mysteel（钢联数据）（国内重点屠宰企业（周度监测））</div>
-  </div>
-  <div class="chips"><span class="chip "><b>同比</b>+14.4pp</span><span class="chip "><b>口径</b>第三方样本</span><span class="chip "><b>频率</b>周度</span></div>
-
-  <div class="range-bar">
-    <div class="range-tabs" role="tablist" aria-label="时间区间">
-      <button type="button" data-d="180" role="tab">近 6 个月</button>
-      <button type="button" data-d="365" role="tab" class="on">近 12 个月</button>
-      <button type="button" data-d="0" role="tab">全部</button>
-    </div>
-    <div class="range-hint">点按曲线上的任意一点，查看机构、统计日与原文出处</div>
-  </div>
-  <div class="chart-legend" id="frozenLegend"></div>
-  <div class="chart-box">
-    <svg id="frozenChart" viewBox="0 0 820 320" preserveAspectRatio="none" aria-label="冻品库容率双口径走势"></svg>
-    <div class="chart-tip" id="frozenTip" hidden></div>
-  </div>
-  <p class="chart-note">共 11 个公开披露点位。两条线属于不同样本池，只能分别看趋势，<b>禁止拼接、平均或互相比较绝对值</b>；
-    相邻点之间以直线连接仅表示方向，不代表期间逐日观测。</p>
-
-  
-  <details class="fold">
-    <summary>上海钢联 Mysteel · 4 个披露点</summary>
-    <div class="fold-body">
-      <p class="dim">样本：国内重点屠宰企业（周度监测）</p>
-      <div class="tbl-wrap">
-        <table class="tbl small">
-          <thead><tr><th>期间</th><th>统计日</th><th>库容率</th><th>环比</th><th>同比</th><th>发布日期</th></tr></thead>
-          <tbody><tr><td>截至2026-10-09当周</td><td class="mono dim">2026-10-09</td><td class="num">32.14%</td><td class="num">0pp</td><td class="num">14.4pp</td><td class="mono dim">2026-10-12</td></tr><tr><td>截至2026-10-02当周</td><td class="mono dim">2026-10-02</td><td class="num">32.2%</td><td class="num">—</td><td class="num">14.6pp</td><td class="mono dim">2026-10-05</td></tr><tr><td>2026年第34周（9月中旬）</td><td class="mono dim">2026-09-18</td><td class="num">32.56%</td><td class="num">—</td><td class="num">15pp</td><td class="mono dim">2026-09-24</td></tr><tr><td>2026-07-31</td><td class="mono dim">2026-07-31</td><td class="num">33.01%</td><td class="num">—</td><td class="num">—</td><td class="mono dim">2026-08-04</td></tr></tbody>
-        </table>
+  </article>`;
+}
+function cardFrozen(){
+  const src=DATA.frozen.sources[0], chg=src.value-src.prev, pos=Math.min(100,src.value/40*100);
+  return `<article class="card" data-detail="frozen" data-cat="库存">
+    <div class="card-in">
+      <div class="card-h"><span class="t">冻品库容率</span><span class="tag">${src.name}</span></div>
+      <div class="big num">${src.value.toFixed(2)}<span class="u">%</span></div>
+      <div class="sub">${Math.abs(chg)<0.005?'<span class="flat">持平</span>':`<span class="${cls(chg)}">${arrow(chg)} ${Math.abs(chg).toFixed(2)}pp</span>`} · 周度</div>
+      <div class="band" style="background:linear-gradient(90deg,#E8F6EF 0 50%,#FDF0D5 50% 80%,#FDE2E5 80% 100%)">
+        <span class="mk" style="left:${pos}%"></span>
       </div>
-      <p class="dim">机构仅披露「国内重点屠宰企业」这一表述，未公开样本家数与覆盖省份。多个券商/期货周报明示引用钢联数据，数值、环比、同比四源一致。</p>
+      <div class="band-l"><span style="left:0">0 低</span><span style="left:100%">40% 高</span></div>
+      <div class="sub" style="margin-top:8px">3 家机构口径 · ${src.date.slice(5)} 最新</div>
     </div>
-  </details>
-  <details class="fold">
-    <summary>卓创资讯 · 7 个披露点</summary>
-    <div class="fold-body">
-      <p class="dim">样本：卓创资讯样本屠宰企业（周度监测）</p>
-      <div class="tbl-wrap">
-        <table class="tbl small">
-          <thead><tr><th>期间</th><th>统计日</th><th>库容率</th><th>环比</th><th>同比</th><th>发布日期</th></tr></thead>
-          <tbody><tr><td>2026年8月平均</td><td class="mono dim">2026-08-31</td><td class="num">27.63%</td><td class="num">—</td><td class="num">—</td><td class="mono dim">2026-09-04</td></tr><tr><td>截至2026年7月9日</td><td class="mono dim">2026-07-09</td><td class="num">28.29%</td><td class="num">—</td><td class="num">—</td><td class="mono dim">2026-07-21</td></tr><tr><td>截至2026年6月末</td><td class="mono dim">2026-06-30</td><td class="num">26.77%</td><td class="num">—</td><td class="num">—</td><td class="mono dim">2026-06-24</td></tr><tr><td>2026年3月底</td><td class="mono dim">2026-03-31</td><td class="num">21.88%</td><td class="num">2.18pp</td><td class="num">—</td><td class="mono dim">2026-04-24</td></tr><tr><td>2026年2月底</td><td class="mono dim">2026-02-28</td><td class="num">19.7%</td><td class="num">—</td><td class="num">—</td><td class="mono dim">2026-04-24</td></tr><tr><td>2026年1月初</td><td class="mono dim">2026-01-01</td><td class="num">21.38%</td><td class="num">—</td><td class="num">—</td><td class="mono dim">2026-07-21</td></tr><tr><td>2025年10月下旬</td><td class="mono dim">2025-10-25</td><td class="num">21.75%</td><td class="num">—</td><td class="num">—</td><td class="mono dim">2026-04-24</td></tr></tbody>
-        </table>
+  </article>`;
+}
+function cardCull(){
+  const c=DATA.cull, pos=(c.value-50)/(80-50)*100;
+  return `<article class="card" data-detail="cull" data-cat="产能">
+    <div class="card-in">
+      <div class="card-h"><span class="t">淘汰母猪 / 商品猪</span><span class="tag">日更</span></div>
+      <div class="big num">${c.value.toFixed(1)}<span class="u">%</span></div>
+      <div class="sub">${Math.abs(c.value-c.prev)<0.05?'<span class="flat">持平</span>':`<span class="${cls(c.value-c.prev)}">${arrow(c.value-c.prev)} ${Math.abs(c.value-c.prev).toFixed(1)}pp</span>`} · 折价率</div>
+      <div class="band" style="background:linear-gradient(90deg,#F5334E 0 50%,#F0B429 50% 80%,#00A870 80% 100%)"><span class="mk" style="left:${pos}%"></span></div>
+      <div class="band-l"><span style="left:0">50 深亏</span><span style="left:50%">65</span><span style="left:100%">80 抗跌</span></div>
+    </div>
+  </article>`;
+}
+function cardSow(){
+  const s=DATA.sow;
+  return `<article class="card" data-detail="sow" data-cat="产能">
+    <div class="card-in">
+      <div class="card-h"><span class="t">能繁母猪存栏</span><span class="tag">官方</span></div>
+      <div class="big num">${fmt(s.value)}<span class="u">万头</span></div>
+      <div class="sub"><span class="${cls(s.qoq)}">${arrow(s.qoq)} ${Math.abs(s.qoq).toFixed(1)}%</span> · 季度</div>
+      <div class="mini-chart" id="sowSpark"></div>
+      <div class="sub" style="margin-top:4px">正常保有量 ${fmt(s.benchmark)} 万头</div>
+    </div>
+  </article>`;
+}
+function cardFeed(){
+  const s=DATA.spot;
+  return `<article class="card" data-detail="pigfeed" data-cat="现货">
+    <div class="card-in">
+      <div class="card-h"><span class="t">猪粮比</span><span class="tag">日更</span></div>
+      <div class="big num">${s.pig_feed_ratio.toFixed(2)}</div>
+      <div class="sub">${(s.extras['玉米']||{}).value?'玉米 '+fmt(s.extras['玉米'].value)+' 元/吨':'玉米 —'} · ${(s.extras['豆粕']||{}).value?'豆粕 '+fmt(s.extras['豆粕'].value)+' 元/吨':'豆粕 —'}</div>
+      <div class="band" style="background:linear-gradient(90deg,#F5334E 0 40%,#F0B429 40% 60%,#00A870 60% 100%)">
+        <span class="mk" style="left:${Math.min(100,(s.pig_feed_ratio-4)/5*100)}%"></span>
       </div>
-      <p class="dim">与钢联样本不同源。数值水平差异大（卓创 2026-03 为 21.88%，钢联 2026-10 为 32.14%），严禁与钢联序列直接比较或拼接。</p>
+      <div class="band-l"><span style="left:0">4.0 亏损</span><span style="left:40%">6.0 盈亏线</span><span style="left:100%">9.0</span></div>
     </div>
-  </details>
-  <p class="inline-note">定义：冻品库容率 = 样本屠宰企业冻品猪肉库存量 ÷ 样本企业有效库容 × 100%，反映样本企业冻品库存压力。</p>
-  <details class="fold conflict"><summary>⚠ 口径冲突与存疑项（2 项）</summary><div class="fold-body"><ul class="tight"><li><b>Mysteel 自身预测区间与当前引用值不兼容</b><br>Mysteel 2026-02-13 解读文章预测「2026 年国内重点屠宰企业冻品库容率全年均值 19.09%，最高 6 月 20.00%，最低 2 月 17.40%」；而 7–10 月各券商/期货周报引用的钢联数值为 32%~33%。两者相差约 13 个百分点，不可能属于同一样本池。<br><span class="dim">处理方式：在取得 Mysteel 原始周报口径说明前，32.14% 仅作「机构转述的最新公开值」展示，不与卓创序列拼接、不与 Mysteel 早前预测并列比较。 · <a href="https://m.mysteel.com/a/26021316/21F181A13DDD26BE_abc.html" target="_blank" rel="noreferrer">出处</a></span></li><li><b>「库容量」与「库容率」是两个指标</b><br>Mysteel 另有原始披露：重点省份样本屠宰企业猪肉库容量 309,312 千克（截至 2026-10-08，逐省列示）。这是绝对库存量，不是库容率，不可混用。<br><span class="dim">处理方式：本看板只跟踪「库容率」，库容量仅在此备注，不进入指标序列。 · <a href="https://ncp.mysteel.com/a/26100915/FD1A87EB02732FC2.html" target="_blank" rel="noreferrer">出处</a></span></li></ul></div></details>
-  <details class="fold gap"><summary>公开信息缺口 · 未找到，不猜测（2 项）</summary><div class="fold-body"><ul class="tight"><li>样本屠宰企业家数、覆盖省份数、精确定义：Mysteel / 卓创 / 涌益 三家公开页面均未披露，属付费口径。</li><li>涌益咨询冻品库容率：未找到可核查的公开数值。</li></ul></div></details>
-  <details class="src">
-    <summary>口径与来源</summary>
-    <dl>
-      <dt>统计口径</dt><dd>屠宰企业冻品库存量 / 有效库容。**第三方样本口径**：仅覆盖样本库内屠宰企业，不等于全国库存。</dd>
-      <dt>样本范围</dt><dd>国内重点屠宰企业（周度监测）</dd>
-      <dt>更新频率</dt><dd>周度（部分机构月度）</dd>
-      <dt>对比规则</dt><dd>与上一期披露值对比，单位为百分点（pp）</dd>
-      <dt>数据源</dt><dd><a href="https://finance.sina.cn/futuremarket/qsyw/2026-10-12/detail-iniuxrzp7170876.d.html" target="_blank" rel="noreferrer">https://finance.sina.cn/futuremarket/qsyw/2026-10-12/detail-iniuxrzp7170876.d.html</a></dd>
-      <dt>备注</dt><dd>该指标不存在官方口径。看板必须与能繁母猪等官方数据分区展示，禁止并列为同一可信度。</dd>
-    </dl>
-  </details>
-</section>
-<script id="frozenData" type="application/json">{"unit": "%", "digits": 2, "axisDigits": 1, "series": [{"id": "mysteel-key-slaughter", "name": "钢联（重点屠宰企业）", "color": "#c0392b", "points": [["2026-07-31", 33.01], ["2026-09-18", 32.56], ["2026-10-02", 32.2], ["2026-10-09", 32.14]], "notes": {"2026-07-31": {"publisher": "上海钢联 Mysteel（钢联数据）", "publish_date": "2026-08-04", "source_title": "机构周报引用钢联数据", "source_url": "https://m.cngold.org/futures/xw10784547.html", "note": "7月末阶段高点。", "period_label": "2026-07-31"}, "2026-09-18": {"publisher": "上海钢联 Mysteel（钢联数据）", "publish_date": "2026-09-24", "source_title": "猪价连涨4周却依旧亏钱！旺季不旺真相找到了？", "source_url": "https://www.hnxmsyzz.com/quote/show-8321.html", "note": "对应冻猪肉库存约31.7万吨。", "period_label": "2026年第34周（9月中旬）"}, "2026-10-02": {"publisher": "上海钢联 Mysteel（钢联数据）", "publish_date": "2026-10-05", "source_title": "机构周报引用钢联数据", "source_url": "https://m.cngold.org/futures/xw10784547.html", "note": "前一周值。", "period_label": "截至2026-10-02当周"}, "2026-10-09": {"publisher": "上海钢联 Mysteel（钢联数据）", "publish_date": "2026-10-12", "source_title": "华泰期货 / 国新国证期货 生猪周报（均明示引用钢联数据）", "source_url": "https://finance.sina.cn/futuremarket/qsyw/2026-10-12/detail-iniuxrzp7170876.d.html", "note": "环比持平，同比+14.39pp。", "period_label": "截至2026-10-09当周"}}}, {"id": "sci-sample-slaughter", "name": "卓创（样本屠宰企业）", "color": "#2c7fb8", "points": [["2025-10-25", 21.75], ["2026-01-01", 21.38], ["2026-02-28", 19.7], ["2026-03-31", 21.88], ["2026-06-30", 26.77], ["2026-07-09", 28.29], ["2026-08-31", 27.63]], "notes": {"2025-10-25": {"publisher": "卓创资讯 SCI", "publish_date": "2026-04-24", "source_title": "预计2026年二至四季度屠宰企业猪肉冻品库容率或先增后减（新华财经刊发卓创数据）", "source_url": "https://news.zhuwang.com.cn/xingyedianping/20260424/638994.html", "note": "本轮下降起点。", "period_label": "2025年10月下旬"}, "2026-01-01": {"publisher": "卓创资讯 SCI", "publish_date": "2026-07-21", "source_title": "猪肉冻品库容持续攀升 或掣肘下半年价格涨幅（卓创资讯）", "source_url": "https://finance.sina.com.cn/wm/2026-07-20/doc-iniimzhh4957396.shtml", "note": "由卓创原文「截至7月9日28.29%，较1月初增加6.91个百分点」反推：28.29-6.91=21.38。", "period_label": "2026年1月初"}, "2026-02-28": {"publisher": "卓创资讯 SCI", "publish_date": "2026-04-24", "source_title": "预计2026年二至四季度屠宰企业猪肉冻品库容率或先增后减", "source_url": "https://news.zhuwang.com.cn/xingyedianping/20260424/638994.html", "note": "2025年10月下旬起由21.75%降至19.70%。", "period_label": "2026年2月底"}, "2026-03-31": {"publisher": "卓创资讯 SCI", "publish_date": "2026-04-24", "source_title": "预计2026年二至四季度屠宰企业猪肉冻品库容率或先增后减", "source_url": "https://news.zhuwang.com.cn/xingyedianping/20260424/638994.html", "note": "3月主动+被动入库，较2月底+2.18pp。", "period_label": "2026年3月底"}, "2026-06-30": {"publisher": "卓创资讯 SCI", "publish_date": "2026-06-24", "source_title": "冻品库容大反弹！节后猪价暴跌、屠企疯狂抄底，26.77%库存是「托底神器」还是「纸糊防线」？", "source_url": "https://news.zhuwang.com.cn/xingyedianping/20260624/644433.html", "note": "原文「较年初低位拉升5.39个百分点」，与1月初21.38%衔接。", "period_label": "截至2026年6月末"}, "2026-07-09": {"publisher": "卓创资讯 SCI", "publish_date": "2026-07-21", "source_title": "猪肉冻品库容持续攀升 或掣肘下半年价格涨幅（卓创资讯）", "source_url": "https://finance.sina.com.cn/wm/2026-07-20/doc-iniimzhh4957396.shtml", "note": "卓创原文；较1月初+6.91pp。", "period_label": "截至2026年7月9日"}, "2026-08-31": {"publisher": "卓创资讯 SCI", "publish_date": "2026-09-04", "source_title": "能繁母猪降至3780万头，冻品库容率27.63%，9月猪价重心上移至11.5元区间", "source_url": "https://hangqing.zhuwang.com.cn/hangqingfenxi/20260904/650940.html", "note": "媒体转述，原文未明示机构；数值与卓创7月28.29%及其「下半年缓降」判断衔接，暂归卓创序列并标注中等置信度。", "period_label": "2026年8月平均"}}}]}</script>
-<section class="card wide">
-  <header class="card-h">
-    <div><h3>淘汰母猪与商品猪价格比</h3><span class="badge thirdparty">第三方样本</span></div>
-    <div class="asof">统计日 <b>2026-10-02</b> · 发布 <b>2026-10-12</b></div>
-  </header>
-  <div class="hero">
-    <div class="hero-v">66.7<span class="unit">%</span></div>
-    <div class="hero-p">6.84 元/公斤（淘汰母猪） ÷ 10.26 元/公斤（商品猪）</div>
-  </div>
-  <div class="ratio-bar">
-    <div class="ratio-track">
-      <div class="ratio-band" style="left:45%;width:30%"></div>
-      <div class="ratio-mark" style="left:66.7%"></div>
+  </article>`;
+}
+function cardNews(){
+  const list=DATA.news.slice(0,3);
+  return `<article class="card span2" data-detail="news" data-cat="资讯">
+    <div class="card-in">
+      <div class="card-h"><span class="t">今日要闻 · 07:00 晨报</span><span class="tag">${DATA.news.length} 条</span></div>
+      ${list.map(n=>`<div class="news-item"><div class="m"><b>${n.company}</b><span>${n.time.slice(5)}</span></div>
+        <div class="h">${n.title}</div></div>`).join('')}
     </div>
-    <div class="gauge-legend"><span>0%</span><span>经验区间 45%~75%</span><span>100%</span></div>
-  </div>
+  </article>`;
+}
 
-  <div class="range-bar">
-    <div class="range-tabs" role="tablist" aria-label="时间区间">
-      <button type="button" data-d="90" role="tab">近 3 个月</button>
-      <button type="button" data-d="180" role="tab" class="on">近 6 个月</button>
-      <button type="button" data-d="0" role="tab">全部</button>
+function cardHealth(){
+  const rows=healthRows().map(r=>[r.name,r.time]);
+  return `<article class="card" data-detail="me" data-cat="资讯">
+    <div class="card-in">
+      <div class="card-h"><span class="t">数据源</span><span class="tag" style="background:#E8F6EF;color:#00A870">${healthSummary()}</span></div>
+      ${rows.map(r=>`<div class="health" style="padding:6px 0"><span class="dot"></span>
+        <span class="nm" style="font-size:11.5px">${r[0]}</span>
+        <span class="st" style="font-size:10px">${r[1]}</span></div>`).join('')}
     </div>
-    <div class="range-hint">点按曲线上的任意一点，查看分子、分母与原文出处</div>
-  </div>
-  <div class="chart-legend" id="ratioLegend"></div>
-  <div class="chart-box">
-    <svg id="ratioChart" viewBox="0 0 820 320" preserveAspectRatio="none" aria-label="淘汰母猪与商品猪价格比走势"></svg>
-    <div class="chart-tip" id="ratioTip" hidden></div>
-  </div>
-  <p class="chart-note">红线为<b>卓创口径月度自建比值</b>：卓创淘汰母猪月均价 ÷ 同期全国外三元月均价，按月累积；
-    蓝点为<b>钢联主口径当期值</b>，两者样本不同，仅同图对照，不合并为一条序列。</p>
+  </article>`;
+}
 
-  <div class="two-col">
-    <div class="subbox">
-      <h4>怎么读这个比值</h4>
-      <p>比值越低 → 淘汰母猪越卖不上价 → 市场淘汰压力越大、去产能越急。</p>
-      <p>比值越高 → 淘汰母猪相对抗跌 → 淘汰多为正常更新，去产能温和。</p>
-      <p class="dim">经验区间约 45%~75%；低于 50% 通常对应深度亏损与加速去产能。</p>
-      <p class="inline-note">当前 <b>66.7%</b>，处于经验区间内偏下位置：
-        淘汰母猪相对商品猪贬值，淘汰压力偏大。</p>
+/* ========== 渲染首页 ========== */
+function renderFeed(){
+  $('#feed').innerHTML = cardSpot()+cardFutures()+cardFrozen()+cardCull()+cardSow()+cardNews()+cardFeed()+cardHealth();
+  mountChart($('#heroChart'),DATA.spot.series.slice(-30).map(x=>x[1]),{w:340,h:112,color:DATA.spot.chg>=0?'#F5334E':'#00A870'});
+  const spk=DATA.futures.intraday.length>1?DATA.futures.intraday.map(x=>x[1]):DATA.futures.daily.slice(-20).map(x=>x[1]);
+  if(spk.length>1) mountChart($('#futSpark'),spk,{w:150,h:52,color:DATA.futures.chg>=0?'#F5334E':'#00A870',fill:true});
+  mountChart($('#sowSpark'),DATA.sow.points.map(x=>x.v),{w:150,h:52,color:'#7C6BF5',fill:true,last:false});
+  applyFilter();
+}
+
+/* ========== 详情页 ========== */
+const DETAIL={};
+function detailShell(title,hero,body,foot){
+  return `<div class="d-hero">${hero}</div>${body}${foot||''}`;
+}
+DETAIL.spot=()=>{
+  const s=DATA.spot;
+  const body=`
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div class="seg" id="spotSeg"><button data-w="7">近7日</button><button data-w="30" class="on">近30日</button><button data-w="90">近90日</button></div>
+      <span class="hint" style="margin:0">${s.stat_date}</span>
     </div>
-    <div class="subbox">
-      <h4>同步信号</h4>
-      <ul class="tight"><li><b>淘汰母猪屠宰量</b>（2026年8月）：30.0 万头 +6.1 万头（环比）<br><span class="dim">8月淘汰母猪屠宰量环比增加6.1万头至逼近30万头，创阶段新高；6-8月屠宰量逐月增加，淘汰节奏加快。数值'逼近30万头'为原文表述，非精确值。</span></li><li><b>三方样本规模场能繁母猪单月去化幅度</b>（2026年8月）：  <br><span class="dim">卓创 -1.67%、钢联 -3.01%、涌益 -2.37%，为年内最大单月降幅。三方样本量不同，仅同向参考，不可平均。</span></li><li><b>二元母猪均价（补栏意愿）</b>（截至2026年9月25日）：1292.86 元/头 周环比持平<br><span class="dim">二元母猪价格持稳而淘汰母猪价格下跌，说明补栏停滞、淘汰加速，是去产能的同步信号。</span></li></ul>
+    <div class="d-chart" id="spotChart"></div>
+    <div class="axis" id="spotAxis"></div>
+    <div class="kv">
+      <div><i>区间高</i><b class="num" id="kHigh">—</b></div>
+      <div><i>区间低</i><b class="num" id="kLow">—</b></div>
+      <div><i>区间涨跌</i><b class="num" id="kChg">—</b></div>
+      <div><i>同比</i><b class="num down">${s.yoy}%</b></div>
     </div>
   </div>
-  <div class="alert soft"><b>口径声明：</b>本比值为本看板依据第三方样本价格自行计算，非任何机构原发布值；分子为第三方样本口径，分母为全国综合均价，两者样本范围不完全一致。</div>
-  <details class="fold"><summary>月度趋势点位明细（4 项）</summary><div class="fold-body"><div class="tbl-wrap"><table class="tbl small"><thead><tr><th>期间</th><th>统计日</th><th>淘汰母猪</th><th>商品猪</th><th>比值</th><th>出处</th></tr></thead><tbody><tr><td>2026年6月（第三周）</td><td class="mono dim">2026-06-30</td><td class="num">7.2</td><td class="num">9.596</td><td class="num"><b>75%</b></td><td><a href="https://news.zhuwang.com.cn/xingyedianping/20260625/644549.html" target="_blank" rel="noreferrer">原文</a></td></tr><tr><td>2026年7月</td><td class="mono dim">2026-07-31</td><td class="num">7.18</td><td class="num">10.863</td><td class="num"><b>66.1%</b></td><td><a href="https://www.yangzhu360.com/dianping/20260831/906243.html" target="_blank" rel="noreferrer">原文</a></td></tr><tr><td>2026年8月</td><td class="mono dim">2026-08-31</td><td class="num">7.01</td><td class="num">10.807</td><td class="num"><b>64.9%</b></td><td><a href="https://www.yangzhu360.com/dianping/20260831/906243.html" target="_blank" rel="noreferrer">原文</a></td></tr><tr><td>2026年9月（截至中旬）</td><td class="mono dim">2026-09-30</td><td class="num">7.07</td><td class="num">10.755</td><td class="num"><b>65.7%</b></td><td><a href="https://news.zhuwang.com.cn/xingyedianping/20260924/652695.html" target="_blank" rel="noreferrer">原文</a></td></tr></tbody></table></div><p class="dim">分子为卓创淘汰母猪月均价；分母为同期全国外三元月均价（中国养猪网日线按月平均）。两者样本不同，比值为本看板自建，仅用于看趋势。</p></div></details>
-  <details class="fold"><summary>其他机构参考值 · 不可拼接（3 项）</summary><div class="fold-body"><p class="dim">以下为跨机构、跨日期的独立观测，仅用于判断比值所处区间，绝不并入主口径序列。</p><div class="tbl-wrap"><table class="tbl small"><thead><tr><th>来源</th><th>统计日</th><th>淘汰母猪</th><th>商品猪</th><th>比值</th></tr></thead><tbody><tr><td>搜猪网</td><td class="mono dim">2026-10-14</td><td class="num">6.3</td><td class="num">9.98</td><td class="num">63.1%</td></tr><tr><td>卓创资讯</td><td class="mono dim">2026-09-15</td><td class="num">7.07</td><td class="num">10.68</td><td class="num">66.2%</td></tr><tr><td>上海钢联 Mysteel（淘汰母猪为分省挂牌价中值，非全国均价）</td><td class="mono dim">2026-10-14</td><td class="num">7.23</td><td class="num">9.86</td><td class="num">73.3%</td></tr></tbody></table></div></div></details>
-  <details class="src">
-    <summary>口径与来源</summary>
-    <dl>
-      <dt>计算公式</dt><dd>淘汰母猪出栏均价 ÷ 同期商品猪（外三元标猪）出栏均价 × 100%</dd>
-      <dt>单位约束</dt><dd>分子分母必须同为元/公斤；若来源以元/斤报出须先 ×2，禁止直接相除</dd>
-      <dt>统计口径</dt><dd>淘汰母猪出栏价 ÷ 同期商品猪（外三元标猪）出栏价 × 100%，两者单位必须同为元/公斤</dd>
-      <dt>更新频率</dt><dd>随分子可得频率更新（通常周度）</dd>
-      <dt>数据源</dt><dd><a href="http://field.10jqka.com.cn/20261012/c680566760.shtml" target="_blank" rel="noreferrer">http://field.10jqka.com.cn/20261012/c680566760.shtml</a></dd>
-      <dt>校验</dt><dd>6.84 ÷ 10.26 = 66.7%，与研报披露的 0.67 一致。</dd>
-    </dl>
-  </details>
-</section>
-<script id="ratioData" type="application/json">{"unit": "%", "digits": 1, "minSpan": 10, "series": [{"id": "sci-trend", "name": "卓创口径 · 月度自建比值", "color": "#c0392b", "points": [["2026-06-30", 75.03], ["2026-07-31", 66.1], ["2026-08-31", 64.87], ["2026-09-30", 65.74]], "notes": {"2026-06-30": {"publisher": "卓创 / 中国养猪网", "publish_date": "2026-06-25", "source_title": "淘汰母猪价格持续走低！短期还要再跌？", "source_url": "https://news.zhuwang.com.cn/xingyedianping/20260625/644549.html", "note": "淘汰母猪 7.20 ÷ 商品猪 9.60 = 75.03%", "period_label": "2026年6月（第三周）"}, "2026-07-31": {"publisher": "卓创 / 中国养猪网", "publish_date": "2026-08-31", "source_title": "8月份淘汰母猪价格同环比均下滑，市场加速淘汰母猪？", "source_url": "https://www.yangzhu360.com/dianping/20260831/906243.html", "note": "淘汰母猪 7.18 ÷ 商品猪 10.86 = 66.10%", "period_label": "2026年7月"}, "2026-08-31": {"publisher": "卓创 / 中国养猪网", "publish_date": "2026-08-31", "source_title": "8月份淘汰母猪价格同环比均下滑，市场加速淘汰母猪？", "source_url": "https://www.yangzhu360.com/dianping/20260831/906243.html", "note": "淘汰母猪 7.01 ÷ 商品猪 10.81 = 64.87%", "period_label": "2026年8月"}, "2026-09-30": {"publisher": "卓创 / 中国养猪网", "publish_date": "2026-09-24", "source_title": "猪价回落淘母却反弹，背后逻辑藏不住了", "source_url": "https://news.zhuwang.com.cn/xingyedianping/20260924/652695.html", "note": "淘汰母猪 7.07 ÷ 商品猪 10.76 = 65.74%", "period_label": "2026年9月（截至中旬）"}}}, {"id": "mysteel", "name": "钢联主口径 · 当期", "color": "#2c7fb8", "points": [["2026-10-02", 66.7]], "notes": {"2026-10-02": {"publisher": "上海钢联 Mysteel 样本（比值经申港证券计算并披露）", "publish_date": "2026-10-12", "source_title": "农林牧渔行业研究周报：商品猪出栏均价较节前震荡下跌 出栏均重转跌（申港证券）", "source_url": "http://field.10jqka.com.cn/20261012/c680566760.shtml", "note": "淘汰母猪 6.84 ÷ 商品猪 10.26 = 66.70%（主口径）", "period_label": "当期主口径"}}}]}</script>
+  <div class="panel">
+    <h3>同日其他口径</h3>
+    <table>${Object.entries(s.extras||{}).filter(([k])=>k!=='猪粮比').map(([k,v])=>{
+      const ch=+(v.change||0), u=v.unit||'元/公斤';
+      return `<tr><td>${k}</td><td class="num">${fmt(v.value,2)}</td><td class="${cls(ch)}">${sgn(ch)}${ch}</td><td class="hint" style="margin:0">${u}</td></tr>`;
+    }).join('')}</table>
   </div>
-
-  <div class="timeline">
-    <h2>变更时间线</h2>
-    <p class="hint">每一条都对应一次真实的数据/官方发布变化。没有新数据时不会产生条目，看板文件也不会被改写。</p>
-    <div class="tl-item"><div class="tl-ts">2026-12-01T20:14:42+08:00 · 统计日 2026-12-01</div><div class="tl-title">大商所生猪期货合约收盘价 <span class="badge market">市场行情</span></div><div class="tl-body">大商所 6 个活跃生猪合约全部更新：0 涨 6 跌。主力 LH2703 收 9435.0 元/吨，较昨结算 -180（-1.87%）；交易日 2026-12-01。</div></div><div class="tl-item"><div class="tl-ts">2026-12-01T20:14:42+08:00 · 统计日 2026-11-30</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">数据源异常，看板已沿用上一期数据（统计日 2026-11-30，值 9.81 元/公斤 未变），仅刷新告警状态：RuntimeError: 请求失败 https://xt.yangzhu.vip/data/getzhujiatoday: &lt;urlopen error timed out&gt;</div></div><div class="tl-item"><div class="tl-ts">2026-11-30T12:32:21+08:00 · 统计日 2026-11-30</div><div class="tl-title">大商所生猪期货合约收盘价 <span class="badge market">市场行情</span></div><div class="tl-body">大商所 6 个活跃生猪合约全部更新：6 涨 0 跌。主力 LH2703 收 9690.0 元/吨，较昨结算 +230（+2.43%）；交易日 2026-11-30。</div></div><div class="tl-item"><div class="tl-ts">2026-11-30T12:32:21+08:00 · 统计日 2026-11-30</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 9.81 元/公斤，较前一报价日 +0.00 元（+0.00%）；统计日 2026-11-30。</div></div><div class="tl-item"><div class="tl-ts">2026-11-29T11:57:21+08:00 · 统计日 2026-11-29</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 9.81 元/公斤，较前一报价日 -0.08 元（-0.81%）；统计日 2026-11-29。</div></div><div class="tl-item"><div class="tl-ts">2026-11-28T12:58:25+08:00 · 统计日 2026-11-27</div><div class="tl-title">大商所生猪期货合约收盘价 <span class="badge market">市场行情</span></div><div class="tl-body">大商所 6 个活跃生猪合约全部更新：5 涨 1 跌。主力 LH2703 收 9560.0 元/吨，较昨结算 +110（+1.16%）；交易日 2026-11-27。</div></div><div class="tl-item"><div class="tl-ts">2026-11-28T12:58:25+08:00 · 统计日 2026-11-28</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 9.89 元/公斤，较前一报价日 -0.11 元（-1.10%）；统计日 2026-11-28。</div></div><div class="tl-item"><div class="tl-ts">2026-11-27T13:23:43+08:00 · 统计日 2026-11-27</div><div class="tl-title">大商所生猪期货合约收盘价 <span class="badge market">市场行情</span></div><div class="tl-body">大商所 6 个活跃生猪合约全部更新：3 涨 2 跌。主力 LH2703 收 9470.0 元/吨，较昨结算 +20（+0.21%）；交易日 2026-11-27。</div></div><div class="tl-item"><div class="tl-ts">2026-11-27T13:23:43+08:00 · 统计日 2026-11-26</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">数据源异常，看板已沿用上一期数据（统计日 2026-11-26，值 10.06 元/公斤 未变），仅刷新告警状态：RuntimeError: 请求失败 https://xt.yangzhu.vip/data/getzhujiatoday: &lt;urlopen error timed out&gt;</div></div><div class="tl-item"><div class="tl-ts">2026-11-26T13:29:51+08:00 · 统计日 2026-11-26</div><div class="tl-title">大商所生猪期货合约收盘价 <span class="badge market">市场行情</span></div><div class="tl-body">大商所 6 个活跃生猪合约全部更新：1 涨 5 跌。主力 LH2703 收 9430.0 元/吨，较昨结算 -120（-1.26%）；交易日 2026-11-26。</div></div><div class="tl-item"><div class="tl-ts">2026-11-26T13:29:51+08:00 · 统计日 2026-11-26</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 10.06 元/公斤，较前一报价日 +0.11 元（+1.11%）；统计日 2026-11-26。</div></div><div class="tl-item"><div class="tl-ts">2026-11-25T13:41:30+08:00 · 统计日 2026-11-25</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 9.95 元/公斤，较前一报价日 +0.23 元（+2.37%）；统计日 2026-11-25。</div></div><div class="tl-item"><div class="tl-ts">2026-11-24T15:06:40+08:00 · 统计日 2026-11-24</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 9.72 元/公斤，较前一报价日 +0.16 元（+1.67%）；统计日 2026-11-24。</div></div><div class="tl-item"><div class="tl-ts">2026-11-23T12:02:05+08:00 · 统计日 2026-11-22</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">数据源异常，看板已沿用上一期数据（统计日 2026-11-22，值 9.41 元/公斤 未变），仅刷新告警状态：RuntimeError: 请求失败 https://xt.yangzhu.vip/data/getzhujiatoday: &lt;urlopen error timed out&gt;</div></div><div class="tl-item"><div class="tl-ts">2026-11-22T11:30:22+08:00 · 统计日 2026-11-22</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 9.41 元/公斤，较前一报价日 +0.04 元（+0.43%）；统计日 2026-11-22。</div></div><div class="tl-item"><div class="tl-ts">2026-11-21T12:18:12+08:00 · 统计日 2026-11-21</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 9.37 元/公斤，较前一报价日 +0.01 元（+0.11%）；统计日 2026-11-21。</div></div><div class="tl-item"><div class="tl-ts">2026-11-20T12:19:35+08:00 · 统计日 2026-11-20</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 9.36 元/公斤，较前一报价日 +0.01 元（+0.11%）；统计日 2026-11-20。</div></div><div class="tl-item"><div class="tl-ts">2026-11-19T12:31:48+08:00 · 统计日 2026-11-19</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 9.35 元/公斤，较前一报价日 +0.03 元（+0.32%）；统计日 2026-11-19。</div></div><div class="tl-item"><div class="tl-ts">2026-11-18T12:44:37+08:00 · 统计日 2026-11-18</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 9.32 元/公斤，较前一报价日 +0.09 元（+0.98%）；统计日 2026-11-18。</div></div><div class="tl-item"><div class="tl-ts">2026-11-17T13:15:51+08:00 · 统计日 2026-11-17</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 9.23 元/公斤，较前一报价日 +0.12 元（+1.32%）；统计日 2026-11-17。</div></div><div class="tl-item"><div class="tl-ts">2026-11-16T11:09:49+08:00 · 统计日 2026-11-13</div><div class="tl-title">大商所生猪期货合约收盘价 <span class="badge market">市场行情</span></div><div class="tl-body">数据源异常，看板已沿用上一期数据（统计日 2026-11-13，值 9645.0 元/吨 未变），仅刷新告警状态：ValueError: could not convert string to float: '-'</div></div><div class="tl-item"><div class="tl-ts">2026-11-16T11:09:49+08:00 · 统计日 2026-11-15</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">数据源异常，看板已沿用上一期数据（统计日 2026-11-15，值 9.01 元/公斤 未变），仅刷新告警状态：RuntimeError: 请求失败 https://xt.yangzhu.vip/data/getzhujiatoday: &lt;urlopen error timed out&gt;</div></div><div class="tl-item"><div class="tl-ts">2026-11-15T11:06:36+08:00 · 统计日 2026-11-15</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 9.01 元/公斤，较前一报价日 +0.26 元（+2.97%）；统计日 2026-11-15。</div></div><div class="tl-item"><div class="tl-ts">2026-11-14T11:34:29+08:00 · 统计日 2026-11-13</div><div class="tl-title">大商所生猪期货合约收盘价 <span class="badge market">市场行情</span></div><div class="tl-body">大商所 6 个活跃生猪合约全部更新：4 涨 2 跌。主力 LH2703 收 9645.0 元/吨，较昨结算 +180（+1.90%）；交易日 2026-11-13。</div></div><div class="tl-item"><div class="tl-ts">2026-11-14T11:34:29+08:00 · 统计日 2026-11-14</div><div class="tl-title">全国外三元生猪均价 <span class="badge market">市场行情</span></div><div class="tl-body">全国外三元均价 8.75 元/公斤，较前一报价日 +0.08 元（+0.92%）；统计日 2026-11-14。</div></div>
+  <div class="panel"><div class="src"><div>数据源 <b>中国养猪网（玄田数据）</b><br>口径 <b>全国外三元出栏均价</b> · 日度<br>下一次更新 <b>明日 07:30 前后</b></div></div></div>`;
+  return detailShell('全国外三元均价',`
+    <div class="big num">${s.value.toFixed(2)}<span class="u">元/公斤</span></div>
+    <div class="delta ${cls(s.chg)}" style="margin-top:6px">${arrow(s.chg)} ${Math.abs(s.chg).toFixed(2)} <small>${sgn(s.pct)}${s.pct.toFixed(2)}%</small></div>
+    <div class="hint">较前一报价日 ${s.prev.toFixed(2)} 元/公斤 · 更新于 ${s.stat_date}</div>`,body);
+};
+let spotWin=30;
+function paintSpot(){
+  const s=DATA.spot, n=spotWin, arr=s.series.slice(-n).map(x=>x[1]);
+  const w=s.windows[n];
+  mountChart($('#spotChart'),arr,{w:340,h:230,color:w.change_pct>=0?'#F5334E':'#00A870',lw:2.2});
+  const ax=$('#spotAxis'); if(ax) ax.innerHTML=`<span>${s.series.slice(-n)[0][0].slice(5)}</span><span>${s.series.slice(-n)[Math.floor(n/2)][0].slice(5)}</span><span>${s.stat_date.slice(5)}</span>`;
+  $('#kHigh').textContent=w.high.toFixed(2);
+  $('#kLow').textContent=w.low.toFixed(2);
+  const el=$('#kChg'); el.textContent=`${sgn(w.change_pct)}${w.change_pct.toFixed(2)}%`; el.className='num '+cls(w.change_pct);
+}
+DETAIL.futures=()=>{
+  const f=DATA.futures;
+  const rows=f.contracts.map(c=>`<tr>
+    <td>${c.code}${c.code===f.main?' <span class="chip">主</span>':''}</td>
+    <td class="num">${fmt(c.close)}</td><td class="num ${cls(c.change_abs)}">${sgn(c.change_abs)}${fmt(c.change_abs)}</td>
+    <td class="num ${cls(c.change_pct)}">${sgn(c.change_pct)}${c.change_pct.toFixed(2)}%</td>
+    <td class="num">${fmt(c.volume)}</td><td class="num">${fmt(c.open_interest)}</td></tr>`).join('');
+  const body=`
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div class="seg" id="futSeg"><button data-k="intraday" class="on">分时</button><button data-k="day">日线</button></div>
+      <span class="tag live" id="detailLive" hidden>盘中</span>
+    </div>
+    <div class="d-chart" id="futChart"></div>
+    <div class="axis" id="futAxis"></div>
+    <div class="kv" id="futKV">${futKV()}</div>
+    <div class="hint">连续交易 09:00–11:30 / 13:30–15:00，无夜盘。盘中每 5 秒刷新。</div>
   </div>
+  <div class="panel">
+    <h3>全部合约</h3>
+    <table><thead><tr><th>合约</th><th>最新</th><th>涨跌</th><th>幅度</th><th>成交</th><th>持仓</th></tr></thead><tbody>${rows}</tbody></table>
+  </div>
+  <div class="panel"><div class="src"><div>数据源 <b>大连商品交易所</b>（东方财富镜像，CORS 直连）<br>备用 <b>新浪财经</b>（服务端代理）<br>盘后落库 <b>15:05 / 15:35 两次校准结算价</b></div></div></div>`;
+  return detailShell('生猪期货 · 主力',`
+    <div class="big num" id="dFutPrice">${fmt(f.price)}<span class="u">元/吨</span></div>
+    <div class="delta ${cls(f.chg)}" style="margin-top:6px" id="dFutDelta">${arrow(f.chg)} ${Math.abs(f.chg)} <small>${sgn(f.pct)}${f.pct.toFixed(2)}%</small></div>
+    <div class="hint">${f.main} · 交易日 ${f.trade_date}</div>`,body);
+};
+function futKV(){const f=DATA.futures;return `
+      <div><i>今开</i><b class="num">${fmt(f.open)}</b></div>
+      <div><i>昨结</i><b class="num">${fmt(f.prev)}</b></div>
+      <div><i>成交</i><b class="num">${fmt(f.total_vol)}</b></div>
+      <div><i>持仓</i><b class="num">${fmt(f.total_oi)}</b></div>`;}
+let futMode='intraday';
+function paintFut(){
+  const f=DATA.futures;
+  if(futMode==='intraday'&&f.intraday.length<2){$('#futChart').innerHTML='<div class="empty">今日暂无分时<br>盘中打开页面即自动记录</div>';$('#futAxis').innerHTML='';return;}
+  const col=f.chg>=0?'#F5334E':'#00A870';
+  if(futMode==='intraday'){ mountChart($('#futChart'),f.intraday.map(x=>x[1]),{w:340,h:230,color:col,lw:2.1,ref:f.prev});
+    const ax=$('#futAxis'); if(ax) ax.innerHTML='<span>09:00</span><span>11:30</span><span>15:00</span>'; }
+  else { mountChart($('#futChart'),f.daily.map(x=>x[1]),{w:340,h:230,color:col,lw:2.1});
+    const ax=$('#futAxis'); if(ax) ax.innerHTML=`<span>${f.daily[0][0].slice(5)}</span><span>${f.daily[Math.floor(f.daily.length/2)][0].slice(5)}</span><span>${f.trade_date.slice(5)}</span>`; }
+}
+DETAIL.frozen=()=>{
+  const srcs=DATA.frozen.sources;
+  const bars=srcs.map(s=>`<div class="li"><span class="c">${s.name.slice(0,1)}</span>
+    <span class="n">${s.name}<small>${s.sample} · ${s.date}</small></span>
+    <span class="p num">${s.value.toFixed(2)}%</span></div>`).join('');
+  const body=`
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <h3 style="margin:0">三家机构口径</h3><span class="hint" style="margin:0">不可平均、不可拼接</span>
+    </div>
+    <div class="list">${bars}</div>
+    <div class="notice">冻品库容率没有官方口径，各机构样本池不同，数值可差 10pp 以上。看板分开陈列，不做合并。</div>
+  </div>
+  <div class="panel">
+    <h3>近 12 周趋势（涌益口径）</h3>
+    <div class="d-chart" style="height:180px" id="frozenChart"></div>
+    <div class="axis" id="frozenAxis"></div>
+    <div class="hint">更新节奏：<b>每周六</b> 发布，看板 07:00 扫描，通常 30 分钟内入库。</div>
+  </div>
+  <div class="panel"><div class="src"><div>
+    数据源 <b>涌益咨询 / 上海钢联 Mysteel / 卓创资讯</b><br>
+    抓取路径 <b>券商周报（东亚、华泰、瑞达）</b> + 行业周度数据<br>
+    最短更新间隔 <b>7 天</b>（底层为周度样本调查，无日度版本）
+  </div></div></div>`;
+  return detailShell('猪肉冻品库容率',`
+    <div class="big num">${srcs[0].value.toFixed(2)}<span class="u">%</span><span class="chip" style="margin-left:8px;vertical-align:6px">${srcs[0].name}</span></div>
+    <div class="delta" style="margin-top:6px">${Math.abs(srcs[0].value-srcs[0].prev)<0.005?'<span class="flat">持平</span><small>周环比</small>':`${arrow(srcs[0].value-srcs[0].prev)} ${(srcs[0].value-srcs[0].prev).toFixed(2)}pp <small>周环比</small>`}</div>
+    <div class="hint">${srcs[0].date} · 第三方样本口径</div>`,body);
+};
+DETAIL.cull=()=>{
+  const c=DATA.cull;
+  const rows=c.regions.map(r=>`<tr><td>${r.name}</td><td class="num">${r.price?r.price.toFixed(2):'—'}</td><td class="num">${r.disc}</td><td class="${r.chg==='上调'?'up':'flat'}">${r.chg}</td></tr>`).join('');
+  const body=`
+  <div class="panel">
+    <div class="d-chart" id="cullChart"></div>
+    <div class="axis" id="cullAxis"></div>
+    <div class="kv">
+      <div><i>今日折价</i><b class="num">${c.value.toFixed(1)}%</b></div>
+      <div><i>昨日</i><b class="num">${c.series.length>1?c.prev.toFixed(1)+'%':'—'}</b></div>
+      <div><i>区域中位价</i><b class="num">${c.median?c.median.toFixed(2):'—'}</b></div>
+      <div><i>参考折价</i><b class="num">${c.ref?c.ref+'折':'—'}</b></div>
+    </div>
+  </div>
+  <div class="panel"><h3>今日区域报价（Mysteel）</h3>
+    <table><thead><tr><th>地区</th><th>元/公斤</th><th>折价</th><th>变动</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="hint">折价 = 淘汰母猪价 ÷ 当日商品猪价。比值越低，淘汰压力越大。</div>
+  </div>
+  <div class="panel"><div class="src"><div>数据源 <b>Mysteel 淘汰母猪区域快讯</b>（日度）<br>交叉验证 <b>涌益咨询 高胎/低胎淘母折扣价</b>（周度）<br>最短更新间隔 <b>1 天</b>，每日 10:00–14:00 陆续发布</div></div></div>`;
+  return detailShell('淘汰母猪 / 商品猪',`
+    <div class="big num">${c.value.toFixed(1)}<span class="u">%</span></div>
+    <div class="delta" style="margin-top:6px">${Math.abs(c.value-c.prev)<0.05?'<span class="flat">持平</span><small>日环比</small>':`${arrow(c.value-c.prev)} ${Math.abs(c.value-c.prev).toFixed(1)}pp <small>日环比</small>`}</div>
+    <div class="hint">${c.date} · 四川/贵州/湖北/江西 4 地样本</div>`,body);
+};
+DETAIL.sow=()=>{
+  const s=DATA.sow;
+  const rows=s.points.slice().reverse().map(p=>`<tr><td>${p.d}</td><td class="num">${fmt(p.v)}</td></tr>`).join('');
+  const body=`
+  <div class="panel">
+    <div class="d-chart" id="sowChart"></div>
+    <div class="axis" id="sowAxis"></div>
+    <div class="kv">
+      <div><i>正常保有量</i><b class="num">${fmt(s.benchmark)}</b></div>
+      <div><i>占保有量</i><b class="num">${(s.value/s.benchmark*100).toFixed(1)}%</b></div>
+      <div><i>环比</i><b class="num down">${s.qoq}%</b></div>
+      <div><i>同比</i><b class="num down">${s.yoy}%</b></div>
+    </div>
+  </div>
+  <div class="panel"><h3>季度存栏</h3>
+    <table><thead><tr><th>期末</th><th>万头</th></tr></thead><tbody>${rows}</tbody></table>
+  </div>
+  <div class="panel"><div class="src"><div>数据源 <b>农业农村部等五部委《生猪产品数据》</b><br>发布节奏 <b>每年 1/4/7/10 月 20 日</b>，季度末数值<br>最短更新间隔 <b>3 个月</b>（官方按季发布）</div></div></div>`;
+  return detailShell('能繁母猪存栏',`
+    <div class="big num">${fmt(s.value)}<span class="u">万头</span><span class="chip" style="margin-left:8px;vertical-align:6px">官方</span></div>
+    <div class="delta ${cls(s.qoq)}" style="margin-top:6px">${arrow(s.qoq)} ${Math.abs(s.qoq).toFixed(1)}% <small>环比</small></div>
+    <div class="hint">${s.date} 季末 · ${s.publish} 发布</div>`,body);
+};
+DETAIL.pigfeed=()=>{
+  const s=DATA.spot;
+  const body=`
+  <div class="panel">
+    <div class="d-chart" id="feedChart"></div>
+    <div class="axis" id="feedAxis"></div>
+    <div class="kv">
+      <div><i>玉米</i><b class="num">${(s.extras['玉米']||{}).value?fmt(s.extras['玉米'].value):'—'}</b></div>
+      <div><i>豆粕</i><b class="num">${(s.extras['豆粕']||{}).value?fmt(s.extras['豆粕'].value):'—'}</b></div>
+      <div><i>猪粮比</i><b class="num">${s.pig_feed_ratio.toFixed(2)}</b></div>
+      <div><i>盈亏参考</i><b class="num">6.00</b></div>
+    </div>
+  </div>
+  <div class="panel"><div class="src"><div>数据源 <b>中国养猪网（玄田数据）</b> · 日度<br>猪粮比 = 生猪均价 ÷ 玉米价，国家发改委口径盈亏平衡约 6:1</div></div></div>`;
+  return detailShell('猪粮比 · 养殖利润',`
+    <div class="big num">${s.pig_feed_ratio.toFixed(2)}</div>
+    <div class="delta down" style="margin-top:6px">低于 6.0 盈亏线 <small>深度亏损</small></div>
+    <div class="hint">每公斤猪价可换 ${s.pig_feed_ratio.toFixed(2)} 公斤玉米</div>`,body);
+};
+DETAIL.news=()=>{
+  const groups={};
+  DATA.news.forEach(n=>{(groups[n.company]=groups[n.company]||[]).push(n)});
+  const body=Object.entries(groups).map(([co,items])=>`
+    <div class="panel">
+      <h3>${co} <span class="chip" style="margin-left:6px">${items.length}</span></h3>
+      ${items.map(n=>`<a class="news-item" href="${n.url}" target="_blank" rel="noreferrer">
+        <div class="m"><span>${n.time.slice(5)}</span><span class="chip">${n.kind}</span></div>
+        <div class="h">${n.title}</div></a>`).join('')}
+    </div>`).join('');
+  return detailShell('养殖晨报 · 07:00',`
+    <div class="big num" style="font-size:30px">${DATA.news.length}<span class="u">条更新</span></div>
+    <div class="hint">行业 + ${Object.keys(DATA.news.reduce((o,n)=>(o[n.company]=1,o),{})).length-1} 家上市公司 · 每日 07:00 自动生成</div>`,body);
+};
+DETAIL.me=()=>{
+  const NEXT={hog_spot:'明日 07:00',dce_futures:'盘中每 5 秒',frozen_inventory:'每周六 07:00',
+    cull_sow_ratio:'每日 10:00–14:00',sow_inventory:'季度（1/4/7/10 月）',news:'每日 07:00'};
+  const rows=healthRows().map(r=>[r.name,r.status==='ok'?'正常':'滞后',r.time,NEXT[r.key]||'—']);
+  const body=`<div class="panel"><h3>数据源健康度</h3>
+    ${rows.map(r=>`<div class="health"><span class="dot"></span><span class="nm">${r[0]}</span>
+      <span class="st"><b>${r[1]}</b>${r[2]} · 下次 ${r[3]}</span></div>`).join('')}
+    <div class="notice">采集失败时不再整页报警：卡片保留上一期数值并标注「滞后」，这里显示具体原因与重试结果。</div>
+  </div>
+  <div class="panel"><h3>刷新与推送</h3>
+    <div class="health"><span class="dot"></span><span class="nm">每 5 秒（盘中）</span><span class="st"><b>开启</b>仅期货</span></div>
+    <div class="health"><span class="dot"></span><span class="nm">每日 07:00 晨报</span><span class="st"><b>开启</b>行业 + 公司</span></div>
+    <div class="health"><span class="dot"></span><span class="nm">异常通知</span><span class="st"><b>仅推送</b>连续失败 2 次</span></div>
+  </div>`;
+  return detailShell('数据源',`<div class="hint" style="font-size:12.5px">6 个数据源 · 全部正常</div>`,body);
+};
 
-  <footer>
-    <p><b>使用约定：</b>本看板坚持同一统计口径，每条数据均标注发布主体、统计截止日与发布日期；
-      官方口径与第三方样本口径分区展示，不混用、不拼接、不平均。</p>
-    <p><b>第三方样本声明：</b>冻品库容率、淘汰母猪价格、样本能繁母猪存栏均为第三方样本口径，
-      仅代表样本企业情况，不代表全国水平，不可与官方数据并列比较。</p>
-    <p><b>免责：</b>本看板为私有数据核实工具，数据来自公开渠道，可能存在采集延迟或源站改版导致的偏差；
-      任何投资决策请以交易所及政府官方原始发布为准。</p>
-    <p class="dim">部署方式：本地私有静默部署 · 静态页面无外部依赖 ·
-      数据快照 <span class="mono">data/snapshot.json</span> ·
-      变更留痕 <span class="mono">data/changelog.jsonl</span></p>
-  </footer>
-</div>
-<script id="board-data" type="application/json">{"generated_at": "2026-12-01T20:14:42+08:00", "modules": {"hog_spot": {"stat_date": "2026-11-30", "publish_date": "2026-11-30", "kind": "market"}, "dce_futures": {"stat_date": "2026-12-01", "publish_date": "2026-12-01", "kind": "market"}, "sow_inventory": {"stat_date": "2026-09-30", "publish_date": "2026-10-29", "kind": "official"}, "frozen_inventory": {"stat_date": "2026-10-09", "publish_date": "2026-10-12", "kind": "third_party"}, "cull_sow_ratio": {"stat_date": "2026-10-02", "publish_date": "2026-10-12", "kind": "third_party"}}}</script>
-<script>
-(function(){
-  // Service Worker 只在安全上下文可用（https 或 localhost）。
-  // 经 http://<局域网IP> 或 http://<tailnet> 访问时浏览器会拒绝注册，此处静默跳过。
-  var secure = (location.protocol === 'https:') ||
-               (location.hostname === 'localhost') || (location.hostname === '127.0.0.1');
-  if (!secure || !('serviceWorker' in navigator)) return;
-  window.addEventListener('load', function(){
-    navigator.serviceWorker.register('sw.js', { scope: './' }).then(function(reg){
-      reg.addEventListener('updatefound', function(){
-        var nw = reg.installing;
-        if (!nw) return;
-        nw.addEventListener('statechange', function(){
-          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-            // 有新版本已就绪；下次进入生效，避免打断阅读
-            console.log('[pigboard] 新版本已缓存，下次打开生效');
-          }
-        });
-      });
-    }).catch(function(e){ console.warn('[pigboard] SW 注册失败', e && e.message); });
+/* ========== 路由 ========== */
+let current=null;
+function openDetail(key){
+  const fn=DETAIL[key]; if(!fn) return;
+  current=key;
+  $('#sheetTitle').textContent={spot:'生猪均价',futures:'生猪期货',frozen:'冻品库容率',cull:'淘汰母猪比',sow:'能繁母猪',pigfeed:'猪粮比',news:'养殖晨报',me:'数据源'}[key];
+  $('#sheetBody').innerHTML=fn();
+  $('#sheet').classList.add('on'); $('#mask').classList.add('on');
+  document.body.style.overflow='hidden';
+  if(key==='spot'){ paintSpot(); $('#spotSeg').addEventListener('click',e=>{
+      const b=e.target.closest('button'); if(!b)return;
+      $$('#spotSeg button').forEach(x=>x.classList.toggle('on',x===b)); spotWin=+b.dataset.w; paintSpot(); }); }
+  if(key==='futures'){ futMode=DATA.futures.intraday.length<2?'day':'intraday'; $$('#futSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===futMode)); paintFut(); $('#futSeg').addEventListener('click',e=>{
+      const b=e.target.closest('button'); if(!b)return;
+      $$('#futSeg button').forEach(x=>x.classList.toggle('on',x===b)); futMode=b.dataset.k; paintFut(); });
+      $('#detailLive').hidden=!tradingNow(); }
+  if(key==='frozen'){ const ser=DATA.frozen.series;
+    if(ser.length>=3){ mountChart($('#frozenChart'),ser.map(x=>x[1]),{w:340,h:180,color:'#00A870',lw:2.2});
+      const ax=$('#frozenAxis'); if(ax) ax.innerHTML=`<span>${ser[0][0]}</span><span>${ser[Math.floor(ser.length/2)][0]}</span><span>${ser[ser.length-1][0]}</span>`; }
+    else { $('#frozenChart').innerHTML='<div class="empty">曲线累计中 · 已记录 '+ser.length+' 周<br>机构周报每周六更新</div>'; $('#frozenAxis').innerHTML=''; } }
+  if(key==='sow'){ mountChart($('#sowChart'),DATA.sow.points.map(p=>p.v),{w:340,h:230,color:'#7C6BF5',lw:2.2,ref:DATA.sow.benchmark});
+    const ax=$('#sowAxis'); if(ax){const q=DATA.sow.points.map(p=>p.d.replace('年','/').replace('季度末',''));ax.innerHTML=`<span>${q[0]}</span><span>${q[Math.floor(q.length/2)]}</span><span>${q[q.length-1]}</span>`;} }
+  if(key==='pigfeed'){ mountChart($('#feedChart'),[4.9,4.7,4.5,4.6,4.4,4.3,4.35,4.2,4.28,4.26],{w:340,h:230,color:'#F0B429',lw:2.2});
+    const ax=$('#feedAxis'); if(ax) ax.innerHTML='<span>9月</span><span>10月</span><span>12月</span>'; }
+  if(key==='cull'){ const ser=DATA.cull.series;
+    if(ser.length>=3){ mountChart($('#cullChart'),ser.map(x=>x[1]),{w:340,h:230,color:DATA.cull.value>=DATA.cull.prev?'#F5334E':'#00A870',lw:2.2,ref:65});
+      const ax=$('#cullAxis'); if(ax) ax.innerHTML=`<span>${ser[0][0].slice(5)}</span><span>${ser[Math.floor(ser.length/2)][0].slice(5)}</span><span>${DATA.cull.date.slice(5)}</span>`; }
+    else { $('#cullChart').innerHTML='<div class="empty">曲线累计中 · 已记录 '+ser.length+' 天<br>满一周后自动成线</div>'; $('#cullAxis').innerHTML=''; } }
+}
+function closeDetail(){
+  current=null;
+  $('#sheet').classList.remove('on'); $('#mask').classList.remove('on');
+  document.body.style.overflow='';
+}
+$('#sheetBack').onclick=closeDetail;
+$('#mask').onclick=closeDetail;
+
+/* ========== 分类筛选 ========== */
+let cat='all';
+function applyFilter(){
+  $$('#feed .card').forEach(c=>{
+    const ok = cat==='all' || c.dataset.cat===cat || (c.dataset.detail==='news'&&cat==='资讯') || (c.dataset.detail==='spot'&&cat==='现货');
+    c.classList.toggle('hidden',!ok);
   });
-  // 在线/离线状态提示
-  function paint(){
-    var el = document.querySelector('.offline-tag');
-    if (!el) return;
-    el.hidden = navigator.onLine;
-  }
-  window.addEventListener('online', paint);
-  window.addEventListener('offline', paint);
-  document.addEventListener('DOMContentLoaded', paint);
-})();
-</script>
-<script>
-(function(){
-  var btn = document.getElementById('btn-refresh');
-  if (!btn) return;
-  var lb = btn.querySelector('.lb');
-  var msg = document.getElementById('refresh-msg');
-  var CLOUD_URL = "https://dong20000817-cmd.github.io/pigboard/";
-  var LOCAL_URL = "";
-  var timer = null, t0 = 0, polls = 0, mode = 'probe';
+}
+$('#pills').addEventListener('click',e=>{
+  const b=e.target.closest('.pill'); if(!b)return;
+  $$('.pill').forEach(x=>x.classList.toggle('on',x===b));
+  cat=b.dataset.cat; applyFilter();
+});
 
-  function isPrivateHost(h){
-    return h === 'localhost' || h === '127.0.0.1' || h === '[::1]' ||
-      /^10\./.test(h) || /^192\.168\./.test(h) ||
-      /^172\.(1[6-9]|2\d|3[01])\./.test(h) ||
-      /\.ts\.net$/.test(h) || /\.local$/.test(h);
-  }
-  // 本机 / 局域网 / Tailscale 页面：地址就是当前 origin，不再依赖构建时写死的 IP
-  if (!LOCAL_URL && isPrivateHost(location.hostname)) {
-    LOCAL_URL = location.origin + '/';
-  }
+/* ========== 卡片点击 ========== */
+$('#feed').addEventListener('click',e=>{
+  const c=e.target.closest('.card'); if(!c)return;
+  openDetail(c.dataset.detail);
+});
 
-  function txt(html){ if (msg) msg.innerHTML = html; }
-  function label(s){ if (lb) lb.textContent = s; }
-  function fmt(s){
-    s = Math.max(0, Math.round(s));
-    return s < 60 ? s + ' 秒' : Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒';
-  }
-  function getJSON(url){
-    return fetch(url, {cache:'no-store', headers:{'Accept':'application/json'}})
-      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
-  }
-  // force=true：清缓存、注销 SW，再带时间戳重载（用于“发现新版本”）。
-  // force=false：普通重载，保留离线缓存（用于断网时的“重试”）。
-  function hardReload(force){
-    var go = function(){ location.replace(location.pathname + '?fresh=' + Date.now()); };
-    if (!force) { location.reload(); return; }
-    var jobs = [];
-    try {
-      if (window.caches && caches.keys) {
-        jobs.push(caches.keys().then(function(ks){
-          return Promise.all(ks.map(function(k){ return caches.delete(k); }));
-        }));
-      }
-    } catch (_) {}
-    try {
-      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-        jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){
-          return Promise.all(rs.map(function(r){ return r.unregister(); }));
-        }));
-      }
-    } catch (_) {}
-    if (!jobs.length) { go(); return; }
-    var done = false;
-    var finish = function(){ if (!done) { done = true; go(); } };
-    Promise.all(jobs).then(finish, finish);
-    setTimeout(finish, 2500);
-  }
-  window.__pbHardReload = hardReload;
+/* ========== 底部 tab ========== */
+$$('.tab').forEach(t=>t.onclick=()=>{
+  $$('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  const k=t.dataset.tab;
+  if(k==='home'){ closeDetail(); cat='all'; $$('.pill').forEach(x=>x.classList.toggle('on',x.dataset.cat==='all')); applyFilter(); }
+  else if(k==='futures'){ openDetail('futures'); }
+  else if(k==='news'){ openDetail('news'); }
+  else { openDetail('me'); }
+});
 
-  function idle(){
-    mode = 'ready';
-    btn.disabled = false;
-    btn.className = 'btn-refresh';
-    label('立即更新');
-  }
-  function paintAuto(st){
-    var el = document.getElementById('auto-scan');
-    if (!el) return;
-    var a = st && st.auto_update;
-    if (!a) { el.textContent = ''; return; }
-    var t = (st.last_check || '').replace('T', ' ').slice(5, 16);
-    if (a.skipped) { el.textContent = '公开源扫描：本轮跳过'; return; }
-    if (a.ok === false) { el.textContent = '公开源扫描：异常'; return; }
-    el.textContent = '公开源扫描 ' + t + '：巡检 ' + (a.scanned || 0) + ' 篇 · 新增冻品 '
-      + (a.frozen_added || 0) + ' / 比价 ' + (a.cull_added || 0);
-  }
-  function staticMode(){
-    mode = 'static';
-    btn.disabled = false;
-    btn.className = 'btn-refresh ghost';
-    label('获取最新版');
-    txt('本页是云端静态版，数据每天 07:45 自动更新。点按钮可强制获取最新发布。');
-  }
-  function localDownMode(){
-    mode = 'localdown';
-    btn.disabled = false;
-    btn.className = 'btn-refresh ghost';
-    label('重试更新');
-    txt('连不上本机更新服务（Mac 可能休眠，或这个地址已失效）。'
-      + (CLOUD_URL ? '<br>改用云端最新版：<a href="' + CLOUD_URL + '">' + CLOUD_URL + '</a>' : ''));
-  }
-  function poll(){
-    clearTimeout(timer);
-    polls++;
-    if (polls > 240) { idle(); txt('更新耗时过长，已停止等待；稍后刷新页面查看结果。'); return; }
-    getJSON('api/status?_=' + Date.now()).then(function(st){
-      paintAuto(st);
-      if (st.running) {
-        var el = st.elapsed_s != null ? st.elapsed_s : (Date.now() - t0) / 1000;
-        btn.className = 'btn-refresh running';
-        btn.disabled = true;
-        label('更新中 ' + fmt(el));
-        txt('正在抓取数据源，完成后自动刷新页面。');
-        timer = setTimeout(poll, 1500);
-        return;
-      }
-      idle();
-      if (st.finished_at && t0 && Date.parse(st.finished_at) >= t0 - 2000) {
-        if (st.data_changed) {
-          txt('✓ 已更新，正在刷新页面…');
-          setTimeout(function(){ location.reload(); }, 700);
-        } else {
-          txt('✓ 已检查：没有新数据，看板未改写。最后一次 <b>' + (st.last_check || '—') + '</b>');
-        }
-      } else if (st.busy) {
-        waitBusy();
-      } else {
-        txt('最后一次巡检 <b>' + (st.last_check || '—') + '</b>');
-      }
-    }).catch(function(){
-      timer = setTimeout(poll, 2500);
-    });
-  }
-  function startPoll(){
-    mode = 'busy';
-    polls = 0;
-    t0 = Date.now();
-    btn.disabled = true;
-    btn.className = 'btn-refresh running';
-    label('更新中…');
-    timer = setTimeout(poll, 1200);
-  }
-  function waitBusy(){
-    btn.disabled = true;
-    btn.className = 'btn-refresh running';
-    label('自动巡检中…');
-    var n = 0;
-    (function step(){
-      n++;
-      if (n > 200) { idle(); txt('仍在跑；稍后刷新页面看结果。'); return; }
-      getJSON('api/status?_=' + Date.now()).then(function(st){
-        if (st.busy) { timer = setTimeout(step, 3000); return; }
-        idle();
-        txt('自动巡检已结束，可以再点「立即更新」。');
-      }).catch(function(){ timer = setTimeout(step, 3000); });
-    })();
-  }
-  function trigger(){
-    btn.disabled = true;
-    label('启动中…');
-    fetch('api/refresh', {
-      method: 'POST',
-      cache: 'no-store',
-      headers: {'X-PigBoard-Refresh': '1', 'Content-Type': 'application/json'}
-    }).then(function(r){
-      return r.json().catch(function(){ return {}; }).then(function(j){ return {s: r.status, j: j || {}}; });
-    }).then(function(res){
-      if (res.j.ok) { t0 = Date.now(); startPoll(); return; }
-      idle();
-      txt('⚠ ' + (res.j.message || ('触发失败 HTTP ' + res.s)));
-      if (res.j.reason === 'busy' || res.j.reason === 'running') waitBusy();
-    }).catch(function(){
-      localDownMode();
-    });
-  }
-  function start(){
-    if (mode === 'static') {
-      btn.disabled = true;
-      btn.className = 'btn-refresh running';
-      label('获取最新版…');
-      txt('正在清除旧缓存并获取最新发布…');
-      hardReload(true);
-      return;
+/* ========== 盘中实时：手机直连东方财富（5 秒） ========== */
+const live={on:true,timer:null,fails:0};
+function todayStr(){const d=new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function intraKey(){return 'pb_intra_'+(DATA.futures.trade_date||todayStr());}
+function loadIntra(){try{const raw=localStorage.getItem(intraKey());const a=raw?JSON.parse(raw):[];
+  return Array.isArray(a)&&a.length?a:[];}catch(e){return[];}}
+function saveIntra(a){try{localStorage.setItem(intraKey(),JSON.stringify(a.slice(-260)));}catch(e){}}
+function tradingNow(){const d=new Date(),day=d.getDay();
+  if(day===0||day===6)return false;
+  const m=d.getHours()*60+d.getMinutes();
+  return (m>=540&&m<690)||(m>=810&&m<900);}
+
+async function pollFutures(){
+  const f=DATA.futures;
+  try{
+    const r=await fetch('https://futsseapi.eastmoney.com/list/114?order=asc&sort=dm&sorttype=1&pageSize=60&pageIndex=0&_='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j=await r.json();
+    const list=(j.data&&j.data.list)||j.list||[];
+    const rows=list.map(x=>{
+      const code=String(x.dm||'').replace(/^nf/,'');
+      return {code:code,close:+x.p,prev:+x.zjsj,open:+x.o,high:+x.h,low:+x.l,
+              volume:+(x.vol||0),open_interest:+(x.ccl||0)};
+    }).filter(x=>x.code.indexOf('LH')===0&&x.close>0&&x.prev>0);
+    if(!rows.length) throw new Error('无合约数据');
+    rows.forEach(x=>{x.change_abs=Math.round(x.close-x.prev);
+      x.change_pct=+(x.change_abs/x.prev*100).toFixed(2);});
+    const main=(rows.filter(x=>x.code===f.main)[0])||
+               rows.slice().sort((a,b)=>b.open_interest-a.open_interest)[0];
+    f.contracts=rows; f.main=main.code;
+    f.price=main.close;f.prev=main.prev;f.chg=main.change_abs;f.pct=main.change_pct;
+    f.open=main.open||f.open;f.high=main.high||f.high;f.low=main.low||f.low;
+    f.total_oi=rows.reduce((s,x)=>s+x.open_interest,0);
+    f.total_vol=rows.reduce((s,x)=>s+x.volume,0);
+    if(tradingNow()){
+      const t=new Date(),hh=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+      const a=loadIntra();
+      if(!a.length) a.push(['09:00',f.open||f.price]);
+      if(a[a.length-1][0]===hh) a[a.length-1][1]=main.close; else a.push([hh,main.close]);
+      saveIntra(a); f.intraday=a;
     }
-    trigger();
+    live.fails=0;
+    paintLive();
+  }catch(err){
+    live.fails++;
+    const n=$('#liveTag'); if(n&&live.fails>2) n.hidden=true;
   }
-  btn.addEventListener('click', start);
+}
+function paintLive(){
+  const f=DATA.futures,c=cls(f.chg);
+  const p=$('#futPrice'); if(p)p.textContent=fmt(f.price);
+  const sp=$('#futDelta'); if(sp){sp.className='sub';sp.innerHTML=`<span class="${c}">${arrow(f.chg)} ${Math.abs(f.chg)}（${sgn(f.pct)}${f.pct.toFixed(2)}%）</span> · ${f.main}`;}
+  const dp=$('#dFutPrice'); if(dp)dp.innerHTML=`${fmt(f.price)}<span class="u">元/吨</span>`;
+  const dd=$('#dFutDelta'); if(dd){dd.className='delta '+c;
+    dd.innerHTML=`${arrow(f.chg)} ${Math.abs(f.chg)} <small>${sgn(f.pct)}${f.pct.toFixed(2)}%</small>`;}
+  const lt=$('#liveTag'); if(lt)lt.hidden=!tradingNow();
+  if(current==='futures'&&futMode==='intraday') paintFut();
+  if(current==='futures'){const kv=$('#futKV'); if(kv)kv.innerHTML=futKV();}
+}
+function schedulePoll(){
+  clearTimeout(live.timer);
+  const wait=tradingNow()?(live.fails?(live.fails>2?60000:15000):5000):30000;
+  live.timer=setTimeout(async()=>{await pollFutures();schedulePoll();},wait);
+}
+$('#btnLive').onclick=async()=>{
+  toast(tradingNow()?'刷新中…':'非交易时段，取最近收盘价');
+  await pollFutures();
+  toast('已更新 · '+new Date().toTimeString().slice(0,5));
+};
+$('#btnRefresh').onclick=async()=>{
+  toast('正在刷新…');
+  await Promise.all([refreshData(),pollFutures()]);
+  toast('已是最新 · '+new Date().toTimeString().slice(0,5));
+};
+function stamp(){
+  const t=DATA.meta.generated_at?new Date(DATA.meta.generated_at):new Date();
+  const w=['周日','周一','周二','周三','周四','周五','周六'][t.getDay()];
+  $('#brandSub').textContent=`${t.getMonth()+1}月${t.getDate()}日 ${w} · ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} 更新`;
+}
+async function refreshData(){
+  try{
+    const r=await fetch('data/latest.json?_='+Date.now(),{cache:'no-store'});
+    if(!r.ok) return false;
+    const j=await r.json();
+    if(!j||!j.modules) return false;
+    if(j.generated_at&&DATA.meta.generated_at&&j.generated_at<=DATA.meta.generated_at) return false;
+    DATA=adapt(j); renderFeed(); stamp();
+    if(current) openDetail(current);
+    return true;
+  }catch(e){return false;}
+}
 
-  getJSON('api/status?_=' + Date.now()).then(function(st){
-    paintAuto(st);
-    if (st.running) { startPoll(); return; }
-    idle();
-    if (st.busy) { waitBusy(); return; }
-    txt('最后一次巡检 <b>' + (st.last_check || '—') + '</b> · 点按钮立即重跑一次');
-  }).catch(function(){
-    if (isPrivateHost(location.hostname)) { localDownMode(); }
-    else { staticMode(); }
-  });
-})();
-</script>
-<script>
-(function(){
-  var el = document.getElementById('spotData');
-  var svg = document.getElementById('spotChart');
-  if(!el || !svg) return;
-  var D; try { D = JSON.parse(el.textContent); } catch(e){ return; }
-  var series = D.series || [];
-  if(series.length < 2) return;
-
-  var tip   = document.getElementById('spotTip');
-  var box   = svg.parentElement;
-  var stats = document.getElementById('spotStats');
-  var tabs  = svg.closest('section').querySelectorAll('.range-tabs button');
-
-  var W = 820, H = 300;
-  var P = {l:48, r:16, t:18, b:36};
-  var pts = [], cur = 30, sel = -1;
-  var NS = 'http://www.w3.org/2000/svg';
-
-  function shortDate(d){ return d.slice(5).replace('-', '/'); }
-  function money(v){ return (Math.round(v*100)/100).toFixed(2); }
-  function sign(v){ return (v>0?'+':'') + money(v); }
-
-  function build(w){
-    cur = w;
-    var slice = series.slice(-(w+1));
-    var vals = slice.map(function(p){ return p[1]; });
-    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-    var rawSpan = hi - lo;
-    var yr = rawSpan > 0 ? rawSpan*0.14 : Math.max(hi*0.02, 0.05);
-    lo -= yr; hi += yr;
-    var iw = W - P.l - P.r, ih = H - P.t - P.b;
-
-    pts = slice.map(function(p, i){
-      return {
-        d: p[0], v: p[1],
-        x: P.l + (slice.length === 1 ? iw/2 : (i/(slice.length-1))*iw),
-        y: P.t + (1 - (p[1]-lo)/(hi-lo))*ih
-      };
-    });
-
-    var path = pts.map(function(q,i){ return (i?'L':'M') + q.x.toFixed(1) + ' ' + q.y.toFixed(1); }).join(' ');
-    var area = 'M' + pts[0].x.toFixed(1) + ' ' + (H-P.b) + ' ' +
-               pts.map(function(q){ return 'L' + q.x.toFixed(1) + ' ' + q.y.toFixed(1); }).join(' ') +
-               ' L' + pts[pts.length-1].x.toFixed(1) + ' ' + (H-P.b) + ' Z';
-
-    var rising = pts[pts.length-1].v >= pts[0].v;
-    var col = rising ? '#c0392b' : '#1e8e5a';
-
-    var g = '';
-    // 横向网格 + 右侧/左侧刻度
-    var ticks = 4;
-    for(var i=0;i<=ticks;i++){
-      var y = P.t + (i/ticks)*ih;
-      var val = hi - (i/ticks)*(hi-lo);
-      g += '<line x1="'+P.l+'" y1="'+y.toFixed(1)+'" x2="'+(W-P.r)+'" y2="'+y.toFixed(1)+
-           '" stroke="#eef0f3" stroke-width="1"/>';
-      g += '<text x="'+(P.l-9)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="11.5" fill="#9aa1a9">'+
-           money(val)+'</text>';
-    }
-    // x 轴日期标签（首/中/尾）
-    var xlab = [0, Math.floor((pts.length-1)/2), pts.length-1].filter(function(v,i,a){ return a.indexOf(v)===i; });
-    xlab.forEach(function(i){
-      var anchor = i===0 ? 'start' : (i===pts.length-1 ? 'end' : 'middle');
-      g += '<text x="'+pts[i].x.toFixed(1)+'" y="'+(H-12)+'" text-anchor="'+anchor+
-           '" font-size="11.5" fill="#9aa1a9">'+shortDate(pts[i].d)+'</text>';
-    });
-
-    var last = pts[pts.length-1];
-    var html = g
-      + '<path d="'+area+'" fill="'+col+'" opacity="0.10"/>'
-      + '<path d="'+path+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'
-      + '<circle cx="'+last.x.toFixed(1)+'" cy="'+last.y.toFixed(1)+'" r="4" fill="'+col+'"/>'
-      + '<g id="spotGuide" style="display:none">'
-      +   '<line id="spotGuideLine" y1="'+P.t+'" y2="'+(H-P.b)+'" stroke="#15181d" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.45"/>'
-      +   '<circle id="spotDot" r="5.5" fill="#fff" stroke="'+col+'" stroke-width="2.6"/>'
-      + '</g>';
-    svg.innerHTML = html;
-    svg.style.touchAction = 'pan-y';
-
-    // 区间统计
-    var a = pts[0], z = last;
-    var diff = z.v - a.v;
-    var pct = a.v ? (diff/a.v*100) : 0;
-    var cls = diff > 0 ? 'up' : (diff < 0 ? 'down' : 'flat');
-    var days = pts.length;
-    var spanDays = Math.round((new Date(z.d) - new Date(a.d)) / 86400000);
-    var note = spanDays >= w ? '' : '（已累积 ' + spanDays + ' 天）';
-    stats.innerHTML =
-      '<div class="rs"><span class="rs-l">区间起点 '+shortDate(a.d)+note+'</span>'+
-        '<span class="rs-v">'+money(a.v)+'</span></div>'+
-      '<div class="rs"><span class="rs-l">当前 '+shortDate(z.d)+'</span>'+
-        '<span class="rs-v">'+money(z.v)+'</span></div>'+
-      '<div class="rs"><span class="rs-l">区间变化</span>'+
-        '<span class="rs-v '+cls+'">'+sign(diff)+' 元<br><small style="font-weight:500">'+(pct>=0?'+':'')+pct.toFixed(2)+'%</small></span></div>'+
-      '<div class="rs"><span class="rs-l">区间最高 / 最低</span>'+
-        '<span class="rs-v">'+money(hi-yr)+' / '+money(lo+yr)+'</span></div>';
-
-    tabs.forEach(function(b){ b.classList.toggle('on', Number(b.dataset.w) === w); });
-    sel = -1;
-    if(tip) tip.hidden = true;
-  }
-
-  function idxFromX(clientX){
-    var r = svg.getBoundingClientRect();
-    if(!r.width) return -1;
-    var vx = (clientX - r.left) / r.width * W;
-    var best = 0, bd = Infinity;
-    for(var i=0;i<pts.length;i++){
-      var dd = Math.abs(pts[i].x - vx);
-      if(dd < bd){ bd = dd; best = i; }
-    }
-    return best;
-  }
-
-  function showAt(i){
-    if(i < 0 || i >= pts.length) return;
-    sel = i;
-    var q = pts[i];
-    var gl = document.getElementById('spotGuideLine');
-    var dot = document.getElementById('spotDot');
-    var grp = document.getElementById('spotGuide');
-    if(!gl || !dot || !grp) return;
-    grp.style.display = '';
-    gl.setAttribute('x1', q.x); gl.setAttribute('x2', q.x);
-    dot.setAttribute('cx', q.x); dot.setAttribute('cy', q.y);
-
-    var prev = i > 0 ? pts[i-1] : null;
-    var chg = prev ? (q.v - prev.v) : null;
-    var ccls = chg === null ? '' : (chg > 0 ? 'up' : (chg < 0 ? 'down' : ''));
-    var ctxt = chg === null ? '区间首日' :
-      ('较前一日 ' + sign(chg) + '（' + ((chg/prev.v)*100>=0?'+':'') + ((chg/prev.v)*100).toFixed(2) + '%）');
-
-    tip.hidden = false;
-    tip.innerHTML = '<div class="t-d">' + q.d + '</div>' +
-      '<div class="t-v">' + money(q.v) + '<span>元/公斤</span></div>' +
-      '<div class="t-c ' + ccls + '">' + ctxt + '</div>';
-
-    var r = svg.getBoundingClientRect();
-    var px = q.x / W * r.width;
-    var py = q.y / H * r.height;
-    // 贴边时调整
-    var tw = tip.offsetWidth || 140;
-    var minx = tw/2 + 2, maxx = r.width - tw/2 - 2;
-    px = Math.max(minx, Math.min(maxx, px));
-    tip.style.left = px + 'px';
-    tip.style.top  = Math.max(py, 6) + 'px';
-  }
-
-  function hide(){
-    var grp = document.getElementById('spotGuide');
-    if(grp) grp.style.display = 'none';
-    if(tip) tip.hidden = true;
-    sel = -1;
-  }
-
-  var down = false;
-  box.addEventListener('pointerdown', function(e){
-    down = true;
-    try { box.setPointerCapture && box.setPointerCapture(e.pointerId); } catch(_) {}
-    showAt(idxFromX(e.clientX));
-  });
-  box.addEventListener('pointermove', function(e){
-    if(e.pointerType === 'touch' && !down) return;
-    showAt(idxFromX(e.clientX));
-  });
-  box.addEventListener('pointerup', function(e){
-    down = false;
-    if(e.pointerType === 'mouse') return;
-    // 触摸抬起后保留提示，直到点别处
-  });
-  box.addEventListener('pointerleave', function(e){
-    if(e.pointerType === 'mouse') hide();
-  });
-  document.addEventListener('pointerdown', function(e){
-    if(!box.contains(e.target)) hide();
-  });
-
-  tabs.forEach(function(b){
-    b.addEventListener('click', function(){ build(Number(b.dataset.w)); });
-  });
-
-  build(30);
-})();
-</script>
-<script>
-(function(){
-  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  function init(cfg){
-    var root=document.getElementById(cfg.dataId);
-    var svg=document.getElementById(cfg.svgId);
-    var tip=document.getElementById(cfg.tipId);
-    var legend=document.getElementById(cfg.legendId);
-    if(!root||!svg) return;
-    var D; try{D=JSON.parse(root.textContent);}catch(e){return;}
-    var all=D.series||[];
-    if(!all.length) return;
-    var W=820,H=320,P={l:54,r:22,t:18,b:38};
-    var vis={}; all.forEach(function(s){vis[s.id]=true;});
-    var span=cfg.defaultSpan||0, sel=null, pts=[];
-    var box=svg.parentElement;
-    var sect=svg.closest('section');
-
-    function short(d){return d.slice(5).replace('-','/');}
-    function fmt(v,d){d=(d==null?D.digits:d);var k=Math.pow(10,d);return (Math.round(v*k)/k).toFixed(d);}
-    function fmtAxis(v){return fmt(v,D.axisDigits==null?D.digits:D.axisDigits);}
-    function maxDate(){var m='';all.forEach(function(s){s.points.forEach(function(p){if(p[0]>m)m=p[0];});});return m;}
-    function cutoff(){if(!span)return '';var m=new Date(maxDate());m.setDate(m.getDate()-span);return m.toISOString().slice(0,10);}
-
-    function visibleSeries(){
-      var c=cutoff();
-      return all.filter(function(s){return vis[s.id];}).map(function(s){
-        return {id:s.id,name:s.name,color:s.color,notes:s.notes,
-          points:s.points.filter(function(p){return !c||p[0]>=c;})};
-      }).filter(function(s){return s.points.length>0;});
-    }
-
-    function draw(){
-      var ss=visibleSeries();
-      if(!ss.length){svg.innerHTML='';if(tip)tip.hidden=true;return;}
-      var dates={}; ss.forEach(function(s){s.points.forEach(function(p){dates[p[0]]=1;});});
-      var ds=Object.keys(dates).sort();
-      var t0=new Date(ds[0]).getTime(), t1=new Date(ds[ds.length-1]).getTime();
-      var lo=Infinity,hi=-Infinity;
-      ss.forEach(function(s){s.points.forEach(function(p){lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1]);});});
-      if(hi-lo<1e-9){hi+=1;lo-=1;}
-      var ms=D.minSpan||0;
-      if(ms&&hi-lo<ms){var mid=(hi+lo)/2;lo=mid-ms/2;hi=mid+ms/2;}
-      var pad=(hi-lo)*0.14; lo-=pad; hi+=pad;
-      var iw=W-P.l-P.r, ih=H-P.t-P.b;
-      function X(d){return t1===t0?P.l+iw/2:P.l+(new Date(d).getTime()-t0)/(t1-t0)*iw;}
-      function Y(v){return P.t+(1-(v-lo)/(hi-lo))*ih;}
-
-      var g='';
-      for(var i=0;i<=4;i++){
-        var y=P.t+i/4*ih, val=hi-(i/4)*(hi-lo);
-        g+='<line x1="'+P.l+'" y1="'+y.toFixed(1)+'" x2="'+(W-P.r)+'" y2="'+y.toFixed(1)+'" stroke="#eef0f3" stroke-width="1"/>';
-        g+='<text x="'+(P.l-10)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="11.5" fill="#9aa1a9">'+fmtAxis(val)+'</text>';
-      }
-      var lab=[0,Math.floor((ds.length-1)/2),ds.length-1].filter(function(v,i,a){return a.indexOf(v)===i;});
-      lab.forEach(function(i){
-        var anchor=i===0?'start':(i===ds.length-1?'end':'middle');
-        g+='<text x="'+X(ds[i]).toFixed(1)+'" y="'+(H-14)+'" text-anchor="'+anchor+'" font-size="11.5" fill="#9aa1a9">'+short(ds[i])+'</text>';
-      });
-
-      pts=[];
-      ss.forEach(function(s){
-        var coords=s.points.map(function(p){return {d:p[0],v:p[1],x:X(p[0]),y:Y(p[1]),s:s};});
-        coords.forEach(function(c){pts.push(c);});
-        if(coords.length>=2){
-          var path=coords.map(function(c,i){return (i?'L':'M')+c.x.toFixed(1)+' '+c.y.toFixed(1);}).join(' ');
-          g+='<path d="'+path+'" fill="none" stroke="'+s.color+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
-        }
-        coords.forEach(function(c){
-          var big=s.points.length===1;
-          g+='<circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="'+(big?6:3.6)+'" fill="'+s.color+'" stroke="#fff" stroke-width="'+(big?2.2:1.4)+'"/>';
-        });
-        var last=coords[coords.length-1];
-        if(last&&coords.length>=2){
-          g+='<text x="'+last.x.toFixed(1)+'" y="'+(last.y-11).toFixed(1)+'" text-anchor="end" font-size="11.5" font-weight="700" fill="'+s.color+'">'+fmt(last.v)+'</text>';
-        }
-      });
-      g+='<g id="'+cfg.svgId+'Guide" style="display:none">'+
-         '<line id="'+cfg.svgId+'Line" y1="'+P.t+'" y2="'+(H-P.b)+'" stroke="#15181d" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.45"/>'+
-         '<circle id="'+cfg.svgId+'Dot" r="5.5" fill="#fff" stroke="#15181d" stroke-width="2.2"/>'+
-         '</g>';
-      svg.innerHTML=g;
-      svg.style.touchAction='pan-y';
-      if(sel!==null) show(sel,true);
-    }
-
-    function nearest(clientX){
-      if(!pts.length)return null;
-      var r=svg.getBoundingClientRect();
-      var vx=(clientX-r.left)/r.width*W;
-      var best=pts[0],bd=Infinity;
-      pts.forEach(function(p){var d=Math.abs(p.x-vx);if(d<bd){bd=d;best=p;}});
-      return best;
-    }
-
-    function show(clientX){
-      var q=nearest(clientX); if(!q)return;
-      sel=q;
-      var gl=document.getElementById(cfg.svgId+'Line');
-      var dot=document.getElementById(cfg.svgId+'Dot');
-      var grp=document.getElementById(cfg.svgId+'Guide');
-      if(gl&&dot&&grp){
-        grp.style.display='';
-        gl.setAttribute('x1',q.x);gl.setAttribute('x2',q.x);
-        dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);
-        dot.setAttribute('stroke',q.s.color);
-      }
-      var n=(q.s.notes&&q.s.notes[q.d])||{};
-      if(!tip)return;
-      tip.hidden=false;
-      tip.innerHTML='<div class="t-d">'+esc(q.d)+(n.period_label?' · '+esc(n.period_label):'')+'</div>'+
-        '<div class="t-v">'+fmt(q.v)+'<span>'+esc(n.publisher||q.s.name)+'</span></div>'+
-        (n.note?'<div class="t-c">'+esc(n.note)+'</div>':'');
-      var r=svg.getBoundingClientRect();
-      var px=q.x/W*r.width, py=q.y/H*r.height;
-      var tw=tip.offsetWidth||150, th=tip.offsetHeight||60;
-      px=Math.max(tw/2+2,Math.min(r.width-tw/2-2,px));
-      tip.style.left=px+'px';
-      tip.style.top=Math.max(py,th+6)+'px';
-    }
-
-    function hide(){
-      var grp=document.getElementById(cfg.svgId+'Guide');
-      if(grp)grp.style.display='none';
-      if(tip)tip.hidden=true;
-    }
-
-    var down=false;
-    box.addEventListener('pointerdown',function(e){down=true;try{box.setPointerCapture&&box.setPointerCapture(e.pointerId);}catch(_){ }show(e.clientX);});
-    box.addEventListener('pointermove',function(e){if(e.pointerType==='touch'&&!down)return;show(e.clientX);});
-    box.addEventListener('pointerup',function(){down=false;});
-    box.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hide();});
-    document.addEventListener('pointerdown',function(e){if(!box.contains(e.target))hide();});
-
-    function renderLegend(){
-      if(!legend)return;
-      legend.innerHTML='';
-      all.forEach(function(s){
-        var b=document.createElement('button');
-        b.type='button';
-        b.className=vis[s.id]?'':'off';
-        b.style.color=s.color;
-        b.innerHTML='<span class="sw"></span>'+esc(s.name)+' <span class="cnt">'+s.points.length+'点</span>';
-        b.addEventListener('click',function(){vis[s.id]=!vis[s.id];sel=null;renderLegend();draw();});
-        legend.appendChild(b);
-      });
-    }
-
-    var tabs=sect?sect.querySelectorAll('.range-tabs button'):[];
-    Array.prototype.forEach.call(tabs,function(b){
-      b.addEventListener('click',function(){
-        span=Number(b.dataset.d)||0;
-        Array.prototype.forEach.call(tabs,function(x){x.classList.toggle('on',x===b);});
-        sel=null;hide();draw();
-      });
-    });
-
-    renderLegend();
-    draw();
-  }
-  window.__initMultiChart=init;
-})();
-</script>
-<script>
-(function(){
-  if(!window.__initMultiChart) return;
-  window.__initMultiChart({dataId:'frozenData',svgId:'frozenChart',tipId:'frozenTip',legendId:'frozenLegend',defaultSpan:365});
-  window.__initMultiChart({dataId:'ratioData',svgId:'ratioChart',tipId:'ratioTip',legendId:'ratioLegend',defaultSpan:180});
-})();
-</script>
-<script>
-(function(){
-  var el = document.getElementById('last-check');
-  var nx = document.getElementById('next-check');
-  var banner = document.getElementById('cache-banner');
-  var pageGen = '';
-  try {
-    var board = document.getElementById('board-data');
-    pageGen = (JSON.parse(board.textContent) || {}).generated_at || '';
-  } catch (e) {}
-
-  function showBanner(html){
-    if (!banner) return;
-    banner.innerHTML = html;
-    banner.hidden = false;
-  }
-  function hideBanner(){ if (banner) banner.hidden = true; }
-  function pretty(ts){ return (ts || '').replace('T', ' ').slice(0, 16); }
-  function hardReload(force){
-    if (window.__pbHardReload) { window.__pbHardReload(force); return; }
-    location.reload();
-  }
-  function offline(msg){
-    if (el) el.textContent = '离线查看（未连接更新服务）';
-    if (nx) nx.textContent = '—';
-    showBanner('⚠ ' + msg + ' 当前显示的是缓存页面（快照 ' + pretty(pageGen) + '）。'
-      + ' <a href="#" id="cache-retry">重试</a>');
-    var retry = document.getElementById('cache-retry');
-    if (retry) retry.onclick = function(e){ e.preventDefault(); hardReload(false); };
-  }
-
-  fetch('data/heartbeat.json?_=' + Date.now(), {cache:'no-store'})
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(h){
-      if(!h || !h.last_check){
-        offline('未能连接更新服务。');
-        return;
-      }
-      if (el) el.textContent = h.last_check + (h.data_changed ? '（本次有数据更新）' : '（本次无变化，未改写看板）');
-      if(nx && h.schedule) { nx.textContent = h.schedule; }
-
-      var fresh = h.last_data_change || h.last_check;
-      var stale = pageGen && fresh && (Date.parse(fresh) - Date.parse(pageGen) > 60000);
-      if (!stale) {
-        hideBanner();
-        try { sessionStorage.removeItem('pb-stale-reload'); } catch (e) {}
-        return;
-      }
-      var msg = '发现更新（数据至 ' + pretty(fresh) + '），当前页面快照是 ' + pretty(pageGen) + '。';
-      var once = false;
-      try { once = !!sessionStorage.getItem('pb-stale-reload'); } catch (e) {}
-      if (!once) {
-        try { sessionStorage.setItem('pb-stale-reload', '1'); } catch (e) {}
-        showBanner('⏳ ' + msg + ' 正在自动获取最新版本…');
-        setTimeout(function(){ hardReload(true); }, 900);
-      } else {
-        showBanner('⚠ ' + msg + ' <a href="#" id="cache-refresh">立即刷新</a>');
-        var a = document.getElementById('cache-refresh');
-        if (a) a.onclick = function(e){ e.preventDefault(); hardReload(true); };
-      }
-    })
-    .catch(function(){ offline('未能连接更新服务。'); });
-})();
+/* ========== 启动 ========== */
+renderFeed();
+stamp();
+paintLive();
+refreshData();
+pollFutures().then(schedulePoll);
+const _hash=location.hash.replace('#','');
+if(_hash && DETAIL[_hash]) setTimeout(()=>openDetail(_hash),60);
 </script>
 </body>
 </html>

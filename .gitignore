@@ -1,11 +1,6 @@
-# 运行期产物
 __pycache__/
 *.pyc
-logs/
+deploy/libs/
+pigboard-scf.zip
 data/cache/
 .DS_Store
-*.tmp
-docs/看板预览_iPhone全页.png
-data/heartbeat.json
-
-data/.pipeline.lock

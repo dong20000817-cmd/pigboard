@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "生猪市场看板",
-  "generated_at": "2026-12-01T20:14:42+08:00",
+  "generated_at": "2026-12-02T15:30:54+08:00",
   "module_order": [
     "hog_spot",
     "dce_futures",
@@ -20,64 +20,56 @@
       "sample": "全国口径综合报价",
       "freq": "日度（含周末与节假日，无报价日顺延）",
       "source_url": "https://xt.yangzhu.vip/manage/datamap/ptype/1/areano/-1.html",
-      "stat_date": "2026-11-30",
-      "publish_date": "2026-11-30",
-      "stale": true,
+      "stat_date": "2026-12-02",
+      "publish_date": "2026-12-02",
+      "stale": false,
       "headline": {
-        "value": 9.81,
-        "prev_value": 9.81,
+        "value": 9.88,
+        "prev_value": 9.83,
         "prev_label": "前一报价日",
-        "change_abs": 0.0,
-        "change_pct": 0.0,
+        "change_abs": 0.05,
+        "change_pct": 0.51,
         "change_unit": "元/公斤",
         "extra_chips": [
           {
             "label": "同比",
-            "value": "-12.64%"
+            "value": "-13.86%"
           },
           {
             "label": "环比",
-            "value": "+6.75%"
+            "value": "+7.16%"
           },
           {
             "label": "元/斤",
-            "value": "4.91"
+            "value": "4.94"
           }
         ]
       },
       "detail": {
         "extras": {
           "内三元": {
-            "value": 9.96,
-            "change": -0.1
+            "value": 10.03,
+            "change": -0.06
           },
           "土杂猪": {
-            "value": 9.55,
-            "change": -0.04
+            "value": 9.6,
+            "change": 0.02
           },
           "玉米": {
-            "value": 2305.0,
-            "change": 7.0,
+            "value": 2311.0,
+            "change": 3.0,
             "unit": "元/吨"
           },
           "豆粕": {
-            "value": 3042.0,
-            "change": -14.0,
+            "value": 3051.0,
+            "change": 11.0,
             "unit": "元/吨"
           },
           "猪粮比": {
-            "value": "4.26"
+            "value": "4.28"
           }
         },
         "series": [
-          [
-            "2025-11-29",
-            11.21
-          ],
-          [
-            "2025-11-30",
-            11.23
-          ],
           [
             "2025-12-01",
             11.37
@@ -1537,35 +1529,43 @@
           [
             "2026-11-30",
             9.81
+          ],
+          [
+            "2026-12-01",
+            9.83
+          ],
+          [
+            "2026-12-02",
+            9.88
           ]
         ],
         "series_range": [
-          "2025-11-29",
-          "2026-11-30"
+          "2025-12-01",
+          "2026-12-02"
         ],
         "windows": {
           "7": {
             "window": 7,
             "available": true,
-            "start_date": "2026-11-23",
-            "start_value": 9.56,
-            "end_date": "2026-11-30",
-            "end_value": 9.81,
-            "change_abs": 0.25,
-            "change_pct": 2.62,
+            "start_date": "2026-11-25",
+            "start_value": 9.95,
+            "end_date": "2026-12-02",
+            "end_value": 9.88,
+            "change_abs": -0.07,
+            "change_pct": -0.7,
             "high": 10.06,
-            "low": 9.72,
+            "low": 9.81,
             "points": 7
           },
           "30": {
             "window": 30,
             "available": true,
-            "start_date": "2026-10-31",
-            "start_value": 9.19,
-            "end_date": "2026-11-30",
-            "end_value": 9.81,
-            "change_abs": 0.62,
-            "change_pct": 6.75,
+            "start_date": "2026-11-02",
+            "start_value": 9.22,
+            "end_date": "2026-12-02",
+            "end_value": 9.88,
+            "change_abs": 0.66,
+            "change_pct": 7.16,
             "high": 10.06,
             "low": 8.63,
             "points": 30
@@ -1573,13 +1573,13 @@
           "90": {
             "window": 90,
             "available": true,
-            "start_date": "2026-09-01",
-            "start_value": 11.16,
-            "end_date": "2026-11-30",
-            "end_value": 9.81,
-            "change_abs": -1.35,
-            "change_pct": -12.1,
-            "high": 11.11,
+            "start_date": "2026-09-03",
+            "start_value": 11.05,
+            "end_date": "2026-12-02",
+            "end_value": 9.88,
+            "change_abs": -1.17,
+            "change_pct": -10.59,
+            "high": 11.07,
             "low": 8.63,
             "points": 90
           }
@@ -1587,10 +1587,8 @@
         "history_error": null
       },
       "notes": "单位为元/公斤；页面同时提供同比、环比。1元/斤=2元/公斤。",
-      "value_hash": "4901e3e94a6ed553",
-      "hash_changed": true,
-      "checked_at": "2026-12-01T20:14:11+08:00",
-      "error_detail": "RuntimeError: 请求失败 https://xt.yangzhu.vip/data/getzhujiatoday: <urlopen error timed out>"
+      "value_hash": "2dff7742debbd31b",
+      "hash_changed": false
     },
     "dce_futures": {
       "id": "dce_futures",
@@ -1602,15 +1600,15 @@
       "sample": "6 个活跃合约",
       "freq": "每交易日 15:00 收盘后",
       "source_url": "https://futsseapi.eastmoney.com/list/114",
-      "stat_date": "2026-12-01",
-      "publish_date": "2026-12-01",
+      "stat_date": "2026-12-02",
+      "publish_date": "2026-12-02",
       "stale": false,
       "headline": {
-        "value": 9435.0,
-        "prev_value": 9615.0,
+        "value": 9465.0,
+        "prev_value": 9490.0,
         "prev_label": "主力 LH2703 昨结算",
-        "change_abs": -180.0,
-        "change_pct": -1.87,
+        "change_abs": -25.0,
+        "change_pct": -0.26,
         "change_unit": "元/吨",
         "extra_chips": [
           {
@@ -1619,11 +1617,11 @@
           },
           {
             "label": "涨跌家数",
-            "value": "0涨6跌"
+            "value": "4涨2跌"
           },
           {
             "label": "总持仓",
-            "value": "483,549"
+            "value": "492,461"
           }
         ]
       },
@@ -1632,91 +1630,91 @@
           {
             "code": "LH2701",
             "name": "生猪2701",
-            "close": 9845.0,
-            "prev_settle": 9955.0,
-            "change_abs": -110.0,
-            "change_pct": -1.1,
-            "open": 9975.0,
-            "high": 10030.0,
-            "low": 9815.0,
-            "volume": 55294,
-            "open_interest": 71506,
-            "settle": 9905.0
+            "close": 9810.0,
+            "prev_settle": 9905.0,
+            "change_abs": -95.0,
+            "change_pct": -0.96,
+            "open": 9835.0,
+            "high": 9860.0,
+            "low": 9670.0,
+            "volume": 54117,
+            "open_interest": 69833,
+            "settle": 9760.0
           },
           {
             "code": "LH2703",
             "name": "生猪2703",
-            "close": 9435.0,
-            "prev_settle": 9615.0,
-            "change_abs": -180.0,
-            "change_pct": -1.87,
-            "open": 9585.0,
-            "high": 9645.0,
-            "low": 9380.0,
-            "volume": 201025,
-            "open_interest": 235985,
-            "settle": 9490.0
+            "close": 9465.0,
+            "prev_settle": 9490.0,
+            "change_abs": -25.0,
+            "change_pct": -0.26,
+            "open": 9435.0,
+            "high": 9485.0,
+            "low": 9315.0,
+            "volume": 184084,
+            "open_interest": 240186,
+            "settle": 9405.0
           },
           {
             "code": "LH2705",
             "name": "生猪2705",
-            "close": 10525.0,
-            "prev_settle": 10685.0,
-            "change_abs": -160.0,
-            "change_pct": -1.5,
-            "open": 10660.0,
-            "high": 10705.0,
-            "low": 10450.0,
-            "volume": 22348,
-            "open_interest": 74848,
-            "settle": 10560.0
+            "close": 10585.0,
+            "prev_settle": 10560.0,
+            "change_abs": 25.0,
+            "change_pct": 0.24,
+            "open": 10555.0,
+            "high": 10615.0,
+            "low": 10400.0,
+            "volume": 23525,
+            "open_interest": 77457,
+            "settle": 10505.0
           },
           {
             "code": "LH2707",
             "name": "生猪2707",
-            "close": 11720.0,
-            "prev_settle": 11850.0,
-            "change_abs": -130.0,
-            "change_pct": -1.1,
-            "open": 11830.0,
-            "high": 11870.0,
-            "low": 11660.0,
-            "volume": 11601,
-            "open_interest": 52067,
-            "settle": 11740.0
+            "close": 11795.0,
+            "prev_settle": 11740.0,
+            "change_abs": 55.0,
+            "change_pct": 0.47,
+            "open": 11715.0,
+            "high": 11845.0,
+            "low": 11620.0,
+            "volume": 12109,
+            "open_interest": 53814,
+            "settle": 11730.0
           },
           {
             "code": "LH2709",
             "name": "生猪2709",
-            "close": 12715.0,
-            "prev_settle": 12795.0,
-            "change_abs": -80.0,
-            "change_pct": -0.63,
-            "open": 12740.0,
-            "high": 12790.0,
-            "low": 12655.0,
-            "volume": 6290,
-            "open_interest": 42861,
-            "settle": 12715.0
+            "close": 12775.0,
+            "prev_settle": 12715.0,
+            "change_abs": 60.0,
+            "change_pct": 0.47,
+            "open": 12715.0,
+            "high": 12810.0,
+            "low": 12645.0,
+            "volume": 5745,
+            "open_interest": 43511,
+            "settle": 12730.0
           },
           {
             "code": "LH2711",
             "name": "生猪2711",
-            "close": 12970.0,
-            "prev_settle": 12985.0,
-            "change_abs": -15.0,
-            "change_pct": -0.12,
-            "open": 12985.0,
-            "high": 13000.0,
-            "low": 12900.0,
-            "volume": 2625,
-            "open_interest": 6282,
-            "settle": 12935.0
+            "close": 13000.0,
+            "prev_settle": 12935.0,
+            "change_abs": 65.0,
+            "change_pct": 0.5,
+            "open": 12950.0,
+            "high": 13020.0,
+            "low": 12920.0,
+            "volume": 3267,
+            "open_interest": 7660,
+            "settle": 12980.0
           }
         ],
         "main": "LH2703",
-        "total_oi": 483549,
-        "total_vol": 299183,
+        "total_oi": 492461,
+        "total_vol": 282847,
         "cross_check": {
           "sources": [
             "东方财富行情接口（大商所日行情镜像）",
@@ -1727,7 +1725,7 @@
         }
       },
       "notes": "收盘价与结算价是两个概念：交易所日内盈亏按结算价计算，看板同时给出两者。",
-      "value_hash": "52d39a9acea5b136",
+      "value_hash": "e2466f18d1e8c17f",
       "hash_changed": true
     },
     "sow_inventory": {
@@ -2482,7 +2480,5 @@
       "hash_changed": false
     }
   },
-  "source_errors": {
-    "hog_spot": "RuntimeError: 请求失败 https://xt.yangzhu.vip/data/getzhujiatoday: <urlopen error timed out>"
-  }
+  "source_errors": {}
 }

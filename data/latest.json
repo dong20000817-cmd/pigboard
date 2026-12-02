@@ -1,0 +1,100 @@
+{
+ "schema": 2,
+ "generated_at": "2026-12-02T00:00:00+08:00",
+ "modules": {
+  "sow_inventory": {
+   "id": "sow_inventory",
+   "name": "能繁母猪存栏",
+   "unit": "万头",
+   "kind": "official",
+   "publisher": "农业农村部等五部委（国家统计局）",
+   "freq": "季度",
+   "stat_date": "2026-09-30",
+   "publish_date": "2026-10-29",
+   "value": 3602,
+   "prev": 3780,
+   "chg": -178,
+   "pct": -4.7,
+   "yoy": -10.7,
+   "benchmark": 3750,
+   "pct_of_benchmark": 96.0,
+   "source_url": "https://www.moa.gov.cn/ztzl/szcpxx/jdsj/2026/202609/",
+   "points": [
+    {
+     "date": "2024-12-31",
+     "label": "2024年四季度末",
+     "value": 4078,
+     "yoy": -1.6,
+     "mom": 0.4,
+     "bench": 104.6,
+     "publish": "2025-01-20"
+    },
+    {
+     "date": "2025-03-31",
+     "label": "2025年1季度末",
+     "value": 4039,
+     "yoy": 1.2,
+     "mom": -1.0,
+     "bench": 103.6,
+     "publish": "2025-04-25"
+    },
+    {
+     "date": "2025-06-30",
+     "label": "2025年二季度末",
+     "value": 4043,
+     "yoy": 0.1,
+     "mom": 0.1,
+     "bench": 103.7,
+     "publish": "2025-07-21"
+    },
+    {
+     "date": "2025-09-30",
+     "label": "2025年三季度末",
+     "value": 4035,
+     "yoy": -0.7,
+     "mom": -0.2,
+     "bench": 103.5,
+     "publish": "2025-10-20"
+    },
+    {
+     "date": "2025-12-31",
+     "label": "2025年四季度末",
+     "value": 3961,
+     "yoy": -2.9,
+     "mom": -1.8,
+     "bench": 101.6,
+     "publish": "2026-01-20"
+    },
+    {
+     "date": "2026-03-31",
+     "label": "2026年一季度末",
+     "value": 3904,
+     "yoy": -3.3,
+     "mom": -1.5,
+     "bench": 100.1,
+     "publish": "2026-04-27"
+    },
+    {
+     "date": "2026-06-30",
+     "label": "2026年二季度末",
+     "value": 3780,
+     "yoy": -6.5,
+     "mom": -3.2,
+     "bench": 100.8,
+     "publish": "2026-07-23"
+    },
+    {
+     "date": "2026-09-30",
+     "label": "2026年3季度末",
+     "value": 3602,
+     "yoy": -10.7,
+     "mom": -4.7,
+     "bench": 96.0,
+     "publish": "2026-10-29"
+    }
+   ]
+  }
+ },
+ "news": {},
+ "health": {}
+}

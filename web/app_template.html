@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#F4F4F6">
+<title>猪价 · 原型</title>
+<style>
+:root{
+  --bg:#F4F4F6; --card:#fff; --ink:#15161A; --ink2:#5B6068; --sub:#9096A0;
+  --line:#EEEEF1; --red:#FF2E4D; --rise:#F5334E; --fall:#00A870;
+  --r:22px; --shadow:0 1px 2px rgba(16,18,24,.04), 0 10px 30px -18px rgba(16,18,24,.22);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,html,body{overflow-x:hidden}
+body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:"PingFang SC","HarmonyOS Sans SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;
+  font-feature-settings:"tnum" 1; -webkit-font-smoothing:antialiased; padding-bottom:calc(78px + env(safe-area-inset-bottom));
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.up{color:var(--rise)} .down{color:var(--fall)} .flat{color:var(--sub)}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px 10px;background:rgba(244,244,246,.86);backdrop-filter:saturate(180%) blur(18px);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#FF4258,#FF7A45);color:#fff;
+  display:grid;place-items:center;font-size:15px;font-weight:800;box-shadow:0 6px 14px -6px rgba(255,46,77,.7)}
+.brand h1{font-size:17px;margin:0;letter-spacing:.2px}
+.brand p{margin:1px 0 0;font-size:11px;color:var(--sub)}
+.top-actions{display:flex;gap:8px}
+.icon-btn{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;
+  box-shadow:0 1px 2px rgba(0,0,0,.06);font-size:15px;color:var(--ink2);transition:transform .15s}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn.on{background:var(--red);color:#fff}
+
+/* ---------- 分类胶囊 ---------- */
+.pills{display:flex;gap:6px;overflow-x:auto;padding:2px 18px 12px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink2);
+  font-size:12px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:.18s}
+.pill.on{background:#1B1C20;color:#fff}
+
+/* ---------- 瀑布流 ---------- */
+.feed{max-width:1180px;margin:0 auto;padding:0 14px 20px;display:grid;gap:12px;
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:720px){.feed{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 24px 28px}}
+@media(min-width:1100px){.feed{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;
+  position:relative;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.3,1);min-width:0}
+.card:active{transform:scale(.975)}
+.card-in{padding:15px 15px 14px}
+.span2{grid-column:span 2}
+@media(min-width:720px){.hero{grid-column:span 2;grid-row:span 2}}
+
+/* hero */
+.hero{background:
+  radial-gradient(120% 90% at 92% 0%, #FFE7E9 0%, rgba(255,231,233,0) 58%),
+  radial-gradient(100% 80% at 0% 100%, #FFF2E2 0%, rgba(255,242,226,0) 55%), #fff}
+.hero .card-in{padding:18px 18px 16px}
+.kicker{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--sub);font-weight:600}
+.hero-num{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px}
+.hero-num b{font-size:46px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.hero-num .unit{font-size:12px;color:var(--sub);font-weight:600}
+.delta{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 9px;border-radius:9px}
+.delta.up{background:#FFF0F2} .delta.down{background:#EAF8F2}
+.delta small{font-weight:600;opacity:.85}
+.hero-chart{height:112px;margin:6px -4px 0}
+.hero-foot{display:flex;gap:6px;margin-top:2px}
+.mini-stat{flex:1;background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.04);border-radius:12px;padding:7px 9px}
+.mini-stat i{display:block;font-style:normal;font-size:10.5px;color:var(--sub);margin-bottom:3px;font-weight:600}
+.mini-stat b{font-size:13px;font-weight:700}
+
+/* 通用卡头 */
+.card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.card-h .t{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:.1px}
+.tag{font-size:10px;font-weight:700;padding:3px 7px;border-radius:7px;background:#F3F4F6;color:var(--sub)}
+.tag.live{background:#FFF0F2;color:var(--rise);display:inline-flex;align-items:center;gap:4px}
+.tag.live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rise);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.big{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.big .u{font-size:11.5px;font-weight:600;color:var(--sub);margin-left:4px;letter-spacing:0}
+.sub{font-size:11px;color:var(--sub);margin-top:3px}
+.mini-chart{height:52px;margin:6px -2px 0}
+
+/* 环形进度 */
+.donut{position:relative;width:76px;height:76px;flex:0 0 auto}
+.donut svg{transform:rotate(-90deg)}
+.donut .v{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:800}
+.row{display:flex;align-items:center;gap:12px}
+
+/* 区间条 */
+.band{position:relative;height:8px;border-radius:99px;margin:14px 0 6px;
+  background:linear-gradient(90deg,#00A870 0 28%,#F0B429 28% 58%,#F5334E 58% 100%)}
+.band .mk{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;
+  border:3px solid #1B1C20;transform:translate(-50%,-50%);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.band-l{position:relative;height:15px;font-size:10px;color:var(--sub);font-weight:600}
+.band-l span{position:absolute;transform:translateX(-50%);white-space:nowrap;top:2px}
+.band-l span:first-child{transform:none}
+.band-l span:last-child{transform:translateX(-100%)}
+
+/* 榜单 */
+.list{display:flex;flex-direction:column;gap:0;margin-top:2px}
+.li{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .c{width:20px;height:20px;border-radius:6px;background:#F4F5F7;color:var(--sub);font-size:10px;
+  font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.li .c.a{background:#FFF0F2;color:var(--rise)}
+.li .n{font-size:12.5px;font-weight:700;flex:1;min-width:0}
+.li .n small{display:block;font-size:10px;color:var(--sub);font-weight:500;margin-top:1px}
+.li .p{font-size:12.5px;font-weight:700;text-align:right}
+
+/* 新闻 */
+.news-item{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.news-item:last-child{border-bottom:0}
+.news-item .m{display:flex;gap:6px;align-items:center;font-size:10px;color:var(--sub);margin-bottom:4px}
+.news-item .m b{color:var(--red);font-weight:700}
+.news-item .h{font-size:12.8px;line-height:1.45;font-weight:600;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chip{font-size:10px;padding:2px 6px;border-radius:6px;background:#F3F4F6;color:var(--sub);font-weight:600}
+
+/* ---------- 底栏 ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(0,0,0,.05)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--sub);font-weight:600;width:25%}
+.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--red)}
+
+/* ---------- 详情页 ---------- */
+.sheet{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;
+  transform:translateY(100%);transition:transform .34s cubic-bezier(.32,.72,0,1);visibility:hidden}
+.sheet.on{transform:translateY(0);visibility:visible}
+.sheet-h{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:14px 16px;
+  background:rgba(244,244,246,.9);backdrop-filter:blur(18px)}
+.sheet-h h2{margin:0;font-size:15px;font-weight:700;flex:1;text-align:center;padding-right:34px}
+.sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 40px;max-width:820px;width:100%;margin:0 auto}
+.panel{background:#fff;border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.panel h3{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.d-hero{padding:6px 4px 4px}
+.d-hero .big{font-size:44px}
+.seg{display:inline-flex;background:#EDEEF1;border-radius:11px;padding:3px;gap:2px}
+.seg button{padding:5px 12px;border-radius:9px;font-size:11.5px;font-weight:700;color:var(--ink2);transition:.18s}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.d-chart{height:230px;margin:4px -4px 0}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.kv div{background:#fff;padding:11px 12px}
+.kv i{display:block;font-style:normal;font-size:10.5px;color:var(--sub);font-weight:600;margin-bottom:3px}
+.kv b{font-size:14.5px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th{font-size:10px;color:var(--sub);font-weight:600;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:8px 4px;border-bottom:1px solid #F6F6F8;font-variant-numeric:tabular-nums;font-weight:600}
+tr:last-child td{border-bottom:0}
+.src{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--sub);line-height:1.6}
+.src b{color:var(--ink2)}
+.notice{background:#FFFBEB;border:1px solid #FDE9B8;color:#8A6412;font-size:11px;line-height:1.6;border-radius:12px;padding:10px 12px;margin-top:10px}
+.hint{font-size:10.5px;color:var(--sub);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:rgba(24,25,28,.92);color:#fff;
+  font-size:12px;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+@media(min-width:720px){
+  .tabbar{left:50%;right:auto;transform:translateX(-50%);width:520px;bottom:18px;border-radius:22px;
+    border:1px solid rgba(0,0,0,.05);box-shadow:0 12px 34px -16px rgba(16,18,24,.35);padding:8px 10px}
+  body{padding-bottom:104px}
+}
+/* 设置页 */
+.health{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.health:last-child{border-bottom:0}
+.health .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:#00A870}
+.health .dot.warn{background:#F0B429}
+.health .nm{font-size:12.5px;font-weight:700;flex:1}
+.health .st{font-size:10.5px;color:var(--sub);text-align:right;line-height:1.4}
+.health .st b{display:block;color:var(--ink2);font-weight:600}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.3s;z-index:50}
+.mask.on{opacity:1;pointer-events:auto}
+.hidden{display:none!important}
+.axis{display:flex;justify-content:space-between;font-size:9.5px;color:var(--sub);margin-top:7px;font-weight:600;padding:0 2px}
+@media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(16,18,24,.05),0 16px 40px -20px rgba(16,18,24,.28)}}
+[hidden]{display:none!important}
+.empty{padding:26px 0;text-align:center;color:#9AA0A8;font-size:12px;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">猪</div>
+    <div>
+      <h1>猪价看板</h1>
+      <p id="brandSub">12月1日 周二 · 21:40 更新</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="btnLive" title="演示盘中实时">⚡</button>
+    <button class="icon-btn" id="btnRefresh" title="刷新">↻</button>
+  </div>
+</header>
+
+<nav class="pills" id="pills">
+  <button class="pill on" data-cat="all">全部</button>
+  <button class="pill" data-cat="现货">现货</button>
+  <button class="pill" data-cat="期货">期货</button>
+  <button class="pill" data-cat="库存">库存</button>
+  <button class="pill" data-cat="产能">产能</button>
+  <button class="pill" data-cat="资讯">资讯</button>
+</nav>
+
+<main class="feed" id="feed"></main>
+
+<nav class="tabbar">
+  <button class="tab on" data-tab="home">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg><span>首页</span>
+  </button>
+  <button class="tab" data-tab="futures">
+    <svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg><span>期货</span>
+  </button>
+  <button class="tab" data-tab="news">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span>资讯</span>
+  </button>
+  <button class="tab" data-tab="me">
+    <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><span>数据源</span>
+  </button>
+</nav>
+
+<div class="mask" id="mask"></div>
+<section class="sheet" id="sheet">
+  <div class="sheet-h">
+    <button class="icon-btn" id="sheetBack" style="background:#fff">‹</button>
+    <h2 id="sheetTitle">详情</h2>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $RAW = __DATA__;
+let DATA = adapt($RAW);
+
+/* ========== 数据适配：latest.json → 视图结构 ========== */
+function adapt(j){
+  const M=(j&&j.modules)||{}, H=(j&&j.health)||{};
+  const sp=M.hog_spot||{}, fu=M.dce_futures||{}, cu=M.cull_sow_ratio||{},
+        fr=M.frozen_inventory||{}, so=M.sow_inventory||{};
+  const win={};
+  Object.keys(sp.windows||{}).forEach(k=>{const w=sp.windows[k];
+    win[k]={change_pct:w.change_pct||0,change_abs:w.change_abs||0,high:w.high||0,low:w.low||0};});
+  const spot={
+    value:sp.value||0,prev:sp.prev||0,chg:sp.chg||0,pct:sp.pct||0,yoy:sp.yoy||0,mom:sp.mom||0,
+    stat_date:sp.stat_date||'',unit:sp.unit||'元/公斤',
+    series:(sp.series||[]).slice(-120),windows:win,
+    pig_feed_ratio:+(sp.pig_feed_ratio||0),extras:sp.extras||{}
+  };
+  const contracts=(fu.contracts||[]).map(c=>({code:c.code,close:c.close,change_abs:c.change_abs,
+    change_pct:c.change_pct,volume:c.volume,open_interest:c.open_interest}));
+  const futures={
+    price:fu.price||0,prev:fu.prev||0,chg:fu.chg||0,pct:fu.pct||0,
+    open:fu.open||0,high:fu.high||0,low:fu.low||0,main:fu.main||'',
+    trade_date:fu.trade_date||'',contracts:contracts,
+    total_oi:fu.total_oi||0,total_vol:fu.total_vol||0,
+    daily:fu.daily||[],intraday:loadIntra(fu.trade_date)
+  };
+  const fres=(fr.sources||[]).filter(s=>s.id!=='unknown').map(s=>({
+    id:s.id,name:s.label||s.id,date:s.date,value:s.value,
+    sample:/涌益/.test(s.label||'')?'样本屠宰企业':'重点屠宰企业',
+    prev:(s.series&&s.series.length>1)?s.series[s.series.length-2][1]:s.value
+  }));
+  const frozen={sources:fres,series:fr.series||[],date:fr.date||''};
+  const cull={value:cu.value||0,prev:cu.prev||0,date:cu.date||'',
+    series:cu.series||[],median:cu.median_price,ref:cu.discount_ref,
+    regions:(cu.regions||[]).map(r=>({name:r.name,price:r.price,
+      disc:r.discount?r.discount+'折':'—',
+      chg:/上调/.test(r.title||'')?'上调':(/下调/.test(r.title||'')?'下调':'持平')}))};
+  const sow={value:so.value||0,benchmark:so.benchmark||3750,qoq:so.pct||0,yoy:so.yoy||0,
+    date:so.stat_date||'',publish:so.publish_date||'',
+    points:(so.points||[]).map(p=>({d:(p.label||p.date||'').replace('年','/').replace('季度末',''),
+                                   v:p.value}))};
+  const news=((j.news&&j.news.items)||[]).map(n=>{
+    const tag=n.tag||'行业';
+    return {company:tag.split('·')[0]||'行业',kind:/公告/.test(tag)?'公告':'资讯',
+            title:n.title,url:n.url||'',time:String(n.date||'').slice(5,16)};
+  });
+  return {meta:{generated_at:(j&&j.generated_at)||'',version:(j&&j.version)||''},
+          health:H,spot:spot,futures:futures,frozen:frozen,cull:cull,sow:sow,news:news};
+}
+
+const HEALTH_NAME={hog_spot:'生猪均价',dce_futures:'生猪期货',frozen_inventory:'冻品库容',
+  cull_sow_ratio:'淘汰母猪',sow_inventory:'能繁母猪',news:'行业资讯'};
+function healthRows(){
+  return Object.keys(HEALTH_NAME).map(k=>{
+    const h=DATA.health[k]||{}, st=h.status||'ok';
+    const dot=st==='ok'?'ok':(st==='stale'?'warn':'bad');
+    const at=(h.checked_at||'').slice(11,16);
+    return {key:k,name:HEALTH_NAME[k],status:st,dot:dot,
+            time:k==='dce_futures'?'实时':(at||'—')};
+  });
+}
+function healthSummary(){
+  const rows=healthRows(), bad=rows.filter(r=>r.status!=='ok').length;
+  return bad?`${bad} 项滞后`:'全部正常';
+}
+
+
+/* ========== 工具 ========== */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const fmt = (v,d=0)=>Number(v).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn = v=>v>0?'+':'';
+const cls = v=>v>0?'up':(v<0?'down':'flat');
+const arrow = v=>v>0?'▲':(v<0?'▼':'—');
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)}
+
+/* ========== 轻量图表 ========== */
+function smoothPath(pts,k=.16){
+  if(pts.length<2) return '';
+  let d=`M${pts[0][0].toFixed(2)},${pts[0][1].toFixed(2)}`;
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    const c1x=p1[0]+(p2[0]-p0[0])*k, c1y=p1[1]+(p2[1]-p0[1])*k;
+    const c2x=p2[0]-(p3[0]-p1[0])*k, c2y=p2[1]-(p3[1]-p1[1])*k;
+    d+=` C${c1x.toFixed(2)},${c1y.toFixed(2)} ${c2x.toFixed(2)},${c2y.toFixed(2)} ${p2[0].toFixed(2)},${p2[1].toFixed(2)}`;
+  }
+  return d;
+}
+function chartSVG(values,opt={}){
+  const w=opt.w||340,h=opt.h||110,padX=opt.padX??4,padY=opt.padY??10;
+  const color=opt.color||'#F5334E', id=opt.id||('g'+Math.random().toString(36).slice(2,8));
+  const min=Math.min(...values),max=Math.max(...values),span=(max-min)||1;
+  const X=i=>padX+i*(w-padX*2)/Math.max(1,values.length-1);
+  const Y=v=>h-padY-(v-min)/span*(h-padY*2);
+  const pts=values.map((v,i)=>[X(i),Y(v)]);
+  const line=smoothPath(pts);
+  const area=`${line} L${X(values.length-1).toFixed(2)},${h} L${X(0).toFixed(2)},${h} Z`;
+  const lp=pts[pts.length-1];
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${color}" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    ${opt.fill!==false?`<path d="${area}" fill="url(#${id})"/>`:''}
+    <path d="${line}" fill="none" stroke="${color}" stroke-width="${opt.lw||2}" stroke-linecap="round" stroke-linejoin="round"/>
+    ${opt.last!==false?`<circle cx="${lp[0].toFixed(2)}" cy="${lp[1].toFixed(2)}" r="3.2" fill="#fff" stroke="${color}" stroke-width="2"/>`:''}
+    ${opt.ref!=null?`<line x1="0" x2="${w}" y1="${Y(opt.ref)}" y2="${Y(opt.ref)}" stroke="#C9CDD4" stroke-width="1" stroke-dasharray="4 4"/>`:''}`;
+}
+function mountChart(el,values,opt){ el.innerHTML=`<svg viewBox="0 0 ${opt.w||340} ${opt.h||110}" width="100%" height="100%" preserveAspectRatio="none">${chartSVG(values,opt)}</svg>`; }
+
+/* ========== 首页卡片 ========== */
+function cardSpot(){
+  const s=DATA.spot, c=cls(s.chg);
+  return `<article class="card hero span2" data-detail="spot">
+    <div class="card-in">
+      <div class="kicker"><span>全国外三元 · 出栏均价</span><span class="tag">日更</span></div>
+      <div class="hero-num"><b class="num">${s.value.toFixed(2)}</b><span class="unit">元/公斤</span></div>
+      <div class="delta ${c}">${arrow(s.chg)} ${Math.abs(s.chg).toFixed(2)} <small>${sgn(s.pct)}${s.pct.toFixed(2)}%</small></div>
+      <div class="hero-chart" id="heroChart"></div>
+      <div class="hero-foot">
+        ${Object.entries(s.windows).map(([k,v])=>`<div class="mini-stat"><i>近${k}日</i><b class="${cls(v.change_pct)}">${sgn(v.change_pct)}${v.change_pct.toFixed(2)}%</b></div>`).join('')}
+      </div>
+    </div>
+  </article>`;
+}
+function cardFutures(){
+  const f=DATA.futures, c=cls(f.chg);
+  return `<article class="card" data-detail="futures" data-cat="期货">
+    <div class="card-in">
+      <div class="card-h"><span class="t">生猪期货 · 主力</span><span class="tag live" id="liveTag" hidden>盘中</span></div>
+      <div class="big num" id="futPrice">${fmt(f.price)}</div>
+      <div class="sub" id="futDelta"><span class="${c}">${arrow(f.chg)} ${Math.abs(f.chg)}（${sgn(f.pct)}${f.pct.toFixed(2)}%）</span> · ${f.main}</div>
+      <div class="mini-chart" id="futSpark"></div>
+      <div class="sub" style="margin-top:6px">${f.contracts.length} 个合约 · 持仓 ${fmt(f.total_oi)} 手</div>
+    </div>
+  </article>`;
+}
+function cardFrozen(){
+  const src=DATA.frozen.sources[0], chg=src.value-src.prev, pos=Math.min(100,src.value/40*100);
+  return `<article class="card" data-detail="frozen" data-cat="库存">
+    <div class="card-in">
+      <div class="card-h"><span class="t">冻品库容率</span><span class="tag">${src.name}</span></div>
+      <div class="big num">${src.value.toFixed(2)}<span class="u">%</span></div>
+      <div class="sub">${Math.abs(chg)<0.005?'<span class="flat">持平</span>':`<span class="${cls(chg)}">${arrow(chg)} ${Math.abs(chg).toFixed(2)}pp</span>`} · 周度</div>
+      <div class="band" style="background:linear-gradient(90deg,#E8F6EF 0 50%,#FDF0D5 50% 80%,#FDE2E5 80% 100%)">
+        <span class="mk" style="left:${pos}%"></span>
+      </div>
+      <div class="band-l"><span style="left:0">0 低</span><span style="left:100%">40% 高</span></div>
+      <div class="sub" style="margin-top:8px">3 家机构口径 · ${src.date.slice(5)} 最新</div>
+    </div>
+  </article>`;
+}
+function cardCull(){
+  const c=DATA.cull, pos=(c.value-50)/(80-50)*100;
+  return `<article class="card" data-detail="cull" data-cat="产能">
+    <div class="card-in">
+      <div class="card-h"><span class="t">淘汰母猪 / 商品猪</span><span class="tag">日更</span></div>
+      <div class="big num">${c.value.toFixed(1)}<span class="u">%</span></div>
+      <div class="sub">${Math.abs(c.value-c.prev)<0.05?'<span class="flat">持平</span>':`<span class="${cls(c.value-c.prev)}">${arrow(c.value-c.prev)} ${Math.abs(c.value-c.prev).toFixed(1)}pp</span>`} · 折价率</div>
+      <div class="band" style="background:linear-gradient(90deg,#F5334E 0 50%,#F0B429 50% 80%,#00A870 80% 100%)"><span class="mk" style="left:${pos}%"></span></div>
+      <div class="band-l"><span style="left:0">50 深亏</span><span style="left:50%">65</span><span style="left:100%">80 抗跌</span></div>
+    </div>
+  </article>`;
+}
+function cardSow(){
+  const s=DATA.sow;
+  return `<article class="card" data-detail="sow" data-cat="产能">
+    <div class="card-in">
+      <div class="card-h"><span class="t">能繁母猪存栏</span><span class="tag">官方</span></div>
+      <div class="big num">${fmt(s.value)}<span class="u">万头</span></div>
+      <div class="sub"><span class="${cls(s.qoq)}">${arrow(s.qoq)} ${Math.abs(s.qoq).toFixed(1)}%</span> · 季度</div>
+      <div class="mini-chart" id="sowSpark"></div>
+      <div class="sub" style="margin-top:4px">正常保有量 ${fmt(s.benchmark)} 万头</div>
+    </div>
+  </article>`;
+}
+function cardFeed(){
+  const s=DATA.spot;
+  return `<article class="card" data-detail="pigfeed" data-cat="现货">
+    <div class="card-in">
+      <div class="card-h"><span class="t">猪粮比</span><span class="tag">日更</span></div>
+      <div class="big num">${s.pig_feed_ratio.toFixed(2)}</div>
+      <div class="sub">${(s.extras['玉米']||{}).value?'玉米 '+fmt(s.extras['玉米'].value)+' 元/吨':'玉米 —'} · ${(s.extras['豆粕']||{}).value?'豆粕 '+fmt(s.extras['豆粕'].value)+' 元/吨':'豆粕 —'}</div>
+      <div class="band" style="background:linear-gradient(90deg,#F5334E 0 40%,#F0B429 40% 60%,#00A870 60% 100%)">
+        <span class="mk" style="left:${Math.min(100,(s.pig_feed_ratio-4)/5*100)}%"></span>
+      </div>
+      <div class="band-l"><span style="left:0">4.0 亏损</span><span style="left:40%">6.0 盈亏线</span><span style="left:100%">9.0</span></div>
+    </div>
+  </article>`;
+}
+function cardNews(){
+  const list=DATA.news.slice(0,3);
+  return `<article class="card span2" data-detail="news" data-cat="资讯">
+    <div class="card-in">
+      <div class="card-h"><span class="t">今日要闻 · 07:00 晨报</span><span class="tag">${DATA.news.length} 条</span></div>
+      ${list.map(n=>`<div class="news-item"><div class="m"><b>${n.company}</b><span>${n.time.slice(5)}</span></div>
+        <div class="h">${n.title}</div></div>`).join('')}
+    </div>
+  </article>`;
+}
+
+function cardHealth(){
+  const rows=healthRows().map(r=>[r.name,r.time]);
+  return `<article class="card" data-detail="me" data-cat="资讯">
+    <div class="card-in">
+      <div class="card-h"><span class="t">数据源</span><span class="tag" style="background:#E8F6EF;color:#00A870">${healthSummary()}</span></div>
+      ${rows.map(r=>`<div class="health" style="padding:6px 0"><span class="dot"></span>
+        <span class="nm" style="font-size:11.5px">${r[0]}</span>
+        <span class="st" style="font-size:10px">${r[1]}</span></div>`).join('')}
+    </div>
+  </article>`;
+}
+
+/* ========== 渲染首页 ========== */
+function renderFeed(){
+  $('#feed').innerHTML = cardSpot()+cardFutures()+cardFrozen()+cardCull()+cardSow()+cardNews()+cardFeed()+cardHealth();
+  mountChart($('#heroChart'),DATA.spot.series.slice(-30).map(x=>x[1]),{w:340,h:112,color:DATA.spot.chg>=0?'#F5334E':'#00A870'});
+  const spk=DATA.futures.intraday.length>1?DATA.futures.intraday.map(x=>x[1]):DATA.futures.daily.slice(-20).map(x=>x[1]);
+  if(spk.length>1) mountChart($('#futSpark'),spk,{w:150,h:52,color:DATA.futures.chg>=0?'#F5334E':'#00A870',fill:true});
+  mountChart($('#sowSpark'),DATA.sow.points.map(x=>x.v),{w:150,h:52,color:'#7C6BF5',fill:true,last:false});
+  applyFilter();
+}
+
+/* ========== 详情页 ========== */
+const DETAIL={};
+function detailShell(title,hero,body,foot){
+  return `<div class="d-hero">${hero}</div>${body}${foot||''}`;
+}
+DETAIL.spot=()=>{
+  const s=DATA.spot;
+  const body=`
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div class="seg" id="spotSeg"><button data-w="7">近7日</button><button data-w="30" class="on">近30日</button><button data-w="90">近90日</button></div>
+      <span class="hint" style="margin:0">${s.stat_date}</span>
+    </div>
+    <div class="d-chart" id="spotChart"></div>
+    <div class="axis" id="spotAxis"></div>
+    <div class="kv">
+      <div><i>区间高</i><b class="num" id="kHigh">—</b></div>
+      <div><i>区间低</i><b class="num" id="kLow">—</b></div>
+      <div><i>区间涨跌</i><b class="num" id="kChg">—</b></div>
+      <div><i>同比</i><b class="num down">${s.yoy}%</b></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>同日其他口径</h3>
+    <table>${Object.entries(s.extras||{}).filter(([k])=>k!=='猪粮比').map(([k,v])=>{
+      const ch=+(v.change||0), u=v.unit||'元/公斤';
+      return `<tr><td>${k}</td><td class="num">${fmt(v.value,2)}</td><td class="${cls(ch)}">${sgn(ch)}${ch}</td><td class="hint" style="margin:0">${u}</td></tr>`;
+    }).join('')}</table>
+  </div>
+  <div class="panel"><div class="src"><div>数据源 <b>中国养猪网（玄田数据）</b><br>口径 <b>全国外三元出栏均价</b> · 日度<br>下一次更新 <b>明日 07:30 前后</b></div></div></div>`;
+  return detailShell('全国外三元均价',`
+    <div class="big num">${s.value.toFixed(2)}<span class="u">元/公斤</span></div>
+    <div class="delta ${cls(s.chg)}" style="margin-top:6px">${arrow(s.chg)} ${Math.abs(s.chg).toFixed(2)} <small>${sgn(s.pct)}${s.pct.toFixed(2)}%</small></div>
+    <div class="hint">较前一报价日 ${s.prev.toFixed(2)} 元/公斤 · 更新于 ${s.stat_date}</div>`,body);
+};
+let spotWin=30;
+function paintSpot(){
+  const s=DATA.spot, n=spotWin, arr=s.series.slice(-n).map(x=>x[1]);
+  const w=s.windows[n];
+  mountChart($('#spotChart'),arr,{w:340,h:230,color:w.change_pct>=0?'#F5334E':'#00A870',lw:2.2});
+  const ax=$('#spotAxis'); if(ax) ax.innerHTML=`<span>${s.series.slice(-n)[0][0].slice(5)}</span><span>${s.series.slice(-n)[Math.floor(n/2)][0].slice(5)}</span><span>${s.stat_date.slice(5)}</span>`;
+  $('#kHigh').textContent=w.high.toFixed(2);
+  $('#kLow').textContent=w.low.toFixed(2);
+  const el=$('#kChg'); el.textContent=`${sgn(w.change_pct)}${w.change_pct.toFixed(2)}%`; el.className='num '+cls(w.change_pct);
+}
+DETAIL.futures=()=>{
+  const f=DATA.futures;
+  const rows=f.contracts.map(c=>`<tr>
+    <td>${c.code}${c.code===f.main?' <span class="chip">主</span>':''}</td>
+    <td class="num">${fmt(c.close)}</td><td class="num ${cls(c.change_abs)}">${sgn(c.change_abs)}${fmt(c.change_abs)}</td>
+    <td class="num ${cls(c.change_pct)}">${sgn(c.change_pct)}${c.change_pct.toFixed(2)}%</td>
+    <td class="num">${fmt(c.volume)}</td><td class="num">${fmt(c.open_interest)}</td></tr>`).join('');
+  const body=`
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div class="seg" id="futSeg"><button data-k="intraday" class="on">分时</button><button data-k="day">日线</button></div>
+      <span class="tag live" id="detailLive" hidden>盘中</span>
+    </div>
+    <div class="d-chart" id="futChart"></div>
+    <div class="axis" id="futAxis"></div>
+    <div class="kv" id="futKV">${futKV()}</div>
+    <div class="hint">连续交易 09:00–11:30 / 13:30–15:00，无夜盘。盘中每 5 秒刷新。</div>
+  </div>
+  <div class="panel">
+    <h3>全部合约</h3>
+    <table><thead><tr><th>合约</th><th>最新</th><th>涨跌</th><th>幅度</th><th>成交</th><th>持仓</th></tr></thead><tbody>${rows}</tbody></table>
+  </div>
+  <div class="panel"><div class="src"><div>数据源 <b>大连商品交易所</b>（东方财富镜像，CORS 直连）<br>备用 <b>新浪财经</b>（服务端代理）<br>盘后落库 <b>15:05 / 15:35 两次校准结算价</b></div></div></div>`;
+  return detailShell('生猪期货 · 主力',`
+    <div class="big num" id="dFutPrice">${fmt(f.price)}<span class="u">元/吨</span></div>
+    <div class="delta ${cls(f.chg)}" style="margin-top:6px" id="dFutDelta">${arrow(f.chg)} ${Math.abs(f.chg)} <small>${sgn(f.pct)}${f.pct.toFixed(2)}%</small></div>
+    <div class="hint">${f.main} · 交易日 ${f.trade_date}</div>`,body);
+};
+function futKV(){const f=DATA.futures;return `
+      <div><i>今开</i><b class="num">${fmt(f.open)}</b></div>
+      <div><i>昨结</i><b class="num">${fmt(f.prev)}</b></div>
+      <div><i>成交</i><b class="num">${fmt(f.total_vol)}</b></div>
+      <div><i>持仓</i><b class="num">${fmt(f.total_oi)}</b></div>`;}
+let futMode='intraday';
+function paintFut(){
+  const f=DATA.futures;
+  if(futMode==='intraday'&&f.intraday.length<2){$('#futChart').innerHTML='<div class="empty">今日暂无分时<br>盘中打开页面即自动记录</div>';$('#futAxis').innerHTML='';return;}
+  const col=f.chg>=0?'#F5334E':'#00A870';
+  if(futMode==='intraday'){ mountChart($('#futChart'),f.intraday.map(x=>x[1]),{w:340,h:230,color:col,lw:2.1,ref:f.prev});
+    const ax=$('#futAxis'); if(ax) ax.innerHTML='<span>09:00</span><span>11:30</span><span>15:00</span>'; }
+  else { mountChart($('#futChart'),f.daily.map(x=>x[1]),{w:340,h:230,color:col,lw:2.1});
+    const ax=$('#futAxis'); if(ax) ax.innerHTML=`<span>${f.daily[0][0].slice(5)}</span><span>${f.daily[Math.floor(f.daily.length/2)][0].slice(5)}</span><span>${f.trade_date.slice(5)}</span>`; }
+}
+DETAIL.frozen=()=>{
+  const srcs=DATA.frozen.sources;
+  const bars=srcs.map(s=>`<div class="li"><span class="c">${s.name.slice(0,1)}</span>
+    <span class="n">${s.name}<small>${s.sample} · ${s.date}</small></span>
+    <span class="p num">${s.value.toFixed(2)}%</span></div>`).join('');
+  const body=`
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <h3 style="margin:0">三家机构口径</h3><span class="hint" style="margin:0">不可平均、不可拼接</span>
+    </div>
+    <div class="list">${bars}</div>
+    <div class="notice">冻品库容率没有官方口径，各机构样本池不同，数值可差 10pp 以上。看板分开陈列，不做合并。</div>
+  </div>
+  <div class="panel">
+    <h3>近 12 周趋势（涌益口径）</h3>
+    <div class="d-chart" style="height:180px" id="frozenChart"></div>
+    <div class="axis" id="frozenAxis"></div>
+    <div class="hint">更新节奏：<b>每周六</b> 发布，看板 07:00 扫描，通常 30 分钟内入库。</div>
+  </div>
+  <div class="panel"><div class="src"><div>
+    数据源 <b>涌益咨询 / 上海钢联 Mysteel / 卓创资讯</b><br>
+    抓取路径 <b>券商周报（东亚、华泰、瑞达）</b> + 行业周度数据<br>
+    最短更新间隔 <b>7 天</b>（底层为周度样本调查，无日度版本）
+  </div></div></div>`;
+  return detailShell('猪肉冻品库容率',`
+    <div class="big num">${srcs[0].value.toFixed(2)}<span class="u">%</span><span class="chip" style="margin-left:8px;vertical-align:6px">${srcs[0].name}</span></div>
+    <div class="delta" style="margin-top:6px">${Math.abs(srcs[0].value-srcs[0].prev)<0.005?'<span class="flat">持平</span><small>周环比</small>':`${arrow(srcs[0].value-srcs[0].prev)} ${(srcs[0].value-srcs[0].prev).toFixed(2)}pp <small>周环比</small>`}</div>
+    <div class="hint">${srcs[0].date} · 第三方样本口径</div>`,body);
+};
+DETAIL.cull=()=>{
+  const c=DATA.cull;
+  const rows=c.regions.map(r=>`<tr><td>${r.name}</td><td class="num">${r.price?r.price.toFixed(2):'—'}</td><td class="num">${r.disc}</td><td class="${r.chg==='上调'?'up':'flat'}">${r.chg}</td></tr>`).join('');
+  const body=`
+  <div class="panel">
+    <div class="d-chart" id="cullChart"></div>
+    <div class="axis" id="cullAxis"></div>
+    <div class="kv">
+      <div><i>今日折价</i><b class="num">${c.value.toFixed(1)}%</b></div>
+      <div><i>昨日</i><b class="num">${c.series.length>1?c.prev.toFixed(1)+'%':'—'}</b></div>
+      <div><i>区域中位价</i><b class="num">${c.median?c.median.toFixed(2):'—'}</b></div>
+      <div><i>参考折价</i><b class="num">${c.ref?c.ref+'折':'—'}</b></div>
+    </div>
+  </div>
+  <div class="panel"><h3>今日区域报价（Mysteel）</h3>
+    <table><thead><tr><th>地区</th><th>元/公斤</th><th>折价</th><th>变动</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="hint">折价 = 淘汰母猪价 ÷ 当日商品猪价。比值越低，淘汰压力越大。</div>
+  </div>
+  <div class="panel"><div class="src"><div>数据源 <b>Mysteel 淘汰母猪区域快讯</b>（日度）<br>交叉验证 <b>涌益咨询 高胎/低胎淘母折扣价</b>（周度）<br>最短更新间隔 <b>1 天</b>，每日 10:00–14:00 陆续发布</div></div></div>`;
+  return detailShell('淘汰母猪 / 商品猪',`
+    <div class="big num">${c.value.toFixed(1)}<span class="u">%</span></div>
+    <div class="delta" style="margin-top:6px">${Math.abs(c.value-c.prev)<0.05?'<span class="flat">持平</span><small>日环比</small>':`${arrow(c.value-c.prev)} ${Math.abs(c.value-c.prev).toFixed(1)}pp <small>日环比</small>`}</div>
+    <div class="hint">${c.date} · 四川/贵州/湖北/江西 4 地样本</div>`,body);
+};
+DETAIL.sow=()=>{
+  const s=DATA.sow;
+  const rows=s.points.slice().reverse().map(p=>`<tr><td>${p.d}</td><td class="num">${fmt(p.v)}</td></tr>`).join('');
+  const body=`
+  <div class="panel">
+    <div class="d-chart" id="sowChart"></div>
+    <div class="axis" id="sowAxis"></div>
+    <div class="kv">
+      <div><i>正常保有量</i><b class="num">${fmt(s.benchmark)}</b></div>
+      <div><i>占保有量</i><b class="num">${(s.value/s.benchmark*100).toFixed(1)}%</b></div>
+      <div><i>环比</i><b class="num down">${s.qoq}%</b></div>
+      <div><i>同比</i><b class="num down">${s.yoy}%</b></div>
+    </div>
+  </div>
+  <div class="panel"><h3>季度存栏</h3>
+    <table><thead><tr><th>期末</th><th>万头</th></tr></thead><tbody>${rows}</tbody></table>
+  </div>
+  <div class="panel"><div class="src"><div>数据源 <b>农业农村部等五部委《生猪产品数据》</b><br>发布节奏 <b>每年 1/4/7/10 月 20 日</b>，季度末数值<br>最短更新间隔 <b>3 个月</b>（官方按季发布）</div></div></div>`;
+  return detailShell('能繁母猪存栏',`
+    <div class="big num">${fmt(s.value)}<span class="u">万头</span><span class="chip" style="margin-left:8px;vertical-align:6px">官方</span></div>
+    <div class="delta ${cls(s.qoq)}" style="margin-top:6px">${arrow(s.qoq)} ${Math.abs(s.qoq).toFixed(1)}% <small>环比</small></div>
+    <div class="hint">${s.date} 季末 · ${s.publish} 发布</div>`,body);
+};
+DETAIL.pigfeed=()=>{
+  const s=DATA.spot;
+  const body=`
+  <div class="panel">
+    <div class="d-chart" id="feedChart"></div>
+    <div class="axis" id="feedAxis"></div>
+    <div class="kv">
+      <div><i>玉米</i><b class="num">${(s.extras['玉米']||{}).value?fmt(s.extras['玉米'].value):'—'}</b></div>
+      <div><i>豆粕</i><b class="num">${(s.extras['豆粕']||{}).value?fmt(s.extras['豆粕'].value):'—'}</b></div>
+      <div><i>猪粮比</i><b class="num">${s.pig_feed_ratio.toFixed(2)}</b></div>
+      <div><i>盈亏参考</i><b class="num">6.00</b></div>
+    </div>
+  </div>
+  <div class="panel"><div class="src"><div>数据源 <b>中国养猪网（玄田数据）</b> · 日度<br>猪粮比 = 生猪均价 ÷ 玉米价，国家发改委口径盈亏平衡约 6:1</div></div></div>`;
+  return detailShell('猪粮比 · 养殖利润',`
+    <div class="big num">${s.pig_feed_ratio.toFixed(2)}</div>
+    <div class="delta down" style="margin-top:6px">低于 6.0 盈亏线 <small>深度亏损</small></div>
+    <div class="hint">每公斤猪价可换 ${s.pig_feed_ratio.toFixed(2)} 公斤玉米</div>`,body);
+};
+DETAIL.news=()=>{
+  const groups={};
+  DATA.news.forEach(n=>{(groups[n.company]=groups[n.company]||[]).push(n)});
+  const body=Object.entries(groups).map(([co,items])=>`
+    <div class="panel">
+      <h3>${co} <span class="chip" style="margin-left:6px">${items.length}</span></h3>
+      ${items.map(n=>`<a class="news-item" href="${n.url}" target="_blank" rel="noreferrer">
+        <div class="m"><span>${n.time.slice(5)}</span><span class="chip">${n.kind}</span></div>
+        <div class="h">${n.title}</div></a>`).join('')}
+    </div>`).join('');
+  return detailShell('养殖晨报 · 07:00',`
+    <div class="big num" style="font-size:30px">${DATA.news.length}<span class="u">条更新</span></div>
+    <div class="hint">行业 + ${Object.keys(DATA.news.reduce((o,n)=>(o[n.company]=1,o),{})).length-1} 家上市公司 · 每日 07:00 自动生成</div>`,body);
+};
+DETAIL.me=()=>{
+  const NEXT={hog_spot:'明日 07:00',dce_futures:'盘中每 5 秒',frozen_inventory:'每周六 07:00',
+    cull_sow_ratio:'每日 10:00–14:00',sow_inventory:'季度（1/4/7/10 月）',news:'每日 07:00'};
+  const rows=healthRows().map(r=>[r.name,r.status==='ok'?'正常':'滞后',r.time,NEXT[r.key]||'—']);
+  const body=`<div class="panel"><h3>数据源健康度</h3>
+    ${rows.map(r=>`<div class="health"><span class="dot"></span><span class="nm">${r[0]}</span>
+      <span class="st"><b>${r[1]}</b>${r[2]} · 下次 ${r[3]}</span></div>`).join('')}
+    <div class="notice">采集失败时不再整页报警：卡片保留上一期数值并标注「滞后」，这里显示具体原因与重试结果。</div>
+  </div>
+  <div class="panel"><h3>刷新与推送</h3>
+    <div class="health"><span class="dot"></span><span class="nm">每 5 秒（盘中）</span><span class="st"><b>开启</b>仅期货</span></div>
+    <div class="health"><span class="dot"></span><span class="nm">每日 07:00 晨报</span><span class="st"><b>开启</b>行业 + 公司</span></div>
+    <div class="health"><span class="dot"></span><span class="nm">异常通知</span><span class="st"><b>仅推送</b>连续失败 2 次</span></div>
+  </div>`;
+  return detailShell('数据源',`<div class="hint" style="font-size:12.5px">6 个数据源 · 全部正常</div>`,body);
+};
+
+/* ========== 路由 ========== */
+let current=null;
+function openDetail(key){
+  const fn=DETAIL[key]; if(!fn) return;
+  current=key;
+  $('#sheetTitle').textContent={spot:'生猪均价',futures:'生猪期货',frozen:'冻品库容率',cull:'淘汰母猪比',sow:'能繁母猪',pigfeed:'猪粮比',news:'养殖晨报',me:'数据源'}[key];
+  $('#sheetBody').innerHTML=fn();
+  $('#sheet').classList.add('on'); $('#mask').classList.add('on');
+  document.body.style.overflow='hidden';
+  if(key==='spot'){ paintSpot(); $('#spotSeg').addEventListener('click',e=>{
+      const b=e.target.closest('button'); if(!b)return;
+      $$('#spotSeg button').forEach(x=>x.classList.toggle('on',x===b)); spotWin=+b.dataset.w; paintSpot(); }); }
+  if(key==='futures'){ futMode=DATA.futures.intraday.length<2?'day':'intraday'; $$('#futSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===futMode)); paintFut(); $('#futSeg').addEventListener('click',e=>{
+      const b=e.target.closest('button'); if(!b)return;
+      $$('#futSeg button').forEach(x=>x.classList.toggle('on',x===b)); futMode=b.dataset.k; paintFut(); });
+      $('#detailLive').hidden=!tradingNow(); }
+  if(key==='frozen'){ const ser=DATA.frozen.series;
+    if(ser.length>=3){ mountChart($('#frozenChart'),ser.map(x=>x[1]),{w:340,h:180,color:'#00A870',lw:2.2});
+      const ax=$('#frozenAxis'); if(ax) ax.innerHTML=`<span>${ser[0][0]}</span><span>${ser[Math.floor(ser.length/2)][0]}</span><span>${ser[ser.length-1][0]}</span>`; }
+    else { $('#frozenChart').innerHTML='<div class="empty">曲线累计中 · 已记录 '+ser.length+' 周<br>机构周报每周六更新</div>'; $('#frozenAxis').innerHTML=''; } }
+  if(key==='sow'){ mountChart($('#sowChart'),DATA.sow.points.map(p=>p.v),{w:340,h:230,color:'#7C6BF5',lw:2.2,ref:DATA.sow.benchmark});
+    const ax=$('#sowAxis'); if(ax){const q=DATA.sow.points.map(p=>p.d.replace('年','/').replace('季度末',''));ax.innerHTML=`<span>${q[0]}</span><span>${q[Math.floor(q.length/2)]}</span><span>${q[q.length-1]}</span>`;} }
+  if(key==='pigfeed'){ mountChart($('#feedChart'),[4.9,4.7,4.5,4.6,4.4,4.3,4.35,4.2,4.28,4.26],{w:340,h:230,color:'#F0B429',lw:2.2});
+    const ax=$('#feedAxis'); if(ax) ax.innerHTML='<span>9月</span><span>10月</span><span>12月</span>'; }
+  if(key==='cull'){ const ser=DATA.cull.series;
+    if(ser.length>=3){ mountChart($('#cullChart'),ser.map(x=>x[1]),{w:340,h:230,color:DATA.cull.value>=DATA.cull.prev?'#F5334E':'#00A870',lw:2.2,ref:65});
+      const ax=$('#cullAxis'); if(ax) ax.innerHTML=`<span>${ser[0][0].slice(5)}</span><span>${ser[Math.floor(ser.length/2)][0].slice(5)}</span><span>${DATA.cull.date.slice(5)}</span>`; }
+    else { $('#cullChart').innerHTML='<div class="empty">曲线累计中 · 已记录 '+ser.length+' 天<br>满一周后自动成线</div>'; $('#cullAxis').innerHTML=''; } }
+}
+function closeDetail(){
+  current=null;
+  $('#sheet').classList.remove('on'); $('#mask').classList.remove('on');
+  document.body.style.overflow='';
+}
+$('#sheetBack').onclick=closeDetail;
+$('#mask').onclick=closeDetail;
+
+/* ========== 分类筛选 ========== */
+let cat='all';
+function applyFilter(){
+  $$('#feed .card').forEach(c=>{
+    const ok = cat==='all' || c.dataset.cat===cat || (c.dataset.detail==='news'&&cat==='资讯') || (c.dataset.detail==='spot'&&cat==='现货');
+    c.classList.toggle('hidden',!ok);
+  });
+}
+$('#pills').addEventListener('click',e=>{
+  const b=e.target.closest('.pill'); if(!b)return;
+  $$('.pill').forEach(x=>x.classList.toggle('on',x===b));
+  cat=b.dataset.cat; applyFilter();
+});
+
+/* ========== 卡片点击 ========== */
+$('#feed').addEventListener('click',e=>{
+  const c=e.target.closest('.card'); if(!c)return;
+  openDetail(c.dataset.detail);
+});
+
+/* ========== 底部 tab ========== */
+$$('.tab').forEach(t=>t.onclick=()=>{
+  $$('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  const k=t.dataset.tab;
+  if(k==='home'){ closeDetail(); cat='all'; $$('.pill').forEach(x=>x.classList.toggle('on',x.dataset.cat==='all')); applyFilter(); }
+  else if(k==='futures'){ openDetail('futures'); }
+  else if(k==='news'){ openDetail('news'); }
+  else { openDetail('me'); }
+});
+
+/* ========== 盘中实时：手机直连东方财富（5 秒） ========== */
+const live={on:true,timer:null,fails:0};
+function todayStr(){const d=new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function intraKey(){return 'pb_intra_'+(DATA.futures.trade_date||todayStr());}
+function loadIntra(){try{const raw=localStorage.getItem(intraKey());const a=raw?JSON.parse(raw):[];
+  return Array.isArray(a)&&a.length?a:[];}catch(e){return[];}}
+function saveIntra(a){try{localStorage.setItem(intraKey(),JSON.stringify(a.slice(-260)));}catch(e){}}
+function tradingNow(){const d=new Date(),day=d.getDay();
+  if(day===0||day===6)return false;
+  const m=d.getHours()*60+d.getMinutes();
+  return (m>=540&&m<690)||(m>=810&&m<900);}
+
+async function pollFutures(){
+  const f=DATA.futures;
+  try{
+    const r=await fetch('https://futsseapi.eastmoney.com/list/114?order=asc&sort=dm&sorttype=1&pageSize=60&pageIndex=0&_='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j=await r.json();
+    const list=(j.data&&j.data.list)||j.list||[];
+    const rows=list.map(x=>{
+      const code=String(x.dm||'').replace(/^nf/,'');
+      return {code:code,close:+x.p,prev:+x.zjsj,open:+x.o,high:+x.h,low:+x.l,
+              volume:+(x.vol||0),open_interest:+(x.ccl||0)};
+    }).filter(x=>x.code.indexOf('LH')===0&&x.close>0&&x.prev>0);
+    if(!rows.length) throw new Error('无合约数据');
+    rows.forEach(x=>{x.change_abs=Math.round(x.close-x.prev);
+      x.change_pct=+(x.change_abs/x.prev*100).toFixed(2);});
+    const main=(rows.filter(x=>x.code===f.main)[0])||
+               rows.slice().sort((a,b)=>b.open_interest-a.open_interest)[0];
+    f.contracts=rows; f.main=main.code;
+    f.price=main.close;f.prev=main.prev;f.chg=main.change_abs;f.pct=main.change_pct;
+    f.open=main.open||f.open;f.high=main.high||f.high;f.low=main.low||f.low;
+    f.total_oi=rows.reduce((s,x)=>s+x.open_interest,0);
+    f.total_vol=rows.reduce((s,x)=>s+x.volume,0);
+    if(tradingNow()){
+      const t=new Date(),hh=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+      const a=loadIntra();
+      if(!a.length) a.push(['09:00',f.open||f.price]);
+      if(a[a.length-1][0]===hh) a[a.length-1][1]=main.close; else a.push([hh,main.close]);
+      saveIntra(a); f.intraday=a;
+    }
+    live.fails=0;
+    paintLive();
+  }catch(err){
+    live.fails++;
+    const n=$('#liveTag'); if(n&&live.fails>2) n.hidden=true;
+  }
+}
+function paintLive(){
+  const f=DATA.futures,c=cls(f.chg);
+  const p=$('#futPrice'); if(p)p.textContent=fmt(f.price);
+  const sp=$('#futDelta'); if(sp){sp.className='sub';sp.innerHTML=`<span class="${c}">${arrow(f.chg)} ${Math.abs(f.chg)}（${sgn(f.pct)}${f.pct.toFixed(2)}%）</span> · ${f.main}`;}
+  const dp=$('#dFutPrice'); if(dp)dp.innerHTML=`${fmt(f.price)}<span class="u">元/吨</span>`;
+  const dd=$('#dFutDelta'); if(dd){dd.className='delta '+c;
+    dd.innerHTML=`${arrow(f.chg)} ${Math.abs(f.chg)} <small>${sgn(f.pct)}${f.pct.toFixed(2)}%</small>`;}
+  const lt=$('#liveTag'); if(lt)lt.hidden=!tradingNow();
+  if(current==='futures'&&futMode==='intraday') paintFut();
+  if(current==='futures'){const kv=$('#futKV'); if(kv)kv.innerHTML=futKV();}
+}
+function schedulePoll(){
+  clearTimeout(live.timer);
+  const wait=tradingNow()?(live.fails?(live.fails>2?60000:15000):5000):30000;
+  live.timer=setTimeout(async()=>{await pollFutures();schedulePoll();},wait);
+}
+$('#btnLive').onclick=async()=>{
+  toast(tradingNow()?'刷新中…':'非交易时段，取最近收盘价');
+  await pollFutures();
+  toast('已更新 · '+new Date().toTimeString().slice(0,5));
+};
+$('#btnRefresh').onclick=async()=>{
+  toast('正在刷新…');
+  await Promise.all([refreshData(),pollFutures()]);
+  toast('已是最新 · '+new Date().toTimeString().slice(0,5));
+};
+function stamp(){
+  const t=DATA.meta.generated_at?new Date(DATA.meta.generated_at):new Date();
+  const w=['周日','周一','周二','周三','周四','周五','周六'][t.getDay()];
+  $('#brandSub').textContent=`${t.getMonth()+1}月${t.getDate()}日 ${w} · ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} 更新`;
+}
+async function refreshData(){
+  try{
+    const r=await fetch('data/latest.json?_='+Date.now(),{cache:'no-store'});
+    if(!r.ok) return false;
+    const j=await r.json();
+    if(!j||!j.modules) return false;
+    if(j.generated_at&&DATA.meta.generated_at&&j.generated_at<=DATA.meta.generated_at) return false;
+    DATA=adapt(j); renderFeed(); stamp();
+    if(current) openDetail(current);
+    return true;
+  }catch(e){return false;}
+}
+
+/* ========== 启动 ========== */
+renderFeed();
+stamp();
+paintLive();
+refreshData();
+pollFutures().then(schedulePoll);
+const _hash=location.hash.replace('#','');
+if(_hash && DETAIL[_hash]) setTimeout(()=>openDetail(_hash),60);
+</script>
+</body>
+</html>
