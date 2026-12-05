@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-05T17:30:48+08:00",
+ "generated_at": "2026-12-06T07:00:24+08:00",
  "job": "all",
  "modules": {
   "hog_spot": {
@@ -10,42 +10,38 @@
    "kind": "market",
    "publisher": "中国养猪网（玄田数据）",
    "freq": "日度",
-   "stat_date": "2026-12-05",
-   "value": 9.82,
-   "prev": 9.88,
-   "chg": -0.06,
-   "pct": -0.61,
-   "yoy": -12.87,
-   "mom": 9.48,
-   "pig_feed_ratio": 4.25,
+   "stat_date": "2026-12-06",
+   "value": 9.75,
+   "prev": 9.82,
+   "chg": -0.07,
+   "pct": -0.71,
+   "yoy": -13.41,
+   "mom": 10.42,
+   "pig_feed_ratio": 4.23,
    "extras": {
     "内三元": {
-     "value": 9.99,
-     "change": -0.18
+     "value": 9.97,
+     "change": -0.02
     },
     "土杂猪": {
-     "value": 9.48,
-     "change": -0.21
+     "value": 9.44,
+     "change": -0.04
     },
     "玉米": {
-     "value": 2310.0,
-     "change": -6.0,
+     "value": 2306.0,
+     "change": -4.0,
      "unit": "元/吨"
     },
     "豆粕": {
-     "value": 3053.0,
-     "change": 12.0,
+     "value": 3051.0,
+     "change": -2.0,
      "unit": "元/吨"
     },
     "猪粮比": {
-     "value": "4.25"
+     "value": "4.23"
     }
    },
    "series": [
-    [
-     "2026-08-08",
-     10.48
-    ],
     [
      "2026-08-09",
      10.61
@@ -521,31 +517,35 @@
     [
      "2026-12-05",
      9.82
+    ],
+    [
+     "2026-12-06",
+     9.75
     ]
    ],
    "windows": {
     "7": {
      "window": 7,
      "available": true,
-     "start_date": "2026-11-28",
-     "start_value": 9.89,
-     "end_date": "2026-12-05",
-     "end_value": 9.82,
-     "change_abs": -0.07,
-     "change_pct": -0.71,
+     "start_date": "2026-11-29",
+     "start_value": 9.81,
+     "end_date": "2026-12-06",
+     "end_value": 9.75,
+     "change_abs": -0.06,
+     "change_pct": -0.61,
      "high": 9.91,
-     "low": 9.81,
+     "low": 9.75,
      "points": 8
     },
     "30": {
      "window": 30,
      "available": true,
-     "start_date": "2026-11-05",
-     "start_value": 8.97,
-     "end_date": "2026-12-05",
-     "end_value": 9.82,
-     "change_abs": 0.85,
-     "change_pct": 9.48,
+     "start_date": "2026-11-06",
+     "start_value": 8.83,
+     "end_date": "2026-12-06",
+     "end_value": 9.75,
+     "change_abs": 0.92,
+     "change_pct": 10.42,
      "high": 10.06,
      "low": 8.63,
      "points": 31
@@ -553,13 +553,13 @@
     "90": {
      "window": 90,
      "available": true,
-     "start_date": "2026-09-06",
-     "start_value": 11.02,
-     "end_date": "2026-12-05",
-     "end_value": 9.82,
-     "change_abs": -1.2,
-     "change_pct": -10.89,
-     "high": 11.02,
+     "start_date": "2026-09-07",
+     "start_value": 10.92,
+     "end_date": "2026-12-06",
+     "end_value": 9.75,
+     "change_abs": -1.17,
+     "change_pct": -10.71,
+     "high": 10.96,
      "low": 8.63,
      "points": 91
     }
@@ -925,10 +925,10 @@
    "publisher": "上海钢联 Mysteel",
    "freq": "日度（10:00–14:00 陆续发布）",
    "date": "2026-12-04",
-   "value": 67.7,
-   "prev": 67.7,
+   "value": 68.2,
+   "prev": 68.2,
    "median_price": 6.65,
-   "spot_used": 9.82,
+   "spot_used": 9.75,
    "discount_ref": 68.5,
    "source_kind": "national_ratio",
    "regions": [
@@ -968,7 +968,7 @@
    "series": [
     [
      "2026-12-04",
-     67.7
+     68.2
     ]
    ]
   },
@@ -1131,8 +1131,8 @@
   }
  },
  "news": {
-  "generated_at": "2026-12-05T17:30:44+08:00",
-  "date": "2026-12-05",
+  "generated_at": "2026-12-06T07:00:21+08:00",
+  "date": "2026-12-06",
   "items": [
    {
     "title": "唐人神：关于闲置募集资金暂时补充流动资金全部归还的公告",
@@ -1247,20 +1247,6 @@
     "summary": "证券日报网讯12月3日，牧原股份发布公告称，公司第五届董事会第二十一次会议审议通过了《关于2027年度日常关联交易预计的议案》。"
    },
    {
-    "title": "牧原股份:第五届董事会第二十一次会议决议公告",
-    "date": "2026-12-03 18:48",
-    "url": "https://data.eastmoney.com/notices/detail/002714/AN202612031832346692.html",
-    "tag": "牧原股份·公告",
-    "summary": ""
-   },
-   {
-    "title": "牧原股份:第五届董事会独立董事专门会议第七次会议决议",
-    "date": "2026-12-03 18:48",
-    "url": "https://data.eastmoney.com/notices/detail/002714/AN202612031832346689.html",
-    "tag": "牧原股份·公告",
-    "summary": ""
-   },
-   {
     "title": "海大集团大宗交易成交6075.84万元",
     "date": "2026-12-03 17:48",
     "url": "http://finance.eastmoney.com/a/202612033946627278.html",
@@ -1273,77 +1259,49 @@
     "url": "http://stock.eastmoney.com/a/202612033946558469.html",
     "tag": "海大集团",
     "summary": "2026年12月3日，海大集团发生1笔大宗交易，共成交126.45万股，成交金额6075.84万元，占其流通市值比例为0.08%。 该笔大宗交易成交均价48.05元，较该股当日收盘价48.12元折价0.15%。 其中，机构席位买入126.4"
-   },
-   {
-    "title": "唐人神：关于子公司增资扩股的进展公告",
-    "date": "2026-12-02 21:26",
-    "url": "http://finance.eastmoney.com/a/202612023945650679.html",
-    "tag": "唐人神",
-    "summary": "证券日报网讯12月2日，唐人神发布公告称，郴州湘大骆驼饲料有限公司已完成增资的工商变更手续，并取得郴州市市场监督管理局换发的《营业执照》。"
-   },
-   {
-    "title": "大北农：截至11月30日公司累计回购股份2030000股",
-    "date": "2026-12-02 20:46",
-    "url": "http://finance.eastmoney.com/a/202612023945611060.html",
-    "tag": "大北农",
-    "summary": "证券日报网讯12月2日，大北农发布公告称，截至2026年11月30日，公司通过股份回购专用证券账户以集中竞价方式实施回购股份，回购股份数量为2,030,000股，占公司总股本的0.047%，最高成交价为3.01元/股，最低成交价为2.92元"
-   },
-   {
-    "title": "新疆养猪龙头天康生物换帅，总经理许衡接任董事长",
-    "date": "2026-12-02 20:02",
-    "url": "http://finance.eastmoney.com/a/202612023945563269.html",
-    "tag": "天康生物",
-    "summary": "2024年5月，张杰兼任天康生物党委书记、董事长。 相较之下，许衡的履历更多集中在天康生物内部经营管理。"
-   },
-   {
-    "title": "海大集团大宗交易成交126.71万股 成交额6092.18万元",
-    "date": "2026-12-02 18:45",
-    "url": "http://finance.eastmoney.com/a/202612023945490523.html",
-    "tag": "海大集团",
-    "summary": "海大集团12月2日大宗交易平台出现一笔成交，成交量126.71万股，成交金额6092.18万元，大宗交易成交价为48.08元，相对今日收盘价折价0.50%。该笔交易的买卖双方均为机构专用席位。"
    }
   ],
   "counts": {
-   "total": 24,
+   "total": 18,
    "industry": 6,
-   "company": 18
+   "company": 12
   }
  },
  "health": {
   "hog_spot": {
    "status": "ok",
    "series_points": 367,
-   "checked_at": "2026-12-05T17:30:48+08:00"
+   "checked_at": "2026-12-06T07:00:24+08:00"
   },
   "dce_futures": {
    "status": "ok",
    "contracts": 6,
    "conflicts": 0,
-   "checked_at": "2026-12-05T17:30:48+08:00"
+   "checked_at": "2026-12-06T07:00:24+08:00"
   },
   "cull_sow_ratio": {
    "status": "ok",
    "articles": 8,
    "fresh": 2,
    "regions": 4,
-   "checked_at": "2026-12-05T17:30:48+08:00"
+   "checked_at": "2026-12-06T07:00:24+08:00"
   },
   "frozen_inventory": {
    "status": "ok",
    "publishers": 3,
    "new_records": 0,
-   "checked_at": "2026-12-05T17:30:48+08:00"
+   "checked_at": "2026-12-06T07:00:24+08:00"
   },
   "sow_inventory": {
    "status": "ok",
-   "checked_at": "2026-12-05T17:30:44+08:00",
-   "note": "官方季度数据（种子）"
+   "checked_at": "2026-12-06T07:00:21+08:00",
+   "note": "季度发布，沿用上一期"
   },
   "news": {
    "status": "ok",
-   "checked_at": "2026-12-05T17:30:48+08:00",
-   "items": 24
+   "checked_at": "2026-12-06T07:00:24+08:00",
+   "items": 18
   }
  },
- "version": "202612051730"
+ "version": "202612060700"
 }
