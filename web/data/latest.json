@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-05T07:00:54+08:00",
+ "generated_at": "2026-12-05T17:30:48+08:00",
  "job": "all",
  "modules": {
   "hog_spot": {
@@ -573,7 +573,7 @@
    "kind": "market",
    "publisher": "大连商品交易所（东财 + 新浪双源）",
    "freq": "交易日；盘中浏览器直连",
-   "trade_date": null,
+   "trade_date": "2026-12-04",
    "main": "LH2703",
    "price": 9220.0,
    "prev": 9390.0,
@@ -595,7 +595,7 @@
      "low": 9390.0,
      "volume": 53155,
      "open_interest": 67350,
-     "settle": null
+     "settle": 9510.0
     },
     {
      "code": "LH2703",
@@ -609,7 +609,7 @@
      "low": 9175.0,
      "volume": 181857,
      "open_interest": 267672,
-     "settle": null
+     "settle": 9230.0
     },
     {
      "code": "LH2705",
@@ -623,7 +623,7 @@
      "low": 10360.0,
      "volume": 19463,
      "open_interest": 79342,
-     "settle": null
+     "settle": 10400.0
     },
     {
      "code": "LH2707",
@@ -637,7 +637,7 @@
      "low": 11625.0,
      "volume": 10957,
      "open_interest": 55523,
-     "settle": null
+     "settle": 11660.0
     },
     {
      "code": "LH2709",
@@ -651,7 +651,7 @@
      "low": 12650.0,
      "volume": 5358,
      "open_interest": 43213,
-     "settle": null
+     "settle": 12695.0
     },
     {
      "code": "LH2711",
@@ -665,7 +665,7 @@
      "low": 12915.0,
      "volume": 2622,
      "open_interest": 9287,
-     "settle": null
+     "settle": 12965.0
     }
    ],
    "total_oi": 522387,
@@ -1131,7 +1131,7 @@
   }
  },
  "news": {
-  "generated_at": "2026-12-05T07:00:51+08:00",
+  "generated_at": "2026-12-05T17:30:44+08:00",
   "date": "2026-12-05",
   "items": [
    {
@@ -1275,13 +1275,6 @@
     "summary": "2026年12月3日，海大集团发生1笔大宗交易，共成交126.45万股，成交金额6075.84万元，占其流通市值比例为0.08%。 该笔大宗交易成交均价48.05元，较该股当日收盘价48.12元折价0.15%。 其中，机构席位买入126.4"
    },
    {
-    "title": "农业农村部：11月第4周生猪产品价格环比上涨 鸡蛋玉米价格环比下跌",
-    "date": "2026-12-03 15:09",
-    "url": "http://finance.eastmoney.com/a/202612033946486943.html",
-    "tag": "行业",
-    "summary": "华南地区价格较高，为18.18元／公斤；华东地区价格较低，为15.53元／公斤。全国生猪平均价格10.26元／公斤，比前一周上涨3.1%，同比下跌16.8%。北京、上海、河南、山西、山东等28个省份生猪价格上涨，青海、云南生猪价格下跌。"
-   },
-   {
     "title": "唐人神：关于子公司增资扩股的进展公告",
     "date": "2026-12-02 21:26",
     "url": "http://finance.eastmoney.com/a/202612023945650679.html",
@@ -1308,56 +1301,49 @@
     "url": "http://finance.eastmoney.com/a/202612023945490523.html",
     "tag": "海大集团",
     "summary": "海大集团12月2日大宗交易平台出现一笔成交，成交量126.71万股，成交金额6092.18万元，大宗交易成交价为48.08元，相对今日收盘价折价0.50%。该笔交易的买卖双方均为机构专用席位。"
-   },
-   {
-    "title": "大宗交易：海大集团成交6092.18万元，折价0.50%（12-2）",
-    "date": "2026-12-02 16:32",
-    "url": "http://stock.eastmoney.com/a/202612023945379477.html",
-    "tag": "海大集团",
-    "summary": "2026年12月2日，海大集团发生1笔大宗交易，共成交126.71万股，成交金额6092.18万元，占其流通市值比例为0.08%。 该笔大宗交易成交均价48.08元，较该股当日收盘价48.32元折价0.50%。 其中，机构席位买入126.7"
    }
   ],
   "counts": {
-   "total": 26,
-   "industry": 7,
-   "company": 19
+   "total": 24,
+   "industry": 6,
+   "company": 18
   }
  },
  "health": {
   "hog_spot": {
    "status": "ok",
    "series_points": 367,
-   "checked_at": "2026-12-05T07:00:54+08:00"
+   "checked_at": "2026-12-05T17:30:48+08:00"
   },
   "dce_futures": {
    "status": "ok",
    "contracts": 6,
    "conflicts": 0,
-   "checked_at": "2026-12-05T07:00:54+08:00"
+   "checked_at": "2026-12-05T17:30:48+08:00"
   },
   "cull_sow_ratio": {
    "status": "ok",
    "articles": 8,
    "fresh": 2,
    "regions": 4,
-   "checked_at": "2026-12-05T07:00:54+08:00"
+   "checked_at": "2026-12-05T17:30:48+08:00"
   },
   "frozen_inventory": {
    "status": "ok",
    "publishers": 3,
    "new_records": 0,
-   "checked_at": "2026-12-05T07:00:54+08:00"
+   "checked_at": "2026-12-05T17:30:48+08:00"
   },
   "sow_inventory": {
    "status": "ok",
-   "checked_at": "2026-12-05T07:00:51+08:00",
+   "checked_at": "2026-12-05T17:30:44+08:00",
    "note": "官方季度数据（种子）"
   },
   "news": {
    "status": "ok",
-   "checked_at": "2026-12-05T07:00:54+08:00",
-   "items": 26
+   "checked_at": "2026-12-05T17:30:48+08:00",
+   "items": 24
   }
  },
- "version": "202612050700"
+ "version": "202612051730"
 }
