@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-16T07:00:53+08:00",
+ "generated_at": "2026-12-16T17:30:54+08:00",
  "job": "all",
  "modules": {
   "hog_spot": {
@@ -573,108 +573,104 @@
    "kind": "market",
    "publisher": "大连商品交易所（东财 + 新浪双源）",
    "freq": "交易日；盘中浏览器直连",
-   "trade_date": null,
+   "trade_date": "2026-12-16",
    "main": "LH2703",
-   "price": 8920.0,
-   "prev": 9020.0,
-   "chg": -100.0,
-   "pct": -1.11,
-   "open": 8935.0,
-   "high": 8990.0,
-   "low": 8890.0,
+   "price": 8805.0,
+   "prev": 8940.0,
+   "chg": -135.0,
+   "pct": -1.51,
+   "open": 8955.0,
+   "high": 8980.0,
+   "low": 8800.0,
    "contracts": [
     {
      "code": "LH2701",
      "name": "生猪2701",
-     "close": 9150.0,
-     "prev_settle": 9300.0,
-     "change_abs": -150.0,
-     "change_pct": -1.61,
-     "open": 9150.0,
-     "high": 9220.0,
-     "low": 9080.0,
-     "volume": 21679,
-     "open_interest": 46623,
-     "settle": null
+     "close": 9095.0,
+     "prev_settle": 9145.0,
+     "change_abs": -50.0,
+     "change_pct": -0.55,
+     "open": 9195.0,
+     "high": 9230.0,
+     "low": 9085.0,
+     "volume": 25168,
+     "open_interest": 45681,
+     "settle": 9155.0
     },
     {
      "code": "LH2703",
      "name": "生猪2703",
-     "close": 8920.0,
-     "prev_settle": 9020.0,
-     "change_abs": -100.0,
-     "change_pct": -1.11,
-     "open": 8935.0,
-     "high": 8990.0,
-     "low": 8890.0,
-     "volume": 134613,
-     "open_interest": 337220,
-     "settle": null
+     "close": 8805.0,
+     "prev_settle": 8940.0,
+     "change_abs": -135.0,
+     "change_pct": -1.51,
+     "open": 8955.0,
+     "high": 8980.0,
+     "low": 8800.0,
+     "volume": 178950,
+     "open_interest": 360301,
+     "settle": 8890.0
     },
     {
      "code": "LH2705",
      "name": "生猪2705",
-     "close": 10020.0,
-     "prev_settle": 10100.0,
-     "change_abs": -80.0,
-     "change_pct": -0.79,
-     "open": 10000.0,
-     "high": 10070.0,
-     "low": 9960.0,
-     "volume": 18523,
-     "open_interest": 93880,
-     "settle": null
+     "close": 9810.0,
+     "prev_settle": 10020.0,
+     "change_abs": -210.0,
+     "change_pct": -2.1,
+     "open": 10050.0,
+     "high": 10085.0,
+     "low": 9805.0,
+     "volume": 35409,
+     "open_interest": 101154,
+     "settle": 9935.0
     },
     {
      "code": "LH2707",
      "name": "生猪2707",
-     "close": 11390.0,
-     "prev_settle": 11420.0,
-     "change_abs": -30.0,
-     "change_pct": -0.26,
-     "open": 11360.0,
-     "high": 11420.0,
-     "low": 11295.0,
-     "volume": 5410,
-     "open_interest": 55963,
-     "settle": null
+     "close": 11195.0,
+     "prev_settle": 11375.0,
+     "change_abs": -180.0,
+     "change_pct": -1.58,
+     "open": 11395.0,
+     "high": 11425.0,
+     "low": 11180.0,
+     "volume": 11403,
+     "open_interest": 57149,
+     "settle": 11275.0
     },
     {
      "code": "LH2709",
      "name": "生猪2709",
-     "close": 12515.0,
-     "prev_settle": 12545.0,
-     "change_abs": -30.0,
-     "change_pct": -0.24,
-     "open": 12490.0,
-     "high": 12555.0,
-     "low": 12430.0,
-     "volume": 4030,
-     "open_interest": 44026,
-     "settle": null
+     "close": 12320.0,
+     "prev_settle": 12500.0,
+     "change_abs": -180.0,
+     "change_pct": -1.44,
+     "open": 12515.0,
+     "high": 12540.0,
+     "low": 12315.0,
+     "volume": 5582,
+     "open_interest": 44348,
+     "settle": 12415.0
     },
     {
      "code": "LH2711",
      "name": "生猪2711",
-     "close": 12810.0,
-     "prev_settle": 12835.0,
-     "change_abs": -25.0,
-     "change_pct": -0.19,
-     "open": 12770.0,
-     "high": 12830.0,
-     "low": 12735.0,
-     "volume": 1432,
-     "open_interest": 14371,
-     "settle": null
+     "close": 12585.0,
+     "prev_settle": 12795.0,
+     "change_abs": -210.0,
+     "change_pct": -1.64,
+     "open": 12810.0,
+     "high": 12815.0,
+     "low": 12575.0,
+     "volume": 2258,
+     "open_interest": 15135,
+     "settle": 12685.0
     }
    ],
-   "total_oi": 592083,
-   "total_vol": 185687,
+   "total_oi": 623768,
+   "total_vol": 258770,
    "daily": [
-    [
-     "2026-09-15",
-     11680.0
-    ],
     [
      "2026-09-16",
      11670.0
@@ -910,6 +906,10 @@
     [
      "2026-12-15",
      8920.0
+    ],
+    [
+     "2026-12-16",
+     8805.0
     ]
    ],
    "cross_check": {
@@ -924,7 +924,7 @@
    "kind": "third_party",
    "publisher": "上海钢联 Mysteel",
    "freq": "日度（10:00–14:00 陆续发布）",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "value": 72.6,
    "prev": 72.6,
    "median_price": 7.06,
@@ -936,17 +936,17 @@
      "name": "江西",
      "price": null,
      "discount": null,
-     "date": "2026-12-15",
-     "title": "Mysteel：江西市场淘汰母猪挂牌价格稳",
-     "url": "https://ncp.mysteel.com/a/26121510/F39FD26D678CB5BE.html"
+     "date": "2026-12-16",
+     "title": "Mysteel：江西市场淘汰母猪挂牌价格持平",
+     "url": "https://ncp.mysteel.com/a/26121610/E5EC5F7AF7F2D9B4.html"
     },
     {
      "name": "湖北",
      "price": null,
      "discount": null,
-     "date": "2026-12-15",
-     "title": "Mysteel：湖北市场淘汰母猪最新价格不变",
-     "url": "https://ncp.mysteel.com/a/26121510/E7A8718DE6DAF96F.html"
+     "date": "2026-12-16",
+     "title": "Mysteel：湖北市场淘汰母猪最新价格稳中偏强",
+     "url": "https://ncp.mysteel.com/a/26121610/E8B96437FE692130.html"
     },
     {
      "name": "贵州",
@@ -968,6 +968,10 @@
    "series": [
     [
      "2026-12-15",
+     72.6
+    ],
+    [
+     "2026-12-16",
      72.6
     ]
    ]
@@ -1005,8 +1009,8 @@
        30.0
       ]
      ],
-     "url": "https://finance.eastmoney.com/a/202612083950162035.html",
-     "title": "生猪期货新低！养殖股下半年反弹 产能去化仍需时间"
+     "url": "https://finance.eastmoney.com/a/202612143954933710.html",
+     "title": "多项底部信号显现 生猪板块股价和肉价分化了"
     },
     {
      "id": "yongyi",
@@ -1059,9 +1063,9 @@
     }
    ],
    "article": {
-    "title": "生猪期货新低！养殖股下半年反弹 产能去化仍需时间",
-    "url": "https://finance.eastmoney.com/a/202612083950162035.html",
-    "date": "2026-12-08"
+    "title": "【财经分析】生猪价格持续磨底 2027年猪周期能否迎来拐点？",
+    "url": "https://finance.eastmoney.com/a/202612113953473470.html",
+    "date": "2026-12-11"
    }
   },
   "sow_inventory": {
@@ -1158,15 +1162,36 @@
   }
  },
  "news": {
-  "generated_at": "2026-12-16T07:00:50+08:00",
+  "generated_at": "2026-12-16T17:30:49+08:00",
   "date": "2026-12-16",
   "items": [
    {
-    "title": "粤海饲料：股东会审议通过《关于使用部分闲置自有资金进行现金管理的议案》等多项议案",
-    "date": "2026-12-15 20:24",
-    "url": "https://finance.eastmoney.com/a/202612153955990446.html",
+    "title": "东瑞股份：获得追加2026年度供港活大猪出口配额1760头",
+    "date": "2026-12-16 16:24",
+    "url": "https://finance.eastmoney.com/a/202612163956889218.html",
+    "tag": "东瑞股份",
+    "summary": "东瑞股份(001201)12月16日公告，公司近日收到广东省商务厅来函，追加公司2026年度供港活大猪配额1760头。截至目前，公司累计获得2026年度供港配额22.3万头。"
+   },
+   {
+    "title": "东瑞股份:关于获得追加2026年度供港活大猪出口配额的公告",
+    "date": "2026-12-16 16:09",
+    "url": "https://data.eastmoney.com/notices/detail/001201/AN202612161832782630.html",
+    "tag": "东瑞股份·公告",
+    "summary": ""
+   },
+   {
+    "title": "农业农村部畜牧处：逆周期产能调节成果显著，生猪价格波动明显收窄，月平均价差缩小到4.4元",
+    "date": "2026-12-16 12:46",
+    "url": "https://finance.eastmoney.com/a/202612163956771254.html",
     "tag": "行业",
-    "summary": "证券日报网讯12月15日，粤海饲料发布公告称，公司于2026年12月15日召开2026年第二次临时股东会，审议通过《关于使用部分闲置自有资金进行现金管理的议案》《关于以结构性存款等资产进行质押向银行申请开具银行承兑汇票的议案》《关于公司及子"
+    "summary": "12月16日，在成都举行的2026生猪发展大会上，农业农村部国家畜牧兽医局畜牧处处长关龙在演讲中表示，在产能调节下，我们从 2024 年的四季度开始，前期经历了一个 17 个月的超长盈利期，在盈利期实现了能繁母猪的产能调节，这是以前没有过的"
+   },
+   {
+    "title": "科大讯飞申请讯飞智牧等饲料种籽类商标",
+    "date": "2026-12-16 12:04",
+    "url": "https://finance.eastmoney.com/a/202612163956742045.html",
+    "tag": "行业",
+    "summary": "天眼查App显示，11月25日，科大讯飞股份有限公司申请注册“讯飞智牧”“讯飞牧瞳”“和光牧巡”等14件带“牧”字的商标，国际分类涉及饲料种籽、教育娱乐，目前均处于申请中。"
    },
    {
     "title": "益生股份：股东曹积生解押2822.60万股，占总股本1.97%",
@@ -1330,41 +1355,6 @@
     "summary": "2026年前三季度，华统股份实现收入53.41亿元，归母净利润-4.68亿元。"
    },
    {
-    "title": "大北农:关于2027年度日常关联交易预计的公告",
-    "date": "2026-12-14 17:21",
-    "url": "https://data.eastmoney.com/notices/detail/002385/AN202612141832698075.html",
-    "tag": "大北农·公告",
-    "summary": ""
-   },
-   {
-    "title": "大北农:第七届董事会第五次(临时)会议决议公告",
-    "date": "2026-12-14 17:21",
-    "url": "https://data.eastmoney.com/notices/detail/002385/AN202612141832698080.html",
-    "tag": "大北农·公告",
-    "summary": ""
-   },
-   {
-    "title": "华统股份:2026年11月畜禽销售情况简报",
-    "date": "2026-12-14 17:21",
-    "url": "https://data.eastmoney.com/notices/detail/002840/AN202612141832698071.html",
-    "tag": "华统股份·公告",
-    "summary": ""
-   },
-   {
-    "title": "大北农:关于召开2026年第六次临时股东会的通知",
-    "date": "2026-12-14 17:19",
-    "url": "https://data.eastmoney.com/notices/detail/002385/AN202612141832697857.html",
-    "tag": "大北农·公告",
-    "summary": ""
-   },
-   {
-    "title": "12月上旬生猪价格环比跌3%！产能去化持续，养殖ETF汇添富(159172)指数涨超1%冲击三连阳",
-    "date": "2026-12-14 14:07",
-    "url": "https://stock.eastmoney.com/a/202612143954621771.html",
-    "tag": "行业",
-    "summary": "消息面上，国家统计局发布数据显示，据对全国流通领域9大类50种重要生产资料市场价格的监测显示，2026年12月上旬与11月下旬相比，19种产品价格上涨，24种下降，7种持平。生猪(外三元)本期价格为9.7元/千克，比上期价格跌0.3元/千克"
-   },
-   {
     "title": "牧原股份总裁高曈：专注主业，做好创新，为农业现代化持续贡献力量",
     "date": "2026-12-14 10:09",
     "url": "https://finance.eastmoney.com/a/202612143954526465.html",
@@ -1379,39 +1369,11 @@
     "summary": "人民财讯12月14日电，猪肉概念震荡走强，东瑞股份涨停，唐人神、华统股份、天邦食品、巨星农牧跟涨。"
    },
    {
-    "title": "国家统计局：生猪（外三元）本期价格为9.7元/千克",
-    "date": "2026-12-14 09:41",
-    "url": "https://futures.eastmoney.com/a/202612143954488717.html",
-    "tag": "行业",
-    "summary": "国家统计局发布数据显示，据对全国流通领域9大类50种重要生产资料市场价格的监测显示，2026年12月上旬与11月下旬相比，19种产品价格上涨，24种下降，7种持平。生猪（外三元）本期价格为9.7元/千克，比上期价格跌0.3元/千克。"
-   },
-   {
     "title": "猪肉产业概念持续走强，东瑞股份涨停",
     "date": "2026-12-14 09:40",
     "url": "https://finance.eastmoney.com/a/202612143954493531.html",
     "tag": "东瑞股份",
     "summary": "猪肉产业概念持续走强，东瑞股份涨停，天邦食品、唐人神、华统股份、京基智农、巨星农牧、邦基科技等跟涨。"
-   },
-   {
-    "title": "国家统计局：12月上旬生猪（外三元）价格环比下降3%",
-    "date": "2026-12-14 09:39",
-    "url": "https://finance.eastmoney.com/a/202612143954494486.html",
-    "tag": "行业",
-    "summary": "其中，生猪（外三元）价格为9.7元/千克，环比下降3%。"
-   },
-   {
-    "title": "国家统计局：12月上旬生猪价格环比降3%",
-    "date": "2026-12-14 09:39",
-    "url": "https://finance.eastmoney.com/a/202612143954551157.html",
-    "tag": "行业",
-    "summary": "中新经纬12月14日电 国家统计局网站14日发布2026年12月上旬流通领域重要生产资料市场价格变动情况。其中显示，生猪(外三元)本期价格9.7元/千克，环比下跌3.0%。"
-   },
-   {
-    "title": "国家统计局：12月上旬生猪（外三元）价格环比下降3.0%",
-    "date": "2026-12-14 09:38",
-    "url": "https://finance.eastmoney.com/a/202612143954488462.html",
-    "tag": "行业",
-    "summary": "国家统计局对全国流通领域9大类50种重要生产资料市场价格的监测显示，2026年12月上旬与11月下旬相比，19种产品价格上涨，24种下降，7种持平。其中，生猪（外三元）价格为9.7元/千克，环比下降3.0%。"
    },
    {
     "title": "主动ETF减持京沪高铁、温氏股份、赛轮轮胎",
@@ -1429,46 +1391,46 @@
    }
   ],
   "counts": {
-   "total": 38,
-   "industry": 7,
-   "company": 31
+   "total": 32,
+   "industry": 3,
+   "company": 29
   }
  },
  "health": {
   "hog_spot": {
    "status": "ok",
    "series_points": 367,
-   "checked_at": "2026-12-16T07:00:53+08:00"
+   "checked_at": "2026-12-16T17:30:54+08:00"
   },
   "dce_futures": {
    "status": "ok",
    "contracts": 6,
    "conflicts": 0,
-   "checked_at": "2026-12-16T07:00:53+08:00"
+   "checked_at": "2026-12-16T17:30:54+08:00"
   },
   "cull_sow_ratio": {
    "status": "ok",
    "articles": 7,
-   "fresh": 2,
+   "fresh": 0,
    "regions": 4,
-   "checked_at": "2026-12-16T07:00:53+08:00"
+   "checked_at": "2026-12-16T17:30:54+08:00"
   },
   "frozen_inventory": {
    "status": "ok",
    "publishers": 4,
-   "new_records": 4,
-   "checked_at": "2026-12-16T07:00:53+08:00"
+   "new_records": 3,
+   "checked_at": "2026-12-16T17:30:54+08:00"
   },
   "sow_inventory": {
    "status": "ok",
-   "checked_at": "2026-12-16T07:00:50+08:00",
-   "note": "官方季度数据（种子）"
+   "checked_at": "2026-12-16T17:30:49+08:00",
+   "note": "季度发布，沿用上一期"
   },
   "news": {
    "status": "ok",
-   "checked_at": "2026-12-16T07:00:53+08:00",
-   "items": 38
+   "checked_at": "2026-12-16T17:30:54+08:00",
+   "items": 32
   }
  },
- "version": "202612160700"
+ "version": "202612161730"
 }
