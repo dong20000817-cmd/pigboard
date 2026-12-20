@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-20T17:30:24+08:00",
+ "generated_at": "2026-12-21T07:00:23+08:00",
  "job": "all",
  "modules": {
   "hog_spot": {
@@ -10,42 +10,38 @@
    "kind": "market",
    "publisher": "中国养猪网（玄田数据）",
    "freq": "日度",
-   "stat_date": "2026-12-20",
-   "value": 9.69,
-   "prev": 9.77,
-   "chg": -0.08,
-   "pct": -0.82,
-   "yoy": -16.68,
-   "mom": 3.53,
-   "pig_feed_ratio": 4.24,
+   "stat_date": "2026-12-21",
+   "value": 9.62,
+   "prev": 9.69,
+   "chg": -0.07,
+   "pct": -0.72,
+   "yoy": -16.2,
+   "mom": 2.67,
+   "pig_feed_ratio": 4.2,
    "extras": {
     "内三元": {
-     "value": 10.0,
-     "change": -0.02
+     "value": 9.94,
+     "change": -0.06
     },
     "土杂猪": {
-     "value": 9.65,
-     "change": -0.02
+     "value": 9.57,
+     "change": -0.08
     },
     "玉米": {
-     "value": 2288.0,
-     "change": 1.0,
-     "unit": "元/吨"
-    },
-    "豆粕": {
-     "value": 3000.0,
+     "value": 2291.0,
      "change": 3.0,
      "unit": "元/吨"
     },
+    "豆粕": {
+     "value": 3001.0,
+     "change": 1.0,
+     "unit": "元/吨"
+    },
     "猪粮比": {
-     "value": "4.24"
+     "value": "4.20"
     }
    },
    "series": [
-    [
-     "2026-08-23",
-     11.15
-    ],
     [
      "2026-08-24",
      11.17
@@ -521,18 +517,22 @@
     [
      "2026-12-20",
      9.69
+    ],
+    [
+     "2026-12-21",
+     9.62
     ]
    ],
    "windows": {
     "7": {
      "window": 7,
      "available": true,
-     "start_date": "2026-12-13",
-     "start_value": 9.62,
-     "end_date": "2026-12-20",
-     "end_value": 9.69,
-     "change_abs": 0.07,
-     "change_pct": 0.73,
+     "start_date": "2026-12-14",
+     "start_value": 9.87,
+     "end_date": "2026-12-21",
+     "end_value": 9.62,
+     "change_abs": -0.25,
+     "change_pct": -2.53,
      "high": 9.89,
      "low": 9.62,
      "points": 8
@@ -540,12 +540,12 @@
     "30": {
      "window": 30,
      "available": true,
-     "start_date": "2026-11-20",
-     "start_value": 9.36,
-     "end_date": "2026-12-20",
-     "end_value": 9.69,
-     "change_abs": 0.33,
-     "change_pct": 3.53,
+     "start_date": "2026-11-21",
+     "start_value": 9.37,
+     "end_date": "2026-12-21",
+     "end_value": 9.62,
+     "change_abs": 0.25,
+     "change_pct": 2.67,
      "high": 10.06,
      "low": 9.33,
      "points": 31
@@ -553,13 +553,13 @@
     "90": {
      "window": 90,
      "available": true,
-     "start_date": "2026-09-21",
-     "start_value": 10.7,
-     "end_date": "2026-12-20",
-     "end_value": 9.69,
-     "change_abs": -1.01,
-     "change_pct": -9.44,
-     "high": 10.7,
+     "start_date": "2026-09-22",
+     "start_value": 10.65,
+     "end_date": "2026-12-21",
+     "end_value": 9.62,
+     "change_abs": -1.03,
+     "change_pct": -9.67,
+     "high": 10.65,
      "low": 8.63,
      "points": 91
     }
@@ -1079,8 +1079,8 @@
   }
  },
  "news": {
-  "generated_at": "2026-12-20T17:30:21+08:00",
-  "date": "2026-12-20",
+  "generated_at": "2026-12-21T07:00:20+08:00",
+  "date": "2026-12-21",
   "items": [
    {
     "title": "价格创新低 持仓创新高 生猪怎么走？",
@@ -1172,43 +1172,29 @@
     "url": "https://finance.eastmoney.com/a/202612183958869050.html",
     "tag": "京基智农",
     "summary": "京基智农在公告中表示，公司与京基集团在资产、业务、财务等方面保持独立，该事项不会让公司担责，不会对公司日常生产经营产生影响。 京基智农表示，目前公司生产经营情况正常，各项业务按既定计划推进。"
-   },
-   {
-    "title": "金新农：王宏喜取得独立董事资格证书",
-    "date": "2026-12-17 20:12",
-    "url": "https://finance.eastmoney.com/a/202612173958135049.html",
-    "tag": "金新农",
-    "summary": "21财经12月17日电，金新农公告，2026年10月30日，公司召开2026年第二次临时股东会，审议通过《关于换届选举独立董事的议案》，选举王宏喜先生为公司第七届董事会独立董事，任期自股东会审议通过之日起至第七届董事会任期届满之日止。"
-   },
-   {
-    "title": "温氏股份发生大宗交易 成交折价率14.79%",
-    "date": "2026-12-17 17:43",
-    "url": "https://finance.eastmoney.com/a/202612173958010310.html",
-    "tag": "温氏股份",
-    "summary": "证券时报·数据宝统计显示，温氏股份今日收盘价为16.97元，下跌0.24%，日换手率为0.45%，成交额为4.60亿元，全天主力资金净流出869.58万元，近5日该股累计下跌2.58%，近5日资金合计净流出2.48亿元。"
    }
   ],
   "counts": {
-   "total": 15,
+   "total": 13,
    "industry": 1,
-   "company": 14
+   "company": 12
   }
  },
  "health": {
   "hog_spot": {
    "status": "ok",
    "series_points": 367,
-   "checked_at": "2026-12-20T17:30:24+08:00"
+   "checked_at": "2026-12-21T07:00:23+08:00"
   },
   "dce_futures": {
    "status": "ok",
    "contracts": 6,
    "conflicts": 0,
-   "checked_at": "2026-12-20T17:30:24+08:00"
+   "checked_at": "2026-12-21T07:00:23+08:00"
   },
   "cull_sow_ratio": {
    "status": "stale",
-   "checked_at": "2026-12-20T17:30:14+08:00",
+   "checked_at": "2026-12-21T07:00:15+08:00",
    "source": "Mysteel 猪业快讯",
    "error": "RuntimeError: 无可用淘汰母猪价格",
    "last_value_date": null
@@ -1217,18 +1203,18 @@
    "status": "ok",
    "publishers": 3,
    "new_records": 0,
-   "checked_at": "2026-12-20T17:30:24+08:00"
+   "checked_at": "2026-12-21T07:00:23+08:00"
   },
   "sow_inventory": {
    "status": "ok",
-   "checked_at": "2026-12-20T17:30:21+08:00",
+   "checked_at": "2026-12-21T07:00:20+08:00",
    "note": "季度发布，沿用上一期"
   },
   "news": {
    "status": "ok",
-   "checked_at": "2026-12-20T17:30:24+08:00",
-   "items": 15
+   "checked_at": "2026-12-21T07:00:23+08:00",
+   "items": 13
   }
  },
- "version": "202612201730"
+ "version": "202612210700"
 }
