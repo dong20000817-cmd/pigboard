@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-23T17:30:24+08:00",
+ "generated_at": "2026-12-24T07:00:57+08:00",
  "job": "all",
  "modules": {
   "hog_spot": {
@@ -10,42 +10,38 @@
    "kind": "market",
    "publisher": "中国养猪网（玄田数据）",
    "freq": "日度",
-   "stat_date": "2026-12-23",
-   "value": 9.75,
-   "prev": 9.58,
-   "chg": 0.17,
-   "pct": 1.77,
-   "yoy": -15.14,
-   "mom": 1.99,
-   "pig_feed_ratio": 4.25,
+   "stat_date": "2026-12-24",
+   "value": 9.91,
+   "prev": 9.75,
+   "chg": 0.16,
+   "pct": 1.64,
+   "yoy": -13.98,
+   "mom": 1.95,
+   "pig_feed_ratio": 4.35,
    "extras": {
     "内三元": {
-     "value": 9.88,
-     "change": 0.02
+     "value": 9.93,
+     "change": 0.05
     },
     "土杂猪": {
-     "value": 9.49,
-     "change": -0.01
+     "value": 9.55,
+     "change": 0.06
     },
     "玉米": {
-     "value": 2294.0,
-     "change": -6.0,
+     "value": 2280.0,
+     "change": -14.0,
      "unit": "元/吨"
     },
     "豆粕": {
-     "value": 2981.0,
-     "change": -8.0,
+     "value": 2995.0,
+     "change": 14.0,
      "unit": "元/吨"
     },
     "猪粮比": {
-     "value": "4.25"
+     "value": "4.35"
     }
    },
    "series": [
-    [
-     "2026-08-26",
-     11.04
-    ],
     [
      "2026-08-27",
      10.91
@@ -521,31 +517,35 @@
     [
      "2026-12-23",
      9.75
+    ],
+    [
+     "2026-12-24",
+     9.91
     ]
    ],
    "windows": {
     "7": {
      "window": 7,
      "available": true,
-     "start_date": "2026-12-16",
-     "start_value": 9.73,
-     "end_date": "2026-12-23",
-     "end_value": 9.75,
-     "change_abs": 0.02,
-     "change_pct": 0.21,
-     "high": 9.82,
+     "start_date": "2026-12-17",
+     "start_value": 9.74,
+     "end_date": "2026-12-24",
+     "end_value": 9.91,
+     "change_abs": 0.17,
+     "change_pct": 1.75,
+     "high": 9.91,
      "low": 9.58,
      "points": 8
     },
     "30": {
      "window": 30,
      "available": true,
-     "start_date": "2026-11-23",
-     "start_value": 9.56,
-     "end_date": "2026-12-23",
-     "end_value": 9.75,
+     "start_date": "2026-11-24",
+     "start_value": 9.72,
+     "end_date": "2026-12-24",
+     "end_value": 9.91,
      "change_abs": 0.19,
-     "change_pct": 1.99,
+     "change_pct": 1.95,
      "high": 10.06,
      "low": 9.33,
      "points": 31
@@ -553,13 +553,13 @@
     "90": {
      "window": 90,
      "available": true,
-     "start_date": "2026-09-24",
-     "start_value": 10.58,
-     "end_date": "2026-12-23",
-     "end_value": 9.75,
-     "change_abs": -0.83,
-     "change_pct": -7.84,
-     "high": 10.58,
+     "start_date": "2026-09-25",
+     "start_value": 10.44,
+     "end_date": "2026-12-24",
+     "end_value": 9.91,
+     "change_abs": -0.53,
+     "change_pct": -5.08,
+     "high": 10.44,
      "low": 8.63,
      "points": 91
     }
@@ -573,7 +573,7 @@
    "kind": "market",
    "publisher": "大连商品交易所（东财 + 新浪双源）",
    "freq": "交易日；盘中浏览器直连",
-   "trade_date": "2026-12-23",
+   "trade_date": null,
    "main": "LH2703",
    "price": 8710.0,
    "prev": 8780.0,
@@ -595,7 +595,7 @@
      "low": 8910.0,
      "volume": 19782,
      "open_interest": 24492,
-     "settle": 9010.0
+     "settle": null
     },
     {
      "code": "LH2703",
@@ -609,7 +609,7 @@
      "low": 8710.0,
      "volume": 270107,
      "open_interest": 351762,
-     "settle": 8825.0
+     "settle": null
     },
     {
      "code": "LH2705",
@@ -623,7 +623,7 @@
      "low": 9685.0,
      "volume": 63255,
      "open_interest": 107888,
-     "settle": 9810.0
+     "settle": null
     },
     {
      "code": "LH2707",
@@ -637,7 +637,7 @@
      "low": 10990.0,
      "volume": 18867,
      "open_interest": 57029,
-     "settle": 11120.0
+     "settle": null
     },
     {
      "code": "LH2709",
@@ -651,7 +651,7 @@
      "low": 12100.0,
      "volume": 11968,
      "open_interest": 48521,
-     "settle": 12210.0
+     "settle": null
     },
     {
      "code": "LH2711",
@@ -665,7 +665,7 @@
      "low": 12415.0,
      "volume": 6646,
      "open_interest": 22907,
-     "settle": 12500.0
+     "settle": null
     }
    ],
    "total_oi": 612599,
@@ -1098,9 +1098,72 @@
   }
  },
  "news": {
-  "generated_at": "2026-12-23T17:30:21+08:00",
-  "date": "2026-12-23",
+  "generated_at": "2026-12-24T07:00:54+08:00",
+  "date": "2026-12-24",
   "items": [
+   {
+    "title": "金新农：控股股东解除质押5700万股",
+    "date": "2026-12-23 21:13",
+    "url": "https://finance.eastmoney.com/a/202612233962563678.html",
+    "tag": "金新农",
+    "summary": "证券日报网讯12月23日，金新农发布公告称，公司于2026年12月23日收到公司控股股东广州金农产业投资合伙企业（有限合伙）出具的《关于股份解除质押的告知函》，获悉其持有本公司的股份已全部解除了质押，本次解除质押5700万股，占其所持股份的"
+   },
+   {
+    "title": "牧原股份：股东会审议通过《关于公司及控股子公司向银行等金融机构申请授信额度的议案》等议案",
+    "date": "2026-12-23 20:15",
+    "url": "https://finance.eastmoney.com/a/202612233962502447.html",
+    "tag": "牧原股份",
+    "summary": "证券日报网讯12月23日，牧原股份发布公告称，公司于2026年12月23日召开2026年第三次临时股东会，审议通过《关于公司及控股子公司向银行等金融机构申请授信额度的议案》《关于公司及控股子公司担保额度预计的议案》《关于公司为子公司原料采购"
+   },
+   {
+    "title": "金新农:关于公司及控股子公司担保进展的公告",
+    "date": "2026-12-23 19:42",
+    "url": "https://data.eastmoney.com/notices/detail/002548/AN202612231833051385.html",
+    "tag": "金新农·公告",
+    "summary": ""
+   },
+   {
+    "title": "金新农:关于控股股东股份解除质押的公告",
+    "date": "2026-12-23 19:40",
+    "url": "https://data.eastmoney.com/notices/detail/002548/AN202612231833051338.html",
+    "tag": "金新农·公告",
+    "summary": ""
+   },
+   {
+    "title": "牧原股份:北京市康达律师事务所关于牧原食品集团股份有限公司2026年第三次临时股东会的法律意见书",
+    "date": "2026-12-23 19:14",
+    "url": "https://data.eastmoney.com/notices/detail/002714/AN202612231833050787.html",
+    "tag": "牧原股份·公告",
+    "summary": ""
+   },
+   {
+    "title": "牧原股份:2026年第三次临时股东会决议公告",
+    "date": "2026-12-23 19:12",
+    "url": "https://data.eastmoney.com/notices/detail/002714/AN202612231833050769.html",
+    "tag": "牧原股份·公告",
+    "summary": ""
+   },
+   {
+    "title": "东瑞股份：获追加2026年度供港活大猪出口配额1244头",
+    "date": "2026-12-23 19:05",
+    "url": "https://finance.eastmoney.com/a/202612233962424761.html",
+    "tag": "东瑞股份",
+    "summary": "中证智能财讯 东瑞股份（001201）12月23日晚间公告，公司近日收到广东省商务厅来函《广东省商务厅关于追加东瑞食品集团股份有限公司2026年度供港活大猪出口配额的函》，根据《广东省商务厅关于下达2026年度供港澳活畜禽配额的通知》确定的"
+   },
+   {
+    "title": "东瑞股份:关于获得追加2026年度供港活大猪出口配额的公告",
+    "date": "2026-12-23 18:11",
+    "url": "https://data.eastmoney.com/notices/detail/001201/AN202612231833048724.html",
+    "tag": "东瑞股份·公告",
+    "summary": ""
+   },
+   {
+    "title": "温氏股份发生大宗交易 成交折价率21.20%",
+    "date": "2026-12-23 17:31",
+    "url": "https://finance.eastmoney.com/a/202612233962386763.html",
+    "tag": "温氏股份",
+    "summary": "温氏股份12月23日大宗交易平台出现一笔成交，成交量15.00万股，成交金额204.60万元，大宗交易成交价为13.64元，相对今日收盘价折价21.20%。"
+   },
    {
     "title": "大宗交易：温氏股份成交204.60万元，折价21.20%（12-23）",
     "date": "2026-12-23 16:31",
@@ -1228,48 +1291,34 @@
     "summary": "12月21日，第一财经旗下“壹评级”发布海大集团首次评级。海大集团在护城河方面表现突出，“壹评级”给予4.5星评级。“壹评级”动态估值模型和DDM估值模型显示海大集团当下市值基本合理。 海大集团是一家以饲料为核心，延伸布局种苗、动保、养殖业"
    },
    {
-    "title": "海大集团:投资者关系活动记录表",
-    "date": "2026-12-21 18:46",
-    "url": "https://data.eastmoney.com/notices/detail/002311/AN202612211832953478.html",
-    "tag": "海大集团·公告",
-    "summary": ""
-   },
-   {
     "title": "温氏股份：预计2027年养鸡业务销售量增长5%左右",
     "date": "2026-12-21 12:06",
     "url": "https://finance.eastmoney.com/a/202612213960110524.html",
     "tag": "温氏股份",
     "summary": "就“公司养鸡业务2026年经营情况及2027年销量如何”的问题，温氏股份近日在路演活动中表示，得益于较好的生产成绩，公司2026年养鸡业务预计可实现合理盈利，对养猪板块的亏损起到有效对冲。"
-   },
-   {
-    "title": "温氏股份：已与合作银行签署借款协议确保可转债到期前资金到位",
-    "date": "2026-12-21 11:46",
-    "url": "https://bond.eastmoney.com/a/202612213960108111.html",
-    "tag": "温氏股份",
-    "summary": "21财经12月21日电，温氏股份在投资者关系活动中表示，温氏转债将于2027年3月到期，目前公司已采取两手准备。一是积极推动可转债转股，若全部转股，公司资产负债率将大幅下降至50%左右，有效缓解公司负债压力。"
    }
   ],
   "counts": {
-   "total": 21,
+   "total": 28,
    "industry": 2,
-   "company": 19
+   "company": 26
   }
  },
  "health": {
   "hog_spot": {
    "status": "ok",
    "series_points": 367,
-   "checked_at": "2026-12-23T17:30:24+08:00"
+   "checked_at": "2026-12-24T07:00:57+08:00"
   },
   "dce_futures": {
    "status": "ok",
    "contracts": 6,
    "conflicts": 0,
-   "checked_at": "2026-12-23T17:30:24+08:00"
+   "checked_at": "2026-12-24T07:00:57+08:00"
   },
   "cull_sow_ratio": {
    "status": "stale",
-   "checked_at": "2026-12-23T17:30:15+08:00",
+   "checked_at": "2026-12-24T07:00:51+08:00",
    "source": "Mysteel 猪业快讯",
    "error": "RuntimeError: 无可用淘汰母猪价格",
    "last_value_date": null
@@ -1278,18 +1327,18 @@
    "status": "ok",
    "publishers": 4,
    "new_records": 1,
-   "checked_at": "2026-12-23T17:30:24+08:00"
+   "checked_at": "2026-12-24T07:00:57+08:00"
   },
   "sow_inventory": {
    "status": "ok",
-   "checked_at": "2026-12-23T17:30:21+08:00",
-   "note": "季度发布，沿用上一期"
+   "checked_at": "2026-12-24T07:00:54+08:00",
+   "note": "官方季度数据（种子）"
   },
   "news": {
    "status": "ok",
-   "checked_at": "2026-12-23T17:30:24+08:00",
-   "items": 21
+   "checked_at": "2026-12-24T07:00:57+08:00",
+   "items": 28
   }
  },
- "version": "202612231730"
+ "version": "202612240700"
 }
