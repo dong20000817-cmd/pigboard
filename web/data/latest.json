@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-26T17:30:27+08:00",
+ "generated_at": "2026-12-27T07:00:24+08:00",
  "job": "all",
  "modules": {
   "hog_spot": {
@@ -10,42 +10,38 @@
    "kind": "market",
    "publisher": "中国养猪网（玄田数据）",
    "freq": "日度",
-   "stat_date": "2026-12-26",
-   "value": 9.79,
-   "prev": 9.95,
-   "chg": -0.16,
-   "pct": -1.61,
-   "yoy": -15.53,
-   "mom": -2.68,
-   "pig_feed_ratio": 4.28,
+   "stat_date": "2026-12-27",
+   "value": 9.68,
+   "prev": 9.79,
+   "chg": -0.11,
+   "pct": -1.12,
+   "yoy": -16.98,
+   "mom": -3.2,
+   "pig_feed_ratio": 4.22,
    "extras": {
     "内三元": {
-     "value": 9.94,
-     "change": -0.04
+     "value": 9.88,
+     "change": -0.06
     },
     "土杂猪": {
      "value": 9.49,
-     "change": -0.09
+     "change": 0.0
     },
     "玉米": {
-     "value": 2288.0,
-     "change": -2.0,
+     "value": 2294.0,
+     "change": 6.0,
      "unit": "元/吨"
     },
     "豆粕": {
-     "value": 2976.0,
-     "change": -10.0,
+     "value": 3000.0,
+     "change": 24.0,
      "unit": "元/吨"
     },
     "猪粮比": {
-     "value": "4.28"
+     "value": "4.22"
     }
    },
    "series": [
-    [
-     "2026-08-29",
-     10.65
-    ],
     [
      "2026-08-30",
      10.74
@@ -521,18 +517,22 @@
     [
      "2026-12-26",
      9.79
+    ],
+    [
+     "2026-12-27",
+     9.68
     ]
    ],
    "windows": {
     "7": {
      "window": 7,
      "available": true,
-     "start_date": "2026-12-19",
-     "start_value": 9.77,
-     "end_date": "2026-12-26",
-     "end_value": 9.79,
-     "change_abs": 0.02,
-     "change_pct": 0.2,
+     "start_date": "2026-12-20",
+     "start_value": 9.69,
+     "end_date": "2026-12-27",
+     "end_value": 9.68,
+     "change_abs": -0.01,
+     "change_pct": -0.1,
      "high": 9.95,
      "low": 9.58,
      "points": 8
@@ -540,26 +540,26 @@
     "30": {
      "window": 30,
      "available": true,
-     "start_date": "2026-11-26",
-     "start_value": 10.06,
-     "end_date": "2026-12-26",
-     "end_value": 9.79,
-     "change_abs": -0.27,
-     "change_pct": -2.68,
-     "high": 10.06,
+     "start_date": "2026-11-27",
+     "start_value": 10.0,
+     "end_date": "2026-12-27",
+     "end_value": 9.68,
+     "change_abs": -0.32,
+     "change_pct": -3.2,
+     "high": 10.0,
      "low": 9.33,
      "points": 31
     },
     "90": {
      "window": 90,
      "available": true,
-     "start_date": "2026-09-27",
-     "start_value": 10.37,
-     "end_date": "2026-12-26",
-     "end_value": 9.79,
-     "change_abs": -0.58,
-     "change_pct": -5.59,
-     "high": 10.37,
+     "start_date": "2026-09-28",
+     "start_value": 10.32,
+     "end_date": "2026-12-27",
+     "end_value": 9.68,
+     "change_abs": -0.64,
+     "change_pct": -6.2,
+     "high": 10.34,
      "low": 8.63,
      "points": 91
     }
@@ -925,10 +925,10 @@
    "publisher": "上海钢联 Mysteel",
    "freq": "日度（10:00–14:00 陆续发布）",
    "date": "2026-12-25",
-   "value": 75.9,
-   "prev": 75.9,
+   "value": 76.8,
+   "prev": 76.8,
    "median_price": 7.43,
-   "spot_used": 9.79,
+   "spot_used": 9.68,
    "discount_ref": 68.5,
    "source_kind": "national_ratio",
    "regions": [
@@ -968,7 +968,7 @@
    "series": [
     [
      "2026-12-25",
-     75.9
+     76.8
     ]
    ]
   },
@@ -1150,16 +1150,9 @@
   }
  },
  "news": {
-  "generated_at": "2026-12-26T17:30:24+08:00",
-  "date": "2026-12-26",
+  "generated_at": "2026-12-27T07:00:21+08:00",
+  "date": "2026-12-27",
   "items": [
-   {
-    "title": "【本周猪价先跌后涨，逼近10元/公斤】本周国内生猪价格呈先降后涨走势。据中国养猪网的数据，12月25日，生猪（外三元）价格为9.95元/公斤，与上周五（12月18日）的9.82元/公斤相比，上涨1.3%。从一周均价来看，本周生猪均价为9.7",
-    "date": "2026-12-26 14:26",
-    "url": "https://finance.sina.com.cn/7x24/",
-    "tag": "快讯",
-    "summary": ""
-   },
    {
     "title": "京基智农为孙公司银行贷款提供担保 不涉及新增借款",
     "date": "2026-12-25 21:40",
@@ -1285,77 +1278,49 @@
     "url": "https://finance.eastmoney.com/a/202612243963173286.html",
     "tag": "大北农",
     "summary": "企查查股权穿透显示，该公司由大北农全资持股。"
-   },
-   {
-    "title": "金新农：控股股东解除质押5700万股",
-    "date": "2026-12-23 21:13",
-    "url": "https://finance.eastmoney.com/a/202612233962563678.html",
-    "tag": "金新农",
-    "summary": "证券日报网讯12月23日，金新农发布公告称，公司于2026年12月23日收到公司控股股东广州金农产业投资合伙企业（有限合伙）出具的《关于股份解除质押的告知函》，获悉其持有本公司的股份已全部解除了质押，本次解除质押5700万股，占其所持股份的"
-   },
-   {
-    "title": "牧原股份：股东会审议通过《关于公司及控股子公司向银行等金融机构申请授信额度的议案》等议案",
-    "date": "2026-12-23 20:15",
-    "url": "https://finance.eastmoney.com/a/202612233962502447.html",
-    "tag": "牧原股份",
-    "summary": "证券日报网讯12月23日，牧原股份发布公告称，公司于2026年12月23日召开2026年第三次临时股东会，审议通过《关于公司及控股子公司向银行等金融机构申请授信额度的议案》《关于公司及控股子公司担保额度预计的议案》《关于公司为子公司原料采购"
-   },
-   {
-    "title": "东瑞股份：获追加2026年度供港活大猪出口配额1244头",
-    "date": "2026-12-23 19:05",
-    "url": "https://finance.eastmoney.com/a/202612233962424761.html",
-    "tag": "东瑞股份",
-    "summary": "中证智能财讯 东瑞股份（001201）12月23日晚间公告，公司近日收到广东省商务厅来函《广东省商务厅关于追加东瑞食品集团股份有限公司2026年度供港活大猪出口配额的函》，根据《广东省商务厅关于下达2026年度供港澳活畜禽配额的通知》确定的"
-   },
-   {
-    "title": "温氏股份发生大宗交易 成交折价率21.20%",
-    "date": "2026-12-23 17:31",
-    "url": "https://finance.eastmoney.com/a/202612233962386763.html",
-    "tag": "温氏股份",
-    "summary": "温氏股份12月23日大宗交易平台出现一笔成交，成交量15.00万股，成交金额204.60万元，大宗交易成交价为13.64元，相对今日收盘价折价21.20%。"
    }
   ],
   "counts": {
-   "total": 23,
+   "total": 18,
    "industry": 1,
-   "company": 21
+   "company": 17
   }
  },
  "health": {
   "hog_spot": {
    "status": "ok",
    "series_points": 367,
-   "checked_at": "2026-12-26T17:30:27+08:00"
+   "checked_at": "2026-12-27T07:00:24+08:00"
   },
   "dce_futures": {
    "status": "ok",
    "contracts": 6,
    "conflicts": 0,
-   "checked_at": "2026-12-26T17:30:27+08:00"
+   "checked_at": "2026-12-27T07:00:24+08:00"
   },
   "cull_sow_ratio": {
    "status": "ok",
    "articles": 8,
    "fresh": 0,
    "regions": 4,
-   "checked_at": "2026-12-26T17:30:27+08:00"
+   "checked_at": "2026-12-27T07:00:24+08:00"
   },
   "frozen_inventory": {
    "status": "ok",
    "publishers": 4,
    "new_records": 1,
-   "checked_at": "2026-12-26T17:30:27+08:00"
+   "checked_at": "2026-12-27T07:00:24+08:00"
   },
   "sow_inventory": {
    "status": "ok",
-   "checked_at": "2026-12-26T17:30:24+08:00",
+   "checked_at": "2026-12-27T07:00:21+08:00",
    "note": "季度发布，沿用上一期"
   },
   "news": {
    "status": "ok",
-   "checked_at": "2026-12-26T17:30:27+08:00",
-   "items": 23
+   "checked_at": "2026-12-27T07:00:24+08:00",
+   "items": 18
   }
  },
- "version": "202612261730"
+ "version": "202612270700"
 }
