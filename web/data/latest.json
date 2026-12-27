@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-27T07:00:24+08:00",
+ "generated_at": "2026-12-27T17:30:22+08:00",
  "job": "all",
  "modules": {
   "hog_spot": {
@@ -1150,7 +1150,7 @@
   }
  },
  "news": {
-  "generated_at": "2026-12-27T07:00:21+08:00",
+  "generated_at": "2026-12-27T17:30:19+08:00",
   "date": "2026-12-27",
   "items": [
    {
@@ -1257,70 +1257,49 @@
     "url": "https://stock.eastmoney.com/a/202612253964361359.html",
     "tag": "温氏股份",
     "summary": "2026年12月25日，温氏股份发生1笔大宗交易，共成交69.20万股，成交金额1006.86万元。 该笔大宗交易成交均价14.55元，较该股当日收盘价17.22元折价15.51%。 其中，机构席位买入69.20万股，成交额1006.86万"
-   },
-   {
-    "title": "温氏股份:投资者活动关系记录表",
-    "date": "2026-12-25 13:57",
-    "url": "https://data.eastmoney.com/notices/detail/300498/AN202612211832938644.html",
-    "tag": "温氏股份·公告",
-    "summary": ""
-   },
-   {
-    "title": "中金：2027年农业投资机会或主要来自供给侧 包括生猪产能出清、种业科技创新",
-    "date": "2026-12-25 07:47",
-    "url": "https://finance.eastmoney.com/a/202612253963835620.html",
-    "tag": "行业",
-    "summary": "摘要 周期：政策去产能叠加市场去产能，生猪供给或得以实质出清。1）生猪：26年因效率提升、体重增加和实质产能出清有限等原因，形成高供应和低猪价，年初至今头均亏损252元，累计亏损时长及深度创下历史极值。"
-   },
-   {
-    "title": "大北农成立乳业公司，含母婴用品制造业务",
-    "date": "2026-12-24 09:52",
-    "url": "https://finance.eastmoney.com/a/202612243963173286.html",
-    "tag": "大北农",
-    "summary": "企查查股权穿透显示，该公司由大北农全资持股。"
    }
   ],
   "counts": {
-   "total": 18,
-   "industry": 1,
-   "company": 17
+   "total": 15,
+   "industry": 0,
+   "company": 15
   }
  },
  "health": {
   "hog_spot": {
    "status": "ok",
    "series_points": 367,
-   "checked_at": "2026-12-27T07:00:24+08:00"
+   "checked_at": "2026-12-27T17:30:22+08:00"
   },
   "dce_futures": {
    "status": "ok",
    "contracts": 6,
    "conflicts": 0,
-   "checked_at": "2026-12-27T07:00:24+08:00"
+   "checked_at": "2026-12-27T17:30:22+08:00"
   },
   "cull_sow_ratio": {
    "status": "ok",
    "articles": 8,
    "fresh": 0,
    "regions": 4,
-   "checked_at": "2026-12-27T07:00:24+08:00"
+   "checked_at": "2026-12-27T17:30:22+08:00"
   },
   "frozen_inventory": {
    "status": "ok",
    "publishers": 4,
    "new_records": 1,
-   "checked_at": "2026-12-27T07:00:24+08:00"
+   "checked_at": "2026-12-27T17:30:22+08:00"
   },
   "sow_inventory": {
    "status": "ok",
-   "checked_at": "2026-12-27T07:00:21+08:00",
+   "checked_at": "2026-12-27T17:30:19+08:00",
    "note": "季度发布，沿用上一期"
   },
   "news": {
    "status": "ok",
-   "checked_at": "2026-12-27T07:00:24+08:00",
-   "items": 18
+   "checked_at": "2026-12-27T17:30:22+08:00",
+   "items": 15
   }
  },
- "version": "202612270700"
+ "version": "202612271730"
 }
