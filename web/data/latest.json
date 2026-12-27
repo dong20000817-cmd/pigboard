@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-27T17:30:22+08:00",
+ "generated_at": "2026-12-28T07:00:54+08:00",
  "job": "all",
  "modules": {
   "hog_spot": {
@@ -10,31 +10,31 @@
    "kind": "market",
    "publisher": "中国养猪网（玄田数据）",
    "freq": "日度",
-   "stat_date": "2026-12-27",
-   "value": 9.68,
-   "prev": 9.79,
-   "chg": -0.11,
-   "pct": -1.12,
-   "yoy": -16.98,
-   "mom": -3.2,
+   "stat_date": "2026-12-28",
+   "value": 9.62,
+   "prev": 9.68,
+   "chg": -0.06,
+   "pct": -0.62,
+   "yoy": -18.82,
+   "mom": -2.73,
    "pig_feed_ratio": 4.22,
    "extras": {
     "内三元": {
-     "value": 9.88,
-     "change": -0.06
+     "value": 9.94,
+     "change": 0.06
     },
     "土杂猪": {
-     "value": 9.49,
-     "change": 0.0
+     "value": 9.42,
+     "change": -0.07
     },
     "玉米": {
-     "value": 2294.0,
-     "change": 6.0,
+     "value": 2281.0,
+     "change": -13.0,
      "unit": "元/吨"
     },
     "豆粕": {
-     "value": 3000.0,
-     "change": 24.0,
+     "value": 2994.0,
+     "change": -6.0,
      "unit": "元/吨"
     },
     "猪粮比": {
@@ -42,10 +42,6 @@
     }
    },
    "series": [
-    [
-     "2026-08-30",
-     10.74
-    ],
     [
      "2026-08-31",
      11.03
@@ -521,18 +517,22 @@
     [
      "2026-12-27",
      9.68
+    ],
+    [
+     "2026-12-28",
+     9.62
     ]
    ],
    "windows": {
     "7": {
      "window": 7,
      "available": true,
-     "start_date": "2026-12-20",
-     "start_value": 9.69,
-     "end_date": "2026-12-27",
-     "end_value": 9.68,
-     "change_abs": -0.01,
-     "change_pct": -0.1,
+     "start_date": "2026-12-21",
+     "start_value": 9.62,
+     "end_date": "2026-12-28",
+     "end_value": 9.62,
+     "change_abs": 0.0,
+     "change_pct": 0.0,
      "high": 9.95,
      "low": 9.58,
      "points": 8
@@ -540,25 +540,25 @@
     "30": {
      "window": 30,
      "available": true,
-     "start_date": "2026-11-27",
-     "start_value": 10.0,
-     "end_date": "2026-12-27",
-     "end_value": 9.68,
-     "change_abs": -0.32,
-     "change_pct": -3.2,
-     "high": 10.0,
+     "start_date": "2026-11-28",
+     "start_value": 9.89,
+     "end_date": "2026-12-28",
+     "end_value": 9.62,
+     "change_abs": -0.27,
+     "change_pct": -2.73,
+     "high": 9.95,
      "low": 9.33,
      "points": 31
     },
     "90": {
      "window": 90,
      "available": true,
-     "start_date": "2026-09-28",
-     "start_value": 10.32,
-     "end_date": "2026-12-27",
-     "end_value": 9.68,
-     "change_abs": -0.64,
-     "change_pct": -6.2,
+     "start_date": "2026-09-29",
+     "start_value": 10.17,
+     "end_date": "2026-12-28",
+     "end_value": 9.62,
+     "change_abs": -0.55,
+     "change_pct": -5.41,
      "high": 10.34,
      "low": 8.63,
      "points": 91
@@ -925,10 +925,10 @@
    "publisher": "上海钢联 Mysteel",
    "freq": "日度（10:00–14:00 陆续发布）",
    "date": "2026-12-25",
-   "value": 76.8,
-   "prev": 76.8,
+   "value": 77.2,
+   "prev": 77.2,
    "median_price": 7.43,
-   "spot_used": 9.68,
+   "spot_used": 9.62,
    "discount_ref": 68.5,
    "source_kind": "national_ratio",
    "regions": [
@@ -968,7 +968,7 @@
    "series": [
     [
      "2026-12-25",
-     76.8
+     77.2
     ]
    ]
   },
@@ -1150,8 +1150,8 @@
   }
  },
  "news": {
-  "generated_at": "2026-12-27T17:30:19+08:00",
-  "date": "2026-12-27",
+  "generated_at": "2026-12-28T07:00:51+08:00",
+  "date": "2026-12-28",
   "items": [
    {
     "title": "京基智农为孙公司银行贷款提供担保 不涉及新增借款",
@@ -1182,67 +1182,11 @@
     "summary": "高州京基智农主营生猪养殖，为公司全资孙公司，此次担保有助于其贷款正常履行和项目正常经营。"
    },
    {
-    "title": "京基智农:关于为下属公司提供担保的进展公告",
-    "date": "2026-12-25 20:18",
-    "url": "https://data.eastmoney.com/notices/detail/000048/AN202612251833152461.html",
-    "tag": "京基智农·公告",
-    "summary": ""
-   },
-   {
     "title": "唐人神：唐人神控股质押2750万股用于支持公司生产经营及自身资金需求",
     "date": "2026-12-25 19:48",
     "url": "https://finance.eastmoney.com/a/202612253964538055.html",
     "tag": "唐人神",
     "summary": "21财经12月25日电，唐人神公告，公司控股股东唐人神控股近日将所持公司2500万股解除质押，占其所持股份的15.52%，占公司总股本的1.74%；同时，唐人神控股将所持公司2750万股进行质押，占其所持股份的17.07%，占公司总股本的1"
-   },
-   {
-    "title": "唐人神:关于控股股东解除部分股份质押及进行股份质押的公告",
-    "date": "2026-12-25 19:35",
-    "url": "https://data.eastmoney.com/notices/detail/002567/AN202612251833150570.html",
-    "tag": "唐人神·公告",
-    "summary": ""
-   },
-   {
-    "title": "唐人神:2026年第二次临时股东会决议公告",
-    "date": "2026-12-25 19:35",
-    "url": "https://data.eastmoney.com/notices/detail/002567/AN202612251833150563.html",
-    "tag": "唐人神·公告",
-    "summary": ""
-   },
-   {
-    "title": "唐人神:湖南一星律师事务所关于公司2026年第二次临时股东会的法律意见书",
-    "date": "2026-12-25 19:35",
-    "url": "https://data.eastmoney.com/notices/detail/002567/AN202612251833150579.html",
-    "tag": "唐人神·公告",
-    "summary": ""
-   },
-   {
-    "title": "益生股份:关于注销部分募集资金专项账户的公告",
-    "date": "2026-12-25 19:17",
-    "url": "https://data.eastmoney.com/notices/detail/002458/AN202612251833149945.html",
-    "tag": "益生股份·公告",
-    "summary": ""
-   },
-   {
-    "title": "东瑞股份:关于获得2027年度活大猪供港澳配额的公告",
-    "date": "2026-12-25 18:31",
-    "url": "https://data.eastmoney.com/notices/detail/001201/AN202612251833147811.html",
-    "tag": "东瑞股份·公告",
-    "summary": ""
-   },
-   {
-    "title": "华统股份:招商证券股份有限公司关于浙江华统肉制品股份有限公司2026年度持续督导定期现场检查报告",
-    "date": "2026-12-25 18:18",
-    "url": "https://data.eastmoney.com/notices/detail/002840/AN202612251833147243.html",
-    "tag": "华统股份·公告",
-    "summary": ""
-   },
-   {
-    "title": "华统股份:招商证券股份有限公司关于浙江华统肉制品股份有限公司2026年度持续督导培训情况的报告",
-    "date": "2026-12-25 18:18",
-    "url": "https://data.eastmoney.com/notices/detail/002840/AN202612251833147246.html",
-    "tag": "华统股份·公告",
-    "summary": ""
    },
    {
     "title": "温氏股份大宗交易成交1006.86万元，卖方为机构专用席位",
@@ -1260,46 +1204,46 @@
    }
   ],
   "counts": {
-   "total": 15,
+   "total": 7,
    "industry": 0,
-   "company": 15
+   "company": 7
   }
  },
  "health": {
   "hog_spot": {
    "status": "ok",
    "series_points": 367,
-   "checked_at": "2026-12-27T17:30:22+08:00"
+   "checked_at": "2026-12-28T07:00:54+08:00"
   },
   "dce_futures": {
    "status": "ok",
    "contracts": 6,
    "conflicts": 0,
-   "checked_at": "2026-12-27T17:30:22+08:00"
+   "checked_at": "2026-12-28T07:00:54+08:00"
   },
   "cull_sow_ratio": {
    "status": "ok",
    "articles": 8,
    "fresh": 0,
    "regions": 4,
-   "checked_at": "2026-12-27T17:30:22+08:00"
+   "checked_at": "2026-12-28T07:00:54+08:00"
   },
   "frozen_inventory": {
    "status": "ok",
    "publishers": 4,
    "new_records": 1,
-   "checked_at": "2026-12-27T17:30:22+08:00"
+   "checked_at": "2026-12-28T07:00:54+08:00"
   },
   "sow_inventory": {
    "status": "ok",
-   "checked_at": "2026-12-27T17:30:19+08:00",
-   "note": "季度发布，沿用上一期"
+   "checked_at": "2026-12-28T07:00:51+08:00",
+   "note": "官方季度数据（种子）"
   },
   "news": {
    "status": "ok",
-   "checked_at": "2026-12-27T17:30:22+08:00",
-   "items": 15
+   "checked_at": "2026-12-28T07:00:54+08:00",
+   "items": 7
   }
  },
- "version": "202612271730"
+ "version": "202612280700"
 }
