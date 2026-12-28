@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-28T07:00:54+08:00",
+ "generated_at": "2026-12-28T17:30:52+08:00",
  "job": "all",
  "modules": {
   "hog_spot": {
@@ -573,108 +573,104 @@
    "kind": "market",
    "publisher": "大连商品交易所（东财 + 新浪双源）",
    "freq": "交易日；盘中浏览器直连",
-   "trade_date": "2026-12-25",
+   "trade_date": "2026-12-28",
    "main": "LH2703",
-   "price": 8535.0,
-   "prev": 8675.0,
-   "chg": -140.0,
-   "pct": -1.61,
-   "open": 8600.0,
-   "high": 8625.0,
-   "low": 8530.0,
+   "price": 8410.0,
+   "prev": 8575.0,
+   "chg": -165.0,
+   "pct": -1.92,
+   "open": 8540.0,
+   "high": 8570.0,
+   "low": 8385.0,
    "contracts": [
     {
      "code": "LH2701",
      "name": "生猪2701",
-     "close": 8605.0,
-     "prev_settle": 8825.0,
-     "change_abs": -220.0,
-     "change_pct": -2.49,
-     "open": 8805.0,
-     "high": 8815.0,
-     "low": 8545.0,
-     "volume": 12320,
-     "open_interest": 21395,
-     "settle": 8685.0
+     "close": 8245.0,
+     "prev_settle": 8685.0,
+     "change_abs": -440.0,
+     "change_pct": -5.07,
+     "open": 8635.0,
+     "high": 8640.0,
+     "low": 8230.0,
+     "volume": 19020,
+     "open_interest": 16963,
+     "settle": 8395.0
     },
     {
      "code": "LH2703",
      "name": "生猪2703",
-     "close": 8535.0,
-     "prev_settle": 8675.0,
-     "change_abs": -140.0,
-     "change_pct": -1.61,
-     "open": 8600.0,
-     "high": 8625.0,
-     "low": 8530.0,
-     "volume": 160070,
-     "open_interest": 384625,
-     "settle": 8575.0
+     "close": 8410.0,
+     "prev_settle": 8575.0,
+     "change_abs": -165.0,
+     "change_pct": -1.92,
+     "open": 8540.0,
+     "high": 8570.0,
+     "low": 8385.0,
+     "volume": 203787,
+     "open_interest": 386851,
+     "settle": 8470.0
     },
     {
      "code": "LH2705",
      "name": "生猪2705",
-     "close": 9430.0,
-     "prev_settle": 9630.0,
-     "change_abs": -200.0,
-     "change_pct": -2.08,
-     "open": 9500.0,
-     "high": 9545.0,
-     "low": 9415.0,
-     "volume": 41105,
-     "open_interest": 117241,
-     "settle": 9465.0
+     "close": 9305.0,
+     "prev_settle": 9465.0,
+     "change_abs": -160.0,
+     "change_pct": -1.69,
+     "open": 9430.0,
+     "high": 9490.0,
+     "low": 9230.0,
+     "volume": 58661,
+     "open_interest": 118520,
+     "settle": 9330.0
     },
     {
      "code": "LH2707",
      "name": "生猪2707",
-     "close": 10765.0,
-     "prev_settle": 10940.0,
+     "close": 10600.0,
+     "prev_settle": 10775.0,
      "change_abs": -175.0,
-     "change_pct": -1.6,
-     "open": 10815.0,
-     "high": 10860.0,
-     "low": 10710.0,
-     "volume": 12408,
-     "open_interest": 59310,
-     "settle": 10775.0
+     "change_pct": -1.62,
+     "open": 10715.0,
+     "high": 10825.0,
+     "low": 10520.0,
+     "volume": 22556,
+     "open_interest": 61363,
+     "settle": 10635.0
     },
     {
      "code": "LH2709",
      "name": "生猪2709",
-     "close": 11905.0,
-     "prev_settle": 12045.0,
-     "change_abs": -140.0,
-     "change_pct": -1.16,
-     "open": 11940.0,
-     "high": 11975.0,
-     "low": 11850.0,
-     "volume": 7523,
-     "open_interest": 49627,
-     "settle": 11910.0
+     "close": 11740.0,
+     "prev_settle": 11910.0,
+     "change_abs": -170.0,
+     "change_pct": -1.43,
+     "open": 11855.0,
+     "high": 11940.0,
+     "low": 11635.0,
+     "volume": 15536,
+     "open_interest": 51443,
+     "settle": 11755.0
     },
     {
      "code": "LH2711",
      "name": "生猪2711",
-     "close": 12300.0,
-     "prev_settle": 12375.0,
-     "change_abs": -75.0,
-     "change_pct": -0.61,
-     "open": 12300.0,
-     "high": 12335.0,
-     "low": 12205.0,
-     "volume": 4178,
-     "open_interest": 25085,
-     "settle": 12275.0
+     "close": 12170.0,
+     "prev_settle": 12275.0,
+     "change_abs": -105.0,
+     "change_pct": -0.86,
+     "open": 12275.0,
+     "high": 12305.0,
+     "low": 12045.0,
+     "volume": 6397,
+     "open_interest": 26181,
+     "settle": 12160.0
     }
    ],
-   "total_oi": 657283,
-   "total_vol": 237604,
+   "total_oi": 661321,
+   "total_vol": 325957,
    "daily": [
-    [
-     "2026-09-28",
-     11150.0
-    ],
     [
      "2026-09-29",
      11245.0
@@ -910,6 +906,10 @@
     [
      "2026-12-25",
      8535.0
+    ],
+    [
+     "2026-12-28",
+     8410.0
     ]
    ],
    "cross_check": {
@@ -924,7 +924,7 @@
    "kind": "third_party",
    "publisher": "上海钢联 Mysteel",
    "freq": "日度（10:00–14:00 陆续发布）",
-   "date": "2026-12-25",
+   "date": "2026-12-28",
    "value": 77.2,
    "prev": 77.2,
    "median_price": 7.43,
@@ -936,17 +936,17 @@
      "name": "江西",
      "price": null,
      "discount": null,
-     "date": "2026-12-25",
-     "title": "Mysteel：江西市场淘汰母猪挂牌价格维持平稳",
-     "url": "https://ncp.mysteel.com/a/26122510/EB207C68A6FB9501.html"
+     "date": "2026-12-28",
+     "title": "Mysteel：江西市场淘汰母猪挂牌价格稳定",
+     "url": "https://ncp.mysteel.com/a/26122810/C5D4CEAC732E5B5F.html"
     },
     {
      "name": "湖北",
      "price": null,
      "discount": null,
-     "date": "2026-12-25",
-     "title": "Mysteel：湖北市场淘汰母猪最新价格暂稳",
-     "url": "https://ncp.mysteel.com/a/26122510/DEF2EB895E085767.html"
+     "date": "2026-12-28",
+     "title": "Mysteel：湖北市场淘汰母猪最新价格平稳",
+     "url": "https://ncp.mysteel.com/a/26122809/816297C0148BD4B4.html"
     },
     {
      "name": "贵州",
@@ -963,11 +963,19 @@
      "date": "2026-12-24",
      "title": "Mysteel：四川市场淘汰母猪价格较昨日稳定",
      "url": "https://ncp.mysteel.com/a/26122410/C904E3843A6E386D.html"
+    },
+    {
+     "name": "全国",
+     "price": null,
+     "discount": null,
+     "date": "2026-12-28",
+     "title": "Mysteel：全国淘汰母猪周度价格汇总表（20261228 ）",
+     "url": "https://ncp.mysteel.com/a/26122815/0F0C3C1F6781A57A.html"
     }
    ],
    "series": [
     [
-     "2026-12-25",
+     "2026-12-28",
      77.2
     ]
    ]
@@ -1150,9 +1158,44 @@
   }
  },
  "news": {
-  "generated_at": "2026-12-28T07:00:51+08:00",
+  "generated_at": "2026-12-28T17:30:48+08:00",
   "date": "2026-12-28",
   "items": [
+   {
+    "title": "【上海：研制豆粕替代产品、专用饲用酶制剂等核心产品，推动新型生物饲料及添加剂产业发展】上海市人民政府办公厅关于印发《上海市生物制造产业培育发展行动方案》的通知。其中指出，优先发展绿色生物农资、新型生物饲料、农业生物制品，攻关农业生物智能智造",
+    "date": "2026-12-28 17:25",
+    "url": "https://finance.sina.com.cn/7x24/",
+    "tag": "快讯",
+    "summary": ""
+   },
+   {
+    "title": "新希望:2026年第三次临时股东会决议公告",
+    "date": "2026-12-28 16:57",
+    "url": "https://data.eastmoney.com/notices/detail/000876/AN202612281833222721.html",
+    "tag": "新希望·公告",
+    "summary": ""
+   },
+   {
+    "title": "新希望:北京中伦(成都)律师事务所关于公司2026年第三次临时股东会的法律意见书",
+    "date": "2026-12-28 16:55",
+    "url": "https://data.eastmoney.com/notices/detail/000876/AN202612281833222620.html",
+    "tag": "新希望·公告",
+    "summary": ""
+   },
+   {
+    "title": "港股猪肉股走低 牧原股份跌超6%",
+    "date": "2026-12-28 10:46",
+    "url": "https://finance.eastmoney.com/a/202612283965451355.html",
+    "tag": "牧原股份",
+    "summary": "截至发稿，牧原股份(02714.HK)跌6.35%，中粮家佳康(01610.HK)跌5.70%，德康农牧(02419.HK)跌4.64%，万洲国际(00288.HK)跌0.51%。"
+   },
+   {
+    "title": "港股猪肉概念股跌幅居前 牧原股份跌5.65%",
+    "date": "2026-12-28 10:25",
+    "url": "https://finance.eastmoney.com/a/202612283965446527.html",
+    "tag": "牧原股份",
+    "summary": "12月28日，猪肉概念股跌幅居前，截至发稿，牧原股份(02714.HK)跌5.65%，报35.38港元；中粮家佳康(01610.HK)跌5.06%，报0.75港元；万洲国际(00288.HK)跌0.51%，报6.89港元。"
+   },
    {
     "title": "京基智农为孙公司银行贷款提供担保 不涉及新增借款",
     "date": "2026-12-25 21:40",
@@ -1187,63 +1230,49 @@
     "url": "https://finance.eastmoney.com/a/202612253964538055.html",
     "tag": "唐人神",
     "summary": "21财经12月25日电，唐人神公告，公司控股股东唐人神控股近日将所持公司2500万股解除质押，占其所持股份的15.52%，占公司总股本的1.74%；同时，唐人神控股将所持公司2750万股进行质押，占其所持股份的17.07%，占公司总股本的1"
-   },
-   {
-    "title": "温氏股份大宗交易成交1006.86万元，卖方为机构专用席位",
-    "date": "2026-12-25 17:27",
-    "url": "https://finance.eastmoney.com/a/202612253964401942.html",
-    "tag": "温氏股份",
-    "summary": "证券时报·数据宝统计显示，温氏股份今日收盘价为17.22元，上涨0.64%，日换手率为0.51%，成交额为5.26亿元，全天主力资金净流出5111.99万元，近5日该股累计上涨0.88%，近5日资金合计净流出3966.77万元。"
-   },
-   {
-    "title": "大宗交易：温氏股份成交1006.86万元，折价15.51%（12-25）",
-    "date": "2026-12-25 16:38",
-    "url": "https://stock.eastmoney.com/a/202612253964361359.html",
-    "tag": "温氏股份",
-    "summary": "2026年12月25日，温氏股份发生1笔大宗交易，共成交69.20万股，成交金额1006.86万元。 该笔大宗交易成交均价14.55元，较该股当日收盘价17.22元折价15.51%。 其中，机构席位买入69.20万股，成交额1006.86万"
    }
   ],
   "counts": {
-   "total": 7,
+   "total": 10,
    "industry": 0,
-   "company": 7
+   "company": 9
   }
  },
  "health": {
   "hog_spot": {
    "status": "ok",
    "series_points": 367,
-   "checked_at": "2026-12-28T07:00:54+08:00"
+   "checked_at": "2026-12-28T17:30:52+08:00"
   },
   "dce_futures": {
    "status": "ok",
    "contracts": 6,
    "conflicts": 0,
-   "checked_at": "2026-12-28T07:00:54+08:00"
+   "checked_at": "2026-12-28T17:30:52+08:00"
   },
   "cull_sow_ratio": {
    "status": "ok",
    "articles": 8,
    "fresh": 0,
-   "regions": 4,
-   "checked_at": "2026-12-28T07:00:54+08:00"
+   "regions": 5,
+   "checked_at": "2026-12-28T17:30:52+08:00"
   },
   "frozen_inventory": {
    "status": "ok",
    "publishers": 4,
    "new_records": 1,
-   "checked_at": "2026-12-28T07:00:54+08:00"
+   "checked_at": "2026-12-28T17:30:52+08:00"
   },
   "sow_inventory": {
    "status": "ok",
-   "checked_at": "2026-12-28T07:00:51+08:00",
+   "checked_at": "2026-12-28T17:30:48+08:00",
    "note": "官方季度数据（种子）"
   },
   "news": {
    "status": "ok",
-   "checked_at": "2026-12-28T07:00:54+08:00",
-   "items": 7
+   "checked_at": "2026-12-28T17:30:52+08:00",
+   "items": 10
   }
  },
- "version": "202612280700"
+ "version": "202612281730"
 }
