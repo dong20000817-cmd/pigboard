@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-31T17:30:49+08:00",
+ "generated_at": "2027-01-01T07:00:25+08:00",
  "job": "all",
  "modules": {
   "hog_spot": {
@@ -10,42 +10,38 @@
    "kind": "market",
    "publisher": "中国养猪网（玄田数据）",
    "freq": "日度",
-   "stat_date": "2026-12-31",
-   "value": 9.38,
-   "prev": 9.55,
-   "chg": -0.17,
-   "pct": -1.78,
-   "yoy": -24.35,
-   "mom": -4.58,
-   "pig_feed_ratio": 4.1,
+   "stat_date": "2027-01-01",
+   "value": 9.12,
+   "prev": 9.38,
+   "chg": -0.26,
+   "pct": -2.77,
+   "yoy": -28.53,
+   "mom": -7.22,
+   "pig_feed_ratio": 3.99,
    "extras": {
     "内三元": {
-     "value": 9.86,
-     "change": -0.1
+     "value": 9.78,
+     "change": -0.08
     },
     "土杂猪": {
-     "value": 9.36,
-     "change": 0.04
+     "value": 9.31,
+     "change": -0.05
     },
     "玉米": {
-     "value": 2286.0,
-     "change": -20.0,
-     "unit": "元/吨"
-    },
-    "豆粕": {
-     "value": 2995.0,
+     "value": 2283.0,
      "change": -3.0,
      "unit": "元/吨"
     },
+    "豆粕": {
+     "value": 2961.0,
+     "change": -34.0,
+     "unit": "元/吨"
+    },
     "猪粮比": {
-     "value": "4.10"
+     "value": "3.99"
     }
    },
    "series": [
-    [
-     "2026-09-03",
-     11.05
-    ],
     [
      "2026-09-04",
      11.03
@@ -521,44 +517,48 @@
     [
      "2026-12-31",
      9.38
+    ],
+    [
+     "2027-01-01",
+     9.12
     ]
    ],
    "windows": {
     "7": {
      "window": 7,
      "available": true,
-     "start_date": "2026-12-24",
-     "start_value": 9.91,
-     "end_date": "2026-12-31",
-     "end_value": 9.38,
-     "change_abs": -0.53,
-     "change_pct": -5.35,
+     "start_date": "2026-12-25",
+     "start_value": 9.95,
+     "end_date": "2027-01-01",
+     "end_value": 9.12,
+     "change_abs": -0.83,
+     "change_pct": -8.34,
      "high": 9.95,
-     "low": 9.38,
+     "low": 9.12,
      "points": 8
     },
     "30": {
      "window": 30,
      "available": true,
-     "start_date": "2026-12-01",
-     "start_value": 9.83,
-     "end_date": "2026-12-31",
-     "end_value": 9.38,
-     "change_abs": -0.45,
-     "change_pct": -4.58,
+     "start_date": "2026-12-02",
+     "start_value": 9.88,
+     "end_date": "2027-01-01",
+     "end_value": 9.12,
+     "change_abs": -0.76,
+     "change_pct": -7.69,
      "high": 9.95,
-     "low": 9.33,
+     "low": 9.12,
      "points": 31
     },
     "90": {
      "window": 90,
      "available": true,
-     "start_date": "2026-10-02",
-     "start_value": 10.33,
-     "end_date": "2026-12-31",
-     "end_value": 9.38,
-     "change_abs": -0.95,
-     "change_pct": -9.2,
+     "start_date": "2026-10-03",
+     "start_value": 10.34,
+     "end_date": "2027-01-01",
+     "end_value": 9.12,
+     "change_abs": -1.22,
+     "change_pct": -11.8,
      "high": 10.34,
      "low": 8.63,
      "points": 91
@@ -924,11 +924,11 @@
    "kind": "third_party",
    "publisher": "上海钢联 Mysteel",
    "freq": "日度（10:00–14:00 陆续发布）",
-   "date": "2026-12-31",
-   "value": 68.3,
+   "date": "2027-01-01",
+   "value": 70.2,
    "prev": 68.3,
    "median_price": 6.4,
-   "spot_used": 9.38,
+   "spot_used": 9.12,
    "discount_ref": 68.5,
    "source_kind": "national_ratio",
    "regions": [
@@ -936,7 +936,7 @@
      "name": "江西",
      "price": null,
      "discount": null,
-     "date": "2026-12-31",
+     "date": null,
      "title": "Mysteel：江西市场淘汰母猪挂牌价格持稳",
      "url": "https://ncp.mysteel.com/a/26123110/33A40FE4308CD4F4.html"
     },
@@ -944,7 +944,7 @@
      "name": "湖北",
      "price": null,
      "discount": null,
-     "date": "2026-12-31",
+     "date": null,
      "title": "Mysteel：湖北市场淘汰母猪最新价格暂稳",
      "url": "https://ncp.mysteel.com/a/26123110/A4ABBA91BD4035C8.html"
     },
@@ -952,7 +952,7 @@
      "name": "贵州",
      "price": 5.81,
      "discount": 68.5,
-     "date": "2026-12-31",
+     "date": null,
      "title": "Mysteel：贵州市场淘汰母猪价格较昨日下跌",
      "url": "https://ncp.mysteel.com/a/26123111/3A278E6B3B7680EE.html"
     },
@@ -960,7 +960,7 @@
      "name": "四川",
      "price": 7.0,
      "discount": 68.5,
-     "date": "2026-12-31",
+     "date": null,
      "title": "Mysteel：四川市场淘汰母猪价格较昨日下跌",
      "url": "https://ncp.mysteel.com/a/26123111/A99C1C9B93DB3FAF.html"
     }
@@ -969,6 +969,10 @@
     [
      "2026-12-31",
      68.3
+    ],
+    [
+     "2027-01-01",
+     70.2
     ]
    ]
   },
@@ -1154,15 +1158,64 @@
   }
  },
  "news": {
-  "generated_at": "2026-12-31T17:30:46+08:00",
-  "date": "2026-12-31",
+  "generated_at": "2027-01-01T07:00:23+08:00",
+  "date": "2027-01-01",
   "items": [
    {
-    "title": "唐人神:关于为子公司担保的进展公告",
-    "date": "2026-12-31 11:42",
-    "url": "https://data.eastmoney.com/notices/detail/002567/AN202612311833499135.html",
+    "title": "三份财报出现会计差错，唐人神更正其中多项数据",
+    "date": "2026-12-31 22:40",
+    "url": "https://finance.eastmoney.com/a/202612313969537081.html",
+    "tag": "唐人神",
+    "summary": "业绩方面，2026年前三季度，唐人神实现营业收入166.00亿元，同比下降10.69%；归属于上市公司股东的净利润为-13.08亿元，同比下降258.43%。二级市场上，2026年唐人神股价全年累计下跌13.86%。"
+   },
+   {
+    "title": "看2027｜新希望集团李建雄：AI是农牧食品业提效的重要引擎",
+    "date": "2026-12-31 21:27",
+    "url": "https://finance.eastmoney.com/a/202612313969422660.html",
+    "tag": "新希望",
+    "summary": "新京报贝壳财经记者采访了新希望集团常务副总裁兼首席运营官李建雄。 新京报贝壳财经：中央经济工作会议提出深入推进“人工智能+”行动，完善人工智能治理。你认为AI等新技术将如何影响行业竞争、生产经营和岗位需求？"
+   },
+   {
+    "title": "唐人神：前期会计差错更正，一季度投资活动现金流量净额调减2亿元",
+    "date": "2026-12-31 21:23",
+    "url": "https://finance.eastmoney.com/a/202612313969434798.html",
+    "tag": "唐人神",
+    "summary": "12月31日，唐人神(002567)发布公告，对2026年一季报、半年报、三季报财务信息进行前期会计差错更正，一季度投资活动产生的现金流量净额因此调减2亿元、筹资活动现金流量净额调增2亿元。"
+   },
+   {
+    "title": "唐人神:关于前期会计差错更正的公告",
+    "date": "2026-12-31 20:02",
+    "url": "https://data.eastmoney.com/notices/detail/002567/AN202612311833526666.html",
     "tag": "唐人神·公告",
     "summary": ""
+   },
+   {
+    "title": "唐人神:第十届董事会第十八次会议决议公告",
+    "date": "2026-12-31 20:01",
+    "url": "https://data.eastmoney.com/notices/detail/002567/AN202612311833526642.html",
+    "tag": "唐人神·公告",
+    "summary": ""
+   },
+   {
+    "title": "唐人神:2026年半年度报告(更正后)",
+    "date": "2026-12-31 20:01",
+    "url": "https://data.eastmoney.com/notices/detail/002567/AN202612311833526643.html",
+    "tag": "唐人神·公告",
+    "summary": ""
+   },
+   {
+    "title": "摩根大通在牧原股份的H股好仓比例上升0.41%至10.18%",
+    "date": "2026-12-31 17:21",
+    "url": "https://finance.eastmoney.com/a/202612313969266694.html",
+    "tag": "牧原股份",
+    "summary": "（摩根大通）在牧原股份的H股好仓（L）比例于2026-12-24从9.77%上升至10.18%。"
+   },
+   {
+    "title": "立华股份：股东会审议通过《关于变更注册资本、修订〈公司章程〉的议案》等议案",
+    "date": "2026-12-31 17:17",
+    "url": "https://finance.eastmoney.com/a/202612313969264187.html",
+    "tag": "立华股份",
+    "summary": "证券日报网讯12月30日，立华股份发布公告称，公司于2026年12月30日召开2026年第一次临时股东会，审议通过《关于变更注册资本、修订〈公司章程〉的议案》《关于独立董事任期届满暨补选独立董事的议案》《关于为控股子公司提供原料采购货款担保"
    },
    {
     "title": "粤海饲料2026年饲料销量预计突破100万吨",
@@ -1277,117 +1330,54 @@
     "summary": "公司控股股东为宁波锦奉智能科技有限公司，持股比例12.48%；第一大股东为新希望投资集团有限公司(以下简称“新投集团”)，持股比例13.76%。 值得注意的是，兴源环境的经营困局并非始于今日。"
    },
    {
-    "title": "金新农:关于董事辞职的公告",
-    "date": "2026-12-29 19:32",
-    "url": "https://data.eastmoney.com/notices/detail/002548/AN202612291833321190.html",
-    "tag": "金新农·公告",
-    "summary": ""
-   },
-   {
-    "title": "唐人神:关于子公司提供财务资助的公告",
-    "date": "2026-12-29 18:53",
-    "url": "https://data.eastmoney.com/notices/detail/002567/AN202612291833318282.html",
-    "tag": "唐人神·公告",
-    "summary": ""
-   },
-   {
-    "title": "唐人神:第十届董事会第十七次会议决议公告",
-    "date": "2026-12-29 18:53",
-    "url": "https://data.eastmoney.com/notices/detail/002567/AN202612291833318281.html",
-    "tag": "唐人神·公告",
-    "summary": ""
-   },
-   {
-    "title": "东瑞股份:2026年第二次临时股东会决议公告",
-    "date": "2026-12-29 18:46",
-    "url": "https://data.eastmoney.com/notices/detail/001201/AN202612291833317709.html",
-    "tag": "东瑞股份·公告",
-    "summary": ""
-   },
-   {
-    "title": "东瑞股份:国浩律师(广州)事务所关于东瑞股份2026年第二次临时股东会的法律意见",
-    "date": "2026-12-29 18:46",
-    "url": "https://data.eastmoney.com/notices/detail/001201/AN202612291833317706.html",
-    "tag": "东瑞股份·公告",
-    "summary": ""
-   },
-   {
     "title": "华统股份控股股东拟9000万至1.8亿元增持公司股份",
     "date": "2026-12-29 10:03",
     "url": "https://finance.eastmoney.com/a/202612293966605897.html",
     "tag": "华统股份",
     "summary": "上证报中国证券网讯 12月28日晚，华统股份发布公告，控股股东华统集团有限公司（以下简称“华统集团”）计划自公告披露之日起6个月内，通过深圳证券交易所系统允许的方式（含集中竞价、大宗交易等）增持公司股份，增持金额不低于9000万元、不超过1"
-   },
-   {
-    "title": "华统股份：控股股东拟增持0.90亿元至1.80亿元",
-    "date": "2026-12-28 22:31",
-    "url": "https://finance.eastmoney.com/a/202612283966010171.html",
-    "tag": "华统股份",
-    "summary": "上证智讯 12月28日，华统股份发布公告称，公司控股股东华统集团有限公司（以下简称“华统集团”）基于对公司未来长期发展的信心及公司股票价值的合理判断，计划自本公告披露之日起6个月内，通过集中竞价或大宗交易方式增持公司股份，增持金额不低于0."
-   },
-   {
-    "title": "华统股份：控股股东拟9000万元—1.8亿元增持公司股份",
-    "date": "2026-12-28 20:29",
-    "url": "https://finance.eastmoney.com/a/202612283965844655.html",
-    "tag": "华统股份",
-    "summary": "华统股份(002840)12月28日公告，控股股东华统集团拟自本公告披露之日起未来6个月内，计划通过集中竞价、大宗交易等方式增持公司股份，计划增持金额不低于9000万元（含）且不超过1.8亿元（含）。"
-   },
-   {
-    "title": "华统股份：控股股东拟增持9000万元至1.8亿元",
-    "date": "2026-12-28 20:19",
-    "url": "https://finance.eastmoney.com/a/202612283965838842.html",
-    "tag": "华统股份",
-    "summary": "华统股份(002840.SZ)公告称，公司控股股东华统集团计划自公告披露之日起6个月内，通过集中竞价或大宗交易方式增持公司股份，增持金额不低于9000万元且不超过1.8亿元。"
-   },
-   {
-    "title": "新希望：股东会审议通过《关于可转换公司债券募集资金投资项目结项并将节余募集资金永久补充流动资金的议案》",
-    "date": "2026-12-28 19:52",
-    "url": "https://finance.eastmoney.com/a/202612283965816355.html",
-    "tag": "新希望",
-    "summary": "证券日报网讯12月28日，新希望发布公告称，公司于2026年12月28日召开2026年第三次临时股东会，审议通过《关于可转换公司债券募集资金投资项目结项并将节余募集资金永久补充流动资金的议案》。"
    }
   ],
   "counts": {
-   "total": 27,
+   "total": 25,
    "industry": 4,
-   "company": 23
+   "company": 21
   }
  },
  "health": {
   "hog_spot": {
    "status": "ok",
    "series_points": 367,
-   "checked_at": "2026-12-31T17:30:49+08:00"
+   "checked_at": "2027-01-01T07:00:25+08:00"
   },
   "dce_futures": {
    "status": "ok",
    "contracts": 6,
    "conflicts": 0,
-   "checked_at": "2026-12-31T17:30:49+08:00"
+   "checked_at": "2027-01-01T07:00:25+08:00"
   },
   "cull_sow_ratio": {
    "status": "ok",
    "articles": 9,
-   "fresh": 2,
+   "fresh": 0,
    "regions": 4,
-   "checked_at": "2026-12-31T17:30:49+08:00"
+   "checked_at": "2027-01-01T07:00:25+08:00"
   },
   "frozen_inventory": {
    "status": "ok",
    "publishers": 4,
    "new_records": 4,
-   "checked_at": "2026-12-31T17:30:49+08:00"
+   "checked_at": "2027-01-01T07:00:25+08:00"
   },
   "sow_inventory": {
    "status": "ok",
-   "checked_at": "2026-12-31T17:30:46+08:00",
-   "note": "官方季度数据（种子）"
+   "checked_at": "2027-01-01T07:00:23+08:00",
+   "note": "季度发布，沿用上一期"
   },
   "news": {
    "status": "ok",
-   "checked_at": "2026-12-31T17:30:49+08:00",
-   "items": 27
+   "checked_at": "2027-01-01T07:00:25+08:00",
+   "items": 25
   }
  },
- "version": "202612311730"
+ "version": "202701010700"
 }
