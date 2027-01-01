@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2027-01-01T17:30:49+08:00",
+ "generated_at": "2027-01-02T07:00:27+08:00",
  "job": "all",
  "modules": {
   "hog_spot": {
@@ -10,42 +10,38 @@
    "kind": "market",
    "publisher": "中国养猪网（玄田数据）",
    "freq": "日度",
-   "stat_date": "2027-01-01",
-   "value": 9.12,
-   "prev": 9.38,
-   "chg": -0.26,
-   "pct": -2.77,
-   "yoy": -28.53,
-   "mom": -7.22,
-   "pig_feed_ratio": 3.99,
+   "stat_date": "2027-01-02",
+   "value": 8.84,
+   "prev": 9.12,
+   "chg": -0.28,
+   "pct": -3.07,
+   "yoy": -31.26,
+   "mom": -10.53,
+   "pig_feed_ratio": 3.88,
    "extras": {
     "内三元": {
-     "value": 9.78,
+     "value": 9.7,
      "change": -0.08
     },
     "土杂猪": {
-     "value": 9.31,
-     "change": -0.05
+     "value": 9.2,
+     "change": -0.11
     },
     "玉米": {
-     "value": 2283.0,
+     "value": 2280.0,
      "change": -3.0,
      "unit": "元/吨"
     },
     "豆粕": {
-     "value": 2961.0,
-     "change": -34.0,
+     "value": 2957.0,
+     "change": -4.0,
      "unit": "元/吨"
     },
     "猪粮比": {
-     "value": "3.99"
+     "value": "3.88"
     }
    },
    "series": [
-    [
-     "2026-09-04",
-     11.03
-    ],
     [
      "2026-09-05",
      11.07
@@ -521,45 +517,49 @@
     [
      "2027-01-01",
      9.12
+    ],
+    [
+     "2027-01-02",
+     8.84
     ]
    ],
    "windows": {
     "7": {
      "window": 7,
      "available": true,
-     "start_date": "2026-12-25",
-     "start_value": 9.95,
-     "end_date": "2027-01-01",
-     "end_value": 9.12,
-     "change_abs": -0.83,
-     "change_pct": -8.34,
-     "high": 9.95,
-     "low": 9.12,
+     "start_date": "2026-12-26",
+     "start_value": 9.79,
+     "end_date": "2027-01-02",
+     "end_value": 8.84,
+     "change_abs": -0.95,
+     "change_pct": -9.7,
+     "high": 9.79,
+     "low": 8.84,
      "points": 8
     },
     "30": {
      "window": 30,
      "available": true,
-     "start_date": "2026-12-02",
-     "start_value": 9.88,
-     "end_date": "2027-01-01",
-     "end_value": 9.12,
-     "change_abs": -0.76,
-     "change_pct": -7.69,
+     "start_date": "2026-12-03",
+     "start_value": 9.91,
+     "end_date": "2027-01-02",
+     "end_value": 8.84,
+     "change_abs": -1.07,
+     "change_pct": -10.8,
      "high": 9.95,
-     "low": 9.12,
+     "low": 8.84,
      "points": 31
     },
     "90": {
      "window": 90,
      "available": true,
-     "start_date": "2026-10-03",
-     "start_value": 10.34,
-     "end_date": "2027-01-01",
-     "end_value": 9.12,
-     "change_abs": -1.22,
-     "change_pct": -11.8,
-     "high": 10.34,
+     "start_date": "2026-10-04",
+     "start_value": 10.28,
+     "end_date": "2027-01-02",
+     "end_value": 8.84,
+     "change_abs": -1.44,
+     "change_pct": -14.01,
+     "high": 10.33,
      "low": 8.63,
      "points": 91
     }
@@ -573,7 +573,7 @@
    "kind": "market",
    "publisher": "大连商品交易所（东财 + 新浪双源）",
    "freq": "交易日；盘中浏览器直连",
-   "trade_date": "2026-12-31",
+   "trade_date": null,
    "main": "LH2703",
    "price": 8300.0,
    "prev": 8455.0,
@@ -595,7 +595,7 @@
      "low": 7475.0,
      "volume": 19244,
      "open_interest": 466,
-     "settle": 7675.0
+     "settle": null
     },
     {
      "code": "LH2703",
@@ -609,7 +609,7 @@
      "low": 8285.0,
      "volume": 217087,
      "open_interest": 359683,
-     "settle": 8330.0
+     "settle": null
     },
     {
      "code": "LH2705",
@@ -623,7 +623,7 @@
      "low": 9355.0,
      "volume": 75567,
      "open_interest": 118024,
-     "settle": 9480.0
+     "settle": null
     },
     {
      "code": "LH2707",
@@ -637,7 +637,7 @@
      "low": 10870.0,
      "volume": 35854,
      "open_interest": 68388,
-     "settle": 11070.0
+     "settle": null
     },
     {
      "code": "LH2709",
@@ -651,7 +651,7 @@
      "low": 12145.0,
      "volume": 31189,
      "open_interest": 66039,
-     "settle": 12380.0
+     "settle": null
     },
     {
      "code": "LH2711",
@@ -665,7 +665,7 @@
      "low": 12450.0,
      "volume": 11099,
      "open_interest": 35567,
-     "settle": 12640.0
+     "settle": null
     }
    ],
    "total_oi": 648167,
@@ -924,11 +924,11 @@
    "kind": "third_party",
    "publisher": "上海钢联 Mysteel",
    "freq": "日度（10:00–14:00 陆续发布）",
-   "date": "2027-01-01",
-   "value": 70.2,
+   "date": "2027-01-02",
+   "value": 72.5,
    "prev": 70.2,
    "median_price": 6.4,
-   "spot_used": 9.12,
+   "spot_used": 8.84,
    "discount_ref": 68.5,
    "source_kind": "national_ratio",
    "regions": [
@@ -969,6 +969,10 @@
     [
      "2027-01-01",
      70.2
+    ],
+    [
+     "2027-01-02",
+     72.5
     ]
    ]
   },
@@ -1154,9 +1158,16 @@
   }
  },
  "news": {
-  "generated_at": "2027-01-01T17:30:46+08:00",
-  "date": "2027-01-01",
+  "generated_at": "2027-01-02T07:00:24+08:00",
+  "date": "2027-01-02",
   "items": [
+   {
+    "title": "三份财报接连出错，唐人神上演低级会计差错：2亿元增资款现金流科目“张冠李戴”",
+    "date": "2027-01-01 18:55",
+    "url": "https://finance.eastmoney.com/a/202701013969869941.html",
+    "tag": "唐人神",
+    "summary": "资料显示，唐人神专注饲料、养猪、肉品生猪一体化全产业链经营，致力于农家富裕，打造绿色食品，为居民提供安全放心的肉制品。二级市场上，2026年唐人神股价全年累计下跌13.86%。"
+   },
    {
     "title": "三份财报出现会计差错，唐人神更正其中多项数据",
     "date": "2026-12-31 22:40",
@@ -1240,112 +1251,49 @@
     "url": "https://finance.eastmoney.com/a/202612303968210493.html",
     "tag": "华统股份",
     "summary": "2026年前三季度，华统股份实现收入53.41亿元，归母净利润-4.68亿元。"
-   },
-   {
-    "title": "华统股份:关于控股股东解除及重新质押部分股份的公告",
-    "date": "2026-12-30 18:59",
-    "url": "https://data.eastmoney.com/notices/detail/002840/AN202612301833396516.html",
-    "tag": "华统股份·公告",
-    "summary": ""
-   },
-   {
-    "title": "大北农:2026年第六次临时股东会决议公告",
-    "date": "2026-12-30 18:40",
-    "url": "https://data.eastmoney.com/notices/detail/002385/AN202612301833395058.html",
-    "tag": "大北农·公告",
-    "summary": ""
-   },
-   {
-    "title": "大北农:北京市天元律师事务所关于北京大北农科技集团股份有限公司2026年第六次临时股东会的法律意见",
-    "date": "2026-12-30 18:40",
-    "url": "https://data.eastmoney.com/notices/detail/002385/AN202612301833395064.html",
-    "tag": "大北农·公告",
-    "summary": ""
-   },
-   {
-    "title": "立华股份:北京市中伦律师事务所关于江苏立华食品集团股份有限公司2026年第一次临时股东会的法律意见书",
-    "date": "2026-12-30 17:40",
-    "url": "https://data.eastmoney.com/notices/detail/300761/AN202612301833391584.html",
-    "tag": "立华股份·公告",
-    "summary": ""
-   },
-   {
-    "title": "立华股份:2026年第一次临时股东会决议公告",
-    "date": "2026-12-30 17:38",
-    "url": "https://data.eastmoney.com/notices/detail/300761/AN202612301833391144.html",
-    "tag": "立华股份·公告",
-    "summary": ""
-   },
-   {
-    "title": "金新农：祝献忠申请辞去公司第七届董事会董事职务",
-    "date": "2026-12-29 21:27",
-    "url": "https://finance.eastmoney.com/a/202612293967091197.html",
-    "tag": "金新农",
-    "summary": "证券日报网讯12月29日，金新农发布公告称，公司董事会于2026年12月29日收到董事祝献忠先生提交的书面辞职报告。因个人原因，祝献忠先生申请辞去公司第七届董事会董事职务，辞职后将不再担任公司任何职务。"
-   },
-   {
-    "title": "东瑞股份：股东会审议通过《关于2027年度公司对下属公司担保额度预计的议案》等议案",
-    "date": "2026-12-29 21:25",
-    "url": "https://finance.eastmoney.com/a/202612293967086397.html",
-    "tag": "东瑞股份",
-    "summary": "证券日报网讯12月29日，东瑞股份发布公告称，公司于2026年12月29日召开2026年第二次临时股东会，审议通过《关于2027年度公司及控股子公司向银行等金融机构申请授信额度的议案》《关于2027年度公司对下属公司担保额度预计的议案》。"
-   },
-   {
-    "title": "唐人神：董事会审议通过《关于子公司提供财务资助的议案》",
-    "date": "2026-12-29 21:12",
-    "url": "https://finance.eastmoney.com/a/202612293967069067.html",
-    "tag": "唐人神",
-    "summary": "证券日报网讯12月29日，唐人神发布公告称，公司于2026年12月29日召开第十届董事会第十七次会议，审议通过《关于子公司提供财务资助的议案》。"
-   },
-   {
-    "title": "股价首破1元，兴源环境面值退市警报拉响！14.51亿元新希望投资集团借款拟展期",
-    "date": "2026-12-29 19:35",
-    "url": "https://finance.eastmoney.com/a/202612293967221893.html",
-    "tag": "新希望",
-    "summary": "公司控股股东为宁波锦奉智能科技有限公司，持股比例12.48%；第一大股东为新希望投资集团有限公司(以下简称“新投集团”)，持股比例13.76%。 值得注意的是，兴源环境的经营困局并非始于今日。"
    }
   ],
   "counts": {
-   "total": 21,
+   "total": 13,
    "industry": 1,
-   "company": 20
+   "company": 12
   }
  },
  "health": {
   "hog_spot": {
    "status": "ok",
    "series_points": 367,
-   "checked_at": "2027-01-01T17:30:49+08:00"
+   "checked_at": "2027-01-02T07:00:27+08:00"
   },
   "dce_futures": {
    "status": "ok",
    "contracts": 6,
    "conflicts": 0,
-   "checked_at": "2027-01-01T17:30:49+08:00"
+   "checked_at": "2027-01-02T07:00:27+08:00"
   },
   "cull_sow_ratio": {
    "status": "ok",
    "articles": 9,
    "fresh": 0,
    "regions": 4,
-   "checked_at": "2027-01-01T17:30:49+08:00"
+   "checked_at": "2027-01-02T07:00:27+08:00"
   },
   "frozen_inventory": {
    "status": "ok",
    "publishers": 4,
    "new_records": 4,
-   "checked_at": "2027-01-01T17:30:49+08:00"
+   "checked_at": "2027-01-02T07:00:27+08:00"
   },
   "sow_inventory": {
    "status": "ok",
-   "checked_at": "2027-01-01T17:30:46+08:00",
-   "note": "官方季度数据（种子）"
+   "checked_at": "2027-01-02T07:00:24+08:00",
+   "note": "季度发布，沿用上一期"
   },
   "news": {
    "status": "ok",
-   "checked_at": "2027-01-01T17:30:49+08:00",
-   "items": 21
+   "checked_at": "2027-01-02T07:00:27+08:00",
+   "items": 13
   }
  },
- "version": "202701011730"
+ "version": "202701020700"
 }
